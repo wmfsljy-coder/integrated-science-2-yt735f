@@ -48,7 +48,7 @@
 
         <section class="scene" data-title="사물 인터넷 — 센서가 읽고 규칙이 움직인다">
           <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">다인</span>“센서는 달았어요. 이제 <b>‘센서 값이 얼마면 장치를 움직인다’</b>는 규칙을 정해야 해요. 환기창은 온도가 몇 ℃를 넘으면 열고, 물은 흙의 수분이 몇 % 아래로 떨어지면 줄까요? 맑은 봄날 하루(24시간)를 돌려 보면서 찾아봐요.”</div></div>
-          <figure class="hero-art"><img src="img/smart-greenhouse.webp" alt="딸기 온실을 땅째 블록처럼 잘라 낸 모형. 앞벽과 옆벽이 없어 검은 비닐을 덮은 두둑 위 딸기가 보이고, 유리 지붕의 환기창이 모터 팔로 열려 있다. 천장에는 물 주는 관과 하얀 온도 센서가 매달려 있고, 앞면 흙 단면에 토양 수분 센서의 두 갈래 막대가 꽂혀 있다. 온실 밖에는 파란 물탱크와 밸브, 안테나가 달린 제어기, 빨간 지붕 집이 있다." width="900" height="900" loading="lazy"><figcaption><b>잠든 사이에도 온실 창문은 스스로 열리고 닫힙니다</b> 스마트 온실에서는 센서가 공기 온도와 흙 속 물기를 쉬지 않고 재고, 제어기가 그 값을 정해 둔 규칙과 견주어 환기창 모터와 물 밸브를 움직입니다. 사람이 정하는 것은 ‘몇 ℃가 되면, 몇 %가 되면’이라는 기준뿐입니다. 그 기준을 얼마로 잡아야 딸기가 하루를 무사히 넘기는지는 아래 모형에서 직접 찾아보세요.</figcaption></figure>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/smart-greenhouse.webp" alt="딸기 온실을 땅째 블록처럼 잘라 낸 모형. 앞벽과 옆벽이 없어 검은 비닐을 덮은 두둑 위 딸기가 보이고, 유리 지붕의 환기창이 모터 팔로 열려 있다. 천장에는 물 주는 관과 하얀 온도 센서가 매달려 있고, 앞면 흙 단면에 토양 수분 센서의 두 갈래 막대가 꽂혀 있다. 온실 밖에는 파란 물탱크와 밸브, 안테나가 달린 제어기, 빨간 지붕 집이 있다." width="900" height="900" loading="lazy"><figcaption><b>잠든 사이에도 온실 창문은 스스로 열리고 닫힙니다</b> 스마트 온실에서는 센서가 공기 온도와 흙 속 물기를 쉬지 않고 재고, 제어기가 그 값을 정해 둔 규칙과 견주어 환기창 모터와 물 밸브를 움직입니다. 사람이 정하는 것은 ‘몇 ℃가 되면, 몇 %가 되면’이라는 기준뿐입니다. 그 기준을 얼마로 잡아야 딸기가 하루를 무사히 넘기는지는 아래 모형에서 직접 찾아보세요.</figcaption></figure>
           <div class="stage-card">
             <div class="canvas-wrap studio"><canvas id="a-farm" width="900" height="710"></canvas></div>
             <div class="sim-side">
@@ -128,6 +128,14 @@
           </div>
         </section>
       </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>온실 모형은</b> 바깥 기온이 하루 동안 8~22℃ 사이에서 매끈하게 오르내리고 햇빛도 맑은 날 한 가지 모양만 있다고 보며, 조절하는 것도 환기창과 물 주기 두 가지뿐입니다. <b>실제</b> 스마트팜은 습도, 이산화 탄소 농도, 양액 농도까지 함께 재고 조절하며, 흐리거나 비 오는 날에는 온실 속 온도 변화가 크게 달라집니다.</li>
+      <li><b>모형에서는</b> 물을 한 번 줄 때마다 30 L가 들어가 흙의 수분이 일정하게 오르고, 센서 값은 늘 정확하다고 가정합니다. <b>실제</b> 센서는 놓인 자리에 따라 값이 다르고, 고장 나거나 오래 쓰면 값이 틀어질 수 있어 정기적으로 점검해야 합니다.</li>
+      <li><b>분류기 장면은</b> 딸기를 ‘붉은 정도’와 ‘크기’ 두 가지 값으로만 보고, 곧은 선 하나로 가릅니다. 학습용·시험용 열매도 모두 컴퓨터로 만든 가상의 자료입니다. <b>실제</b> 수확 로봇의 인공지능은 직선 하나가 아니라 수많은 사진으로 모양·색·윤기 같은 많은 특징을 학습한 심층 신경망을 씁니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 2022 개정 교육과정 통합과학2 교과서의 과학 기술의 발전(사물 인터넷, 인공지능) 내용. 이 소단원의 실제 자료 카드: 미국 항공우주국(NASA) POWER 자료 서비스, 서울(북위 37.57°, 동경 126.98°) 수평면에 하루 동안 닿은 햇빛 에너지(kWh/m²/일)의 달 평균, 2001~2024년 · 유럽 중기예보센터 ERA5 재분석(Open-Meteo 과거 날씨 API), 충남 논산 부근(북위 36.20°, 동경 127.10°)의 하루 최저 기온, 2024년 12월 1일 ~ 2025년 2월 28일.</p>
+      </details>
       <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-01.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-01.html">개념정리 학습지</a>(<a href="sheet-01.html?key=1">정답</a>) · <a href="form-01.html">형성평가</a>(<a href="form-01.html?key=1">정답</a> · <a href="form-01.html?show=1">칠판에 띄우기</a>)</p>
     </section>
 
@@ -146,7 +154,7 @@
         <section class="scene" data-title="시의회에서 온 초대장">
           <div class="story narr"><div class="who">🏛️</div><div class="say"><span class="name">이야기</span>가상의 도시 한빛시. 시의회에 안건 하나가 올라왔습니다. <b>“통학로와 학교 주변 CCTV 600대에 안면 인식 기능을 도입한다.”</b> 실종 아동을 빨리 찾을 수 있다는 기대와, 모든 시민의 얼굴이 기록된다는 걱정이 맞서자 시의회는 공청회를 열기로 했습니다.</div></div>
           <div class="story"><div class="who">👩‍💼</div><div class="say"><span class="name">시의회 의장</span>“통학로를 매일 걷는 당사자는 학생들이죠. 그래서 학생 대표에게 발언을 부탁합니다. 찬성이든 반대든 좋습니다. 다만 <b>근거를 갖춰서</b> 말해 주세요.”</div></div>
-          <figure class="hero-art"><img src="img/hearing-cctv.webp" alt="통학로와 시청 공청회장을 한 블록으로 잘라 낸 모형. 왼쪽에는 학교 정문 앞 보도와 횡단보도, 꼭대기에 둥근 CCTV 카메라가 달린 기둥 세 개가 있고 카메라에서 파란 감시 범위가 보도로 퍼진다. 오른쪽은 공청회장 안으로, 반원형 의원석과 발언대, 방청석이 있고 가운데 탁자에 초록 추와 빨간 추를 올린 저울이 놓여 있다." width="900" height="900" loading="lazy"><figcaption><b>통학로의 카메라 한 대를 두고 시민 모두가 저울 앞에 섭니다</b> 왼쪽은 아이들이 매일 걷는 통학로, 오른쪽은 그 카메라에 안면 인식 기능을 넣을지 따지는 공청회장입니다. 실종 아동을 빨리 찾는 편익과 모든 시민의 얼굴이 기록되는 위험 가운데 어느 쪽이 더 무거운지는 기술만으로 정해지지 않습니다. 이 이야기에서는 사실을 확인하고, 무게를 달고, 입장문을 씁니다. <span class="art-note">⚠ 가상의 도시 한빛시를 꾸며 그린 그림입니다.</span></figcaption></figure>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/hearing-cctv.webp" alt="통학로와 시청 공청회장을 한 블록으로 잘라 낸 모형. 왼쪽에는 학교 정문 앞 보도와 횡단보도, 꼭대기에 둥근 CCTV 카메라가 달린 기둥 세 개가 있고 카메라에서 파란 감시 범위가 보도로 퍼진다. 오른쪽은 공청회장 안으로, 반원형 의원석과 발언대, 방청석이 있고 가운데 탁자에 초록 추와 빨간 추를 올린 저울이 놓여 있다." width="900" height="900" loading="lazy"><figcaption><b>통학로의 카메라 한 대를 두고 시민 모두가 저울 앞에 섭니다</b> 왼쪽은 아이들이 매일 걷는 통학로, 오른쪽은 그 카메라에 안면 인식 기능을 넣을지 따지는 공청회장입니다. 실종 아동을 빨리 찾는 편익과 모든 시민의 얼굴이 기록되는 위험 가운데 어느 쪽이 더 무거운지는 기술만으로 정해지지 않습니다. 이 이야기에서는 사실을 확인하고, 무게를 달고, 입장문을 씁니다. <span class="art-note">⚠ 가상의 도시 한빛시를 꾸며 그린 그림입니다.</span></figcaption></figure>
           <div class="case-file"><b class="k">실제 연구 ①</b> 2018년 한 연구에서 상용 얼굴 분석 프로그램 세 가지의 성별 판별 오류율을 쟀더니, 밝은 피부의 남성은 1% 미만이었지만 어두운 피부의 여성은 최대 약 35%였습니다. 학습에 쓴 얼굴 사진이 한쪽으로 치우쳐 있었기 때문입니다.<br><b class="k">실제 연구 ②</b> 2019년 미국 국립표준기술연구소(NIST)가 안면 인식 알고리즘 189개를 시험한 결과, 다수의 알고리즘에서 아시아계·아프리카계 얼굴을 다른 사람으로 잘못 알아보는 비율이 백인 얼굴보다 10~100배 높았습니다.</div>
           <div class="gate loose" id="g2"></div>
         </section>
@@ -162,7 +170,7 @@
           <div class="story"><div class="who">🧑‍💼</div><div class="say"><span class="name">업체 영업 사원</span>“저희 제품은 <b>오인식률이 1%</b>밖에 안 됩니다. 100명 중 99명은 정확히 구분한다는 뜻이죠. 경보가 울리면 99%는 진짜라고 보시면 됩니다.”</div></div>
           <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">통계학자</span>“정말 그럴까요? 직접 계산해 봅시다. 하루에 카메라 앞을 지나는 사람 가운데 <b>찾는 사람은 단 1명</b>이라고 합시다. 나머지는 모두 아무 관계 없는 시민입니다.”</div></div>
           <div class="stage-card">
-            <div class="canvas-wrap studio"><canvas id="b-base" width="900" height="360"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="b-base" width="900" height="360"></canvas></div>
             <div class="sim-side">
               <div class="readout" id="b-base-read"></div>
               <div class="ctrl-group">
@@ -198,7 +206,7 @@
                 </div>
               </div>
             </div>
-            <div class="canvas-wrap studio"><canvas id="b-scale" width="900" height="380"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="b-scale" width="900" height="380"></canvas></div>
             <div class="controls" id="b-weights"></div>
             <div class="info-card" id="b-scale-info"></div>
           </div>
@@ -228,6 +236,14 @@
           </div>
         </section>
       </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>오인식 계산은</b> 찾는 사람이 하루 1명 지나가고 카메라가 그 사람을 99% 확률로 알아본다고 가정하며, 오인식률은 몇 가지 값 가운데에서 고릅니다. <b>실제</b> 오인식률은 조명, 각도, 마스크, 찾는 사람 명단의 크기에 따라 크게 달라지고, 나이·성별·피부색에 따라 다르게 나타났다는 조사도 있습니다.</li>
+      <li><b>모형에서는</b> 하루에 카메라 앞을 지나는 시민을 1만 명으로 정하고, 시민을 두 집단(A·B)으로만 나눕니다. <b>실제</b> 통학로를 지나는 사람 수는 시간과 요일에 따라 크게 다르고, 같은 사람이 하루에 여러 번 지나가 여러 번 잘못 인식될 수도 있습니다.</li>
+      <li><b>위험-편익 저울은</b> 내가 정한 무게를 더하고 빼는 셈일 뿐이고, 안전장치가 위험을 절반으로 줄인다는 것도 가정입니다. <b>실제</b> 정책을 정할 때는 피해가 누구에게 돌아가는지, 되돌릴 수 있는지, 시민의 동의를 얻었는지처럼 무게로 나타내기 어려운 기준도 함께 따집니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 2022 개정 교육과정 통합과학2 교과서의 과학 기술의 쟁점과 과학 윤리 내용.</p>
+      </details>
       <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-02.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-02.html">개념정리 학습지</a>(<a href="sheet-02.html?key=1">정답</a>) · <a href="form-02.html">형성평가</a>(<a href="form-02.html?key=1">정답</a> · <a href="form-02.html?show=1">칠판에 띄우기</a>)</p>
     </section>
 
@@ -283,32 +299,32 @@
 </div>
 
 <button class="theme-toggle" id="themeToggle">라이트 모드</button>
-<script src="../assets/theme.js?v=c3418585"></script>
+<script src="../assets/theme.js?v=b0f7ed73"></script>
 <script src="../assets/scope.js?v=cecf172a"></script>
 <script src="../assets/kit.js?v=94e3bd47"></script>
 <script src="../assets/story.js?v=cd80882e"></script>
 <script src="../assets/quiz.js?v=d1e13494"></script>
-<script src="../assets/lab.js?v=5ab4e410"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
 <script src="../assets/share-config.js?v=645d418e"></script>
 <script src="../assets/share.js?v=8ebc37fa"></script>
 <script src="../assets/account.js?v=435378ac"></script>
-<script src="episodes.js"></script>
-<script src="worked.js"></script>
-<script src="handoff.js"></script>
-<script src="quiz-items.js"></script>
+<script src="episodes.js?v=0b290bb4"></script>
+<script src="worked.js?v=6db829b2"></script>
+<script src="handoff.js?v=a5b65c59"></script>
+<script src="quiz-items.js?v=3d913b01"></script>
 <script src="../assets/review.js?v=c07fe051"></script>
 <script src="../assets/peer.js?v=b6f0b008"></script>
 <script src="../assets/qboard.js?v=b3bb8d32"></script>
-<script src="lab-cases.js"></script>
+<script src="lab-cases.js?v=95b15465"></script>
 <script src="../assets/inquiry.js?v=405fc23c"></script>
-<script src="inquiry-items.js"></script>
+<script src="inquiry-items.js?v=aaf53831"></script>
 <script src="../assets/link.js?v=48d3d217"></script>
-<script src="scale-items.js"></script>
-<script src="data/seoul-sun.js"></script>
-<script src="data/nonsan-winter.js"></script>
-<script src="real-cases.js"></script>
+<script src="scale-items.js?v=121c8450"></script>
+<script src="data/seoul-sun.js?v=52bd88ed"></script>
+<script src="data/nonsan-winter.js?v=1c4b7763"></script>
+<script src="real-cases.js?v=a37ab091"></script>
 <script src="../assets/precheck.js?v=6e00687c"></script>
-<script src="precheck-items.js"></script>
+<script src="precheck-items.js?v=ccdc2331"></script>
 <script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
 </body>
 </html>

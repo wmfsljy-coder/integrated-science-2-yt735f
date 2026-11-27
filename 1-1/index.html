@@ -49,7 +49,7 @@
 
         <section class="scene" data-title="증거 분석 — 이리듐이 말해 주는 것">
           <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">서윤</span>“알바레즈 연구팀은 점토층이 쌓이는 데 걸린 시간을 알고 싶었어요. 그래서 고른 것이 <b>이리듐</b>입니다. 이리듐은 지구가 만들어질 때 철과 함께 핵으로 가라앉아 지각에는 거의 없고, 우주 먼지와 운석에는 훨씬 많아요. 우주 먼지는 늘 일정하게 떨어지니, 이리듐이 많을수록 오래 쌓인 층이라고 생각한 거죠. 절벽의 높이를 바꿔 가며 시료를 떠서 분석해 보세요.”</div></div>
-          <figure class="hero-art"><img src="img/kpg-clay.webp" alt="이탈리아 언덕 마을과 석회암 협곡을 블록처럼 잘라 낸 모형. 앞면 단면 아래쪽은 흰 점이 빽빽한 희끄무레한 석회암, 위쪽은 붉은빛 석회암이고, 그 사이에 얇은 적갈색 점토층이 한 줄로 지나간다. 지질학자가 망치로 그 점토층을 짚고 있다." width="900" height="900" loading="lazy"><figcaption><b>공룡이 사라진 순간은 1 cm 점토에 남아 있습니다</b> 이탈리아 구비오 협곡의 석회암 절벽에는 중생대 백악기 지층과 신생대 지층 사이에 두께 약 1 cm의 점토층이 끼어 있습니다. 그림 아래쪽 석회암의 흰 점은 현미경으로 봐야 보이는 유공충 껍데기를 크게 나타낸 것으로, 점토층 위로 올라가면 거의 사라집니다. 이 얇은 층이 쌓이는 동안 무슨 일이 있었는지는 시료를 높이별로 분석하면 드러납니다.</figcaption></figure>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/kpg-clay.webp" alt="이탈리아 언덕 마을과 석회암 협곡을 블록처럼 잘라 낸 모형. 앞면 단면 아래쪽은 흰 점이 빽빽한 희끄무레한 석회암, 위쪽은 붉은빛 석회암이고, 그 사이에 얇은 적갈색 점토층이 한 줄로 지나간다. 지질학자가 망치로 그 점토층을 짚고 있다." width="900" height="900" loading="lazy"><figcaption><b>공룡이 사라진 순간은 1 cm 점토에 남아 있습니다</b> 이탈리아 구비오 협곡의 석회암 절벽에는 중생대 백악기 지층과 신생대 지층 사이에 두께 약 1 cm의 점토층이 끼어 있습니다. 그림 아래쪽 석회암의 흰 점은 현미경으로 봐야 보이는 유공충 껍데기를 크게 나타낸 것으로, 점토층 위로 올라가면 거의 사라집니다. 이 얇은 층이 쌓이는 동안 무슨 일이 있었는지는 시료를 높이별로 분석하면 드러납니다.</figcaption></figure>
           <div class="stage-card">
             <div class="canvas-wrap" style="background:#e4eaf1"><canvas id="a-c-ir" width="900" height="560"></canvas></div>
             <div class="controls">
@@ -63,7 +63,7 @@
           </div>
           <div class="story" style="margin-top:16px"><div class="who">👩‍🔬</div><div class="say"><span class="name">서윤</span>“우주 먼지만으로는 도저히 설명할 수 없는 양이죠? 그래서 연구팀은 거꾸로 계산했어요. <b>이만한 이리듐을 지구 전체에 뿌리려면 얼마나 큰 소행성이 필요할까?</b> 구비오 점토층에 쌓인 이리듐은 1 cm²에 약 <b>8 ng</b>(나노그램)입니다.”</div></div>
           <div class="stage-card">
-            <div class="canvas-wrap studio"><canvas id="a-c-ast" width="900" height="400"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="a-c-ast" width="900" height="400"></canvas></div>
             <div class="sim-side">
               <div class="readout" id="a-ast-read"></div>
               <div class="ctrl-group">
@@ -79,7 +79,7 @@
         <section class="scene" data-title="46억 년을 1년 달력으로">
           <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">서윤</span>“사건이 일어난 ‘6600만 년 전’이 지구 역사에서 어디쯤인지 감이 오세요? 지구가 태어난 46억 년 전을 <b>1월 1일 0시</b>, 지금을 <b>12월 31일 자정</b>으로 놓은 달력을 만들었어요. 지구가 탄생한 약 46억 년 전부터 지금까지를 <b>지질시대</b>라 하고, 화석으로 나오는 생물이 크게 바뀌는 때를 경계로 시대를 나눕니다.”</div></div>
           <div class="stage-card">
-            <div class="canvas-wrap studio"><canvas id="a-c-cal" width="900" height="450"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="text calc" data-kind-pos="br"><canvas id="a-c-cal" width="900" height="450"></canvas></div>
             <div class="controls">
               <div class="ctrl-group">
                 <div class="ctrl-label">달력의 날짜<span class="val" id="a-cal-d-val">1월 1일</span></div>
@@ -98,7 +98,7 @@
         <section class="scene" data-title="다섯 번의 위기 — 대멸종 비교">
           <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">서윤</span>“6600만 년 전 같은 일이 처음이었을까요? 화석으로 남은 해양 생물 무리의 수를 시간에 따라 그려 보면, 곡선이 갑자기 푹 꺼지는 곳이 다섯 군데 있어요. 시간 커서를 움직여 <b>다섯 번의 대멸종</b>을 모두 찾아보세요. 찾아낸 사건은 아래 막대그래프에 규모가 기록됩니다.”</div></div>
           <div class="stage-card">
-            <div class="canvas-wrap studio"><canvas id="a-c-ext" width="900" height="440"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="sketch"><canvas id="a-c-ext" width="900" height="440"></canvas></div>
             <div class="controls">
               <div class="ctrl-group">
                 <div class="ctrl-label">시간 커서<span class="val" id="a-ext-t-val">5.40억 년 전</span></div>
@@ -108,7 +108,7 @@
             <div class="info-card" id="a-ext-info"></div>
           </div>
           <div class="stage-card">
-            <div class="canvas-wrap studio"><canvas id="a-c-bar" width="900" height="290"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="text"><canvas id="a-c-bar" width="900" height="290"></canvas></div>
           </div>
           <div class="stage-card"><div id="s1-cause"></div></div>
           <div class="mission" id="m1-4"><span class="m-tag">미션</span><ul><li id="m1-4a">곡선이 꺼지는 다섯 사건을 모두 찾으세요. (<span id="a-ext-n">0</span>/5)</li><li id="m1-4b">조사 기록 6개를 알맞은 대멸종에 연결하세요.</li></ul></div>
@@ -131,6 +131,15 @@
           </div>
         </section>
       </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 높이에 따른 이리듐 농도가 매끈한 곡선 하나(바탕값 약 0.3 ppb, 점토층에서 가장 높음)로 정해져 있습니다. <b>실제로는</b> 시료마다 측정값이 들쭉날쭉하고, 곳마다 점토층의 두께와 이리듐 양이 다릅니다.</li>
+      <li><b>모형에서는</b> 소행성의 밀도(2.2 g/cm³), 이리듐 함량(0.5 ppm), 성층권으로 올라가 지구 전체에 퍼진 몫(22%)을 고정값으로 두고, 이리듐이 지구 표면에 고르게 쌓였다고 계산합니다. 충돌구 블록 그림도 깊이와 소행성 크기를 과장했습니다. <b>실제로는</b> 이 값들마다 불확실성이 커서, 연구팀은 여러 방법을 함께 써서 지름을 폭이 있는 범위로 추정했습니다.</li>
+      <li><b>모형에서는</b> 46억 년을 365일에 똑같이 나누고, 시대 경계를 한 가지 연대로 정해 두었습니다. <b>실제로는</b> 경계 연대에도 측정 오차가 있고 연구가 쌓이면서 고쳐지기 때문에, 자료에 따라 같은 경계가 몇백만 년씩 다르게 적히기도 합니다.</li>
+      <li><b>모형에서는</b> 해양 생물 과의 수 곡선을 몇 개의 점을 이어 단순하게 다시 그렸고, 크게 꺼지는 곳만 넣었습니다. <b>실제</b> 화석 기록에는 이보다 작은 멸종도 여러 번 있고, 화석이 잘 남은 시대일수록 과의 수가 많게 세어지는 치우침도 있습니다. 막대의 멸종 비율(%)도 화석으로 추정한 값이라 연구마다 다릅니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 알바레즈 연구팀의 1980년 논문(구비오 점토층의 이리듐 측정과 소행성 크기 추정), 2022 개정 교육과정 통합과학2 교과서의 지질시대·대멸종 내용.</p>
+      </details>
       <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-01.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-01.html">개념정리 학습지</a>(<a href="sheet-01.html?key=1">정답</a>) · <a href="form-01.html">형성평가</a>(<a href="form-01.html?key=1">정답</a> · <a href="form-01.html?show=1">칠판에 띄우기</a>)</p>
     </section>
 
@@ -150,7 +159,7 @@
           <div class="story narr"><div class="who">🏝️</div><div class="say"><span class="name">이야기</span>갈라파고스 제도의 <b>다프네메이저섬</b>은 걸어서 한 바퀴 도는 데 한 시간도 안 걸리는 화산섬입니다. 피터·로즈메리 그랜트 부부는 1973년부터 이 섬의 <b>중간땅핀치</b>를 한 마리씩 붙잡아 발목에 고리를 끼우고 부리를 쟀습니다. 그러던 <b>1977년</b>, 우기에 비가 거의 오지 않았습니다.</div></div>
           <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">현장 연구원 마루</span>“조사원님, 섬이 바싹 말랐어요. 풀과 작은 나무가 씨앗을 거의 맺지 못했습니다. 작고 부드러운 씨앗은 금방 동났고, 땅에는 <b>남가새</b>의 크고 딱딱한 가시투성이 씨앗만 굴러다녀요. 핀치들이 하나둘 굶어 죽고 있습니다.”</div></div>
           <div class="case-file"><b class="k">1977년 강수량</b> 약 24 mm (평년의 5분의 1 수준)<br><b class="k">중간땅핀치</b> 가뭄 전 약 1,200마리 → 가뭄 뒤 약 180마리 (약 <b>15%</b>만 생존)<br><b class="k">먹이</b> 작고 부드러운 씨앗 고갈, 크고 딱딱한 씨앗만 남음</div>
-          <figure class="hero-art"><img src="img/daphne-drought.webp" alt="바다 위로 솟은 작은 화산섬을 블록처럼 잘라 낸 모형. 옆면은 구멍이 숭숭한 갈색 응회암 지층이고, 윗면은 가운데가 움푹한 화구가 있는 메마른 땅이다. 갈라진 흙 위에 잎이 다 떨어진 덤불과 손바닥선인장이 서 있고, 노란 가시 열매가 달린 남가새 덩굴 사이에서 검고 갈색인 핀치들이 열매를 쪼고 있다. 몇 마리는 쓰러져 있고, 한쪽에 연구자의 그물과 작은 천막이 있다." width="900" height="900" loading="lazy"><figcaption><b>1977년 다프네메이저섬에는 비가 오지 않았습니다</b> 다프네메이저는 화구 하나를 품은 작은 응회암 섬으로, 가뭄으로 풀씨가 바닥나자 핀치들에게는 남가새의 크고 딱딱한 가시 열매만 남았습니다. 같은 종의 핀치인데도 어떤 새는 이 열매를 깨 먹고 어떤 새는 굶어 쓰러졌습니다. 그 차이가 어디에서 왔는지, 그리고 다음 세대에는 무슨 일이 일어났는지 추적합니다. <span class="art-note">⚠ 핀치와 식물의 크기는 섬에 비해 크게 그렸습니다.</span></figcaption></figure>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/daphne-drought.webp" alt="바다 위로 솟은 작은 화산섬을 블록처럼 잘라 낸 모형. 옆면은 구멍이 숭숭한 갈색 응회암 지층이고, 윗면은 가운데가 움푹한 화구가 있는 메마른 땅이다. 갈라진 흙 위에 잎이 다 떨어진 덤불과 손바닥선인장이 서 있고, 노란 가시 열매가 달린 남가새 덩굴 사이에서 검고 갈색인 핀치들이 열매를 쪼고 있다. 몇 마리는 쓰러져 있고, 한쪽에 연구자의 그물과 작은 천막이 있다." width="900" height="900" loading="lazy"><figcaption><b>1977년 다프네메이저섬에는 비가 오지 않았습니다</b> 다프네메이저는 화구 하나를 품은 작은 응회암 섬으로, 가뭄으로 풀씨가 바닥나자 핀치들에게는 남가새의 크고 딱딱한 가시 열매만 남았습니다. 같은 종의 핀치인데도 어떤 새는 이 열매를 깨 먹고 어떤 새는 굶어 쓰러졌습니다. 그 차이가 어디에서 왔는지, 그리고 다음 세대에는 무슨 일이 일어났는지 추적합니다. <span class="art-note">⚠ 핀치와 식물의 크기는 섬에 비해 크게 그렸습니다.</span></figcaption></figure>
           <div class="gate loose" id="g2"></div>
         </section>
 
@@ -250,6 +259,15 @@
           </div>
         </section>
       </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 핀치 200마리의 부리 두께를 평균 9.4 mm, 표준 편차 0.8 mm인 종 모양 분포에서 컴퓨터로 뽑아 만들었습니다. <b>실제</b> 기록은 연구팀이 섬의 핀치를 한 마리씩 붙잡아 직접 잰 값이고, 잴 때마다 측정 오차도 생깁니다.</li>
+      <li><b>모형에서는</b> 살아남을 확률이 부리 두께와 가뭄 세기만 넣은 식 하나로 정해집니다. <b>실제</b> 섬에서는 몸 크기, 암수 차이, 다른 종과의 먹이 경쟁, 우연도 함께 작용했습니다.</li>
+      <li><b>모형에서는</b> ‘유전되는 비율’을 슬라이더로 직접 정하고, 환경도 가뭄 해와 비가 많이 온 해 가운데 하나로만 고릅니다. <b>실제로는</b> 유전되는 비율을 부모와 자손의 부리를 견주어 추정하며, 해마다 비의 양과 씨앗의 종류가 조금씩 달라 선택의 세기도 해마다 달라집니다.</li>
+      <li><b>모형에서는</b> 세균 100만 마리에 내성 세균을 정한 수만큼 미리 섞어 두고, 항생제를 넣으면 보통 세균이 한 시간마다 10분의 1로 줄어든다고 정했습니다. 새 돌연변이가 생기는 과정은 넣지 않았습니다. <b>실제로는</b> 몸속 항생제 농도가 시간에 따라 바뀌고, 내성 유전자가 다른 세균에게서 옮겨 오기도 합니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 피터·로즈메리 그랜트 부부의 다프네메이저섬 중간땅핀치 장기 연구(1977년 가뭄 기록), 2022 개정 교육과정 통합과학2 교과서의 변이·자연선택 내용.</p>
+      </details>
       <div id="life-moth"></div>
       <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-02.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-02.html">개념정리 학습지</a>(<a href="sheet-02.html?key=1">정답</a>) · <a href="form-02.html">형성평가</a>(<a href="form-02.html?key=1">정답</a> · <a href="form-02.html?show=1">칠판에 띄우기</a>)</p>
     </section>
@@ -270,7 +288,7 @@
           <div class="story narr"><div class="who">🍌</div><div class="say"><span class="name">이야기</span>1950년대까지 세계인이 먹던 바나나는 지금의 바나나가 아니었습니다. 더 달고 향이 진했다는 <b>그로 미셸</b> 품종이었습니다. 그런데 흙 속 곰팡이가 일으키는 <b>파나마병</b>이 농장에서 농장으로 번지자 그로 미셸은 상업 재배가 불가능해졌고, 1960년대에 지금의 <b>캐번디시</b> 품종으로 교체되었습니다.</div></div>
           <div class="story"><div class="who">👩‍🌾</div><div class="say"><span class="name">종자 은행 연구원 이랑</span>“100년 전 아일랜드에서는 더 끔찍한 일이 있었어요. 1845년 <b>감자 역병</b>이 돌자 나라 전체의 감자밭이 한꺼번에 썩었습니다. 당시 아일랜드 농민 대부분은 수확량이 많은 <b>‘럼퍼’ 한 품종</b>만, 그것도 씨감자를 잘라 심는 방식으로 길렀어요. 조사관님, 감자의 고향 안데스에는 수천 가지 품종이 있는데도 그곳 감자밭은 통째로 무너진 적이 없습니다. 왜일까요?”</div></div>
           <div class="case-file"><b class="k">아일랜드 대기근(1845~1852)</b> 약 100만 명 사망, 100만 명 이상이 나라를 떠남<br><b class="k">공통점</b> 감자는 씨감자로, 바나나는 땅속줄기에서 돋은 곁순으로 번식시킨다 → 밭 전체가 유전적으로 같은 <b>복제</b> 개체</div>
-          <figure class="hero-art"><img src="img/potato-fields.webp" alt="감자밭 두 곳을 블록처럼 잘라 나란히 놓은 모형. 왼쪽은 초가지붕 돌집 앞의 아일랜드 밭으로, 같은 감자가 줄지어 심겨 있는데 잎이 모두 검게 말라 쓰러졌고 단면의 덩이줄기도 갈색으로 썩어 있다. 오른쪽은 눈 덮인 산 아래 안데스 계단밭으로, 키와 꽃 색이 다른 감자가 섞여 푸르게 자라고 단면에는 보라·빨강·노랑, 길쭉하거나 둥근 여러 감자가 들어 있다." width="900" height="900" loading="lazy"><figcaption><b>같은 역병이 휩쓸어도 무너진 밭은 한쪽뿐이었습니다</b> 왼쪽은 1845년 아일랜드의 감자밭, 오른쪽은 감자의 고향인 안데스의 계단밭입니다. 땅속 단면을 보면 왼쪽 밭의 감자는 모두 생김새가 같고, 오른쪽 밭의 감자는 색도 모양도 제각각입니다. 역병이 휩쓸고 간 뒤 왜 한쪽만 무너졌는지, 직접 밭을 설계하며 확인해 보세요.</figcaption></figure>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/potato-fields.webp" alt="감자밭 두 곳을 블록처럼 잘라 나란히 놓은 모형. 왼쪽은 초가지붕 돌집 앞의 아일랜드 밭으로, 같은 감자가 줄지어 심겨 있는데 잎이 모두 검게 말라 쓰러졌고 단면의 덩이줄기도 갈색으로 썩어 있다. 오른쪽은 눈 덮인 산 아래 안데스 계단밭으로, 키와 꽃 색이 다른 감자가 섞여 푸르게 자라고 단면에는 보라·빨강·노랑, 길쭉하거나 둥근 여러 감자가 들어 있다." width="900" height="900" loading="lazy"><figcaption><b>같은 역병이 휩쓸어도 무너진 밭은 한쪽뿐이었습니다</b> 왼쪽은 1845년 아일랜드의 감자밭, 오른쪽은 감자의 고향인 안데스의 계단밭입니다. 땅속 단면을 보면 왼쪽 밭의 감자는 모두 생김새가 같고, 오른쪽 밭의 감자는 색도 모양도 제각각입니다. 역병이 휩쓸고 간 뒤 왜 한쪽만 무너졌는지, 직접 밭을 설계하며 확인해 보세요.</figcaption></figure>
           <div class="gate loose" id="g3"></div>
         </section>
 
@@ -293,7 +311,7 @@
         <section class="scene" data-title="숲 조사 — 종 수만 세면 될까">
           <div class="story"><div class="who">👩‍🌾</div><div class="say"><span class="name">이랑</span>“밭에서 본 건 한 종 안의 <b>유전적 다양성</b>이었어요. 이번엔 한 지역에 얼마나 다양한 종이 사는지, <b>종 다양성</b>을 볼 차례입니다. 종 다양성은 종의 수(<b>종 풍부도</b>)만이 아니라 각 종이 얼마나 고르게 있는지(<b>종 균등도</b>)까지 함께 따져요. 숲의 나무 네 종의 그루 수를 바꿔 가며 다양성 지수를 계산해 보세요. 지수 D는 ‘숲에서 아무렇게나 두 그루를 골랐을 때 서로 다른 종일 확률’입니다.”</div></div>
           <div class="stage-card">
-            <div class="canvas-wrap studio"><canvas id="c-c-div" width="900" height="290"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="c-c-div" width="900" height="290"></canvas></div>
             <div class="controls">
               <div class="ctrl-group">
                 <div class="ctrl-label">🌳 참나무<span class="val" id="c-div-0-val">40</span></div>
@@ -361,6 +379,15 @@
           </div>
         </section>
       </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 밭을 가로 24칸, 세로 10칸(240포기)의 바둑판으로 두고, 해마다 어떤 역병균이 도는지 미리 정해 두었으며, 병은 바로 옆의 같은 품종으로만 번집니다. <b>실제</b> 감자 역병은 병원체의 포자가 바람과 빗물을 타고 멀리까지 퍼지고, 서늘하고 습한 날씨가 이어질 때 피해가 커집니다.</li>
+      <li><b>모형에서는</b> 역병균 하나가 품종 하나만 감염시키고, 품종 번호가 커질수록 수확량이 5%씩 준다고 정했습니다. <b>실제로는</b> 병에 견디는 성질에 여러 유전자가 관여하고, 병원균도 진화해 그 성질을 뚫기도 합니다.</li>
+      <li><b>모형의</b> 다양성 지수는 여러 지수 가운데 하나(심슨 지수)이고, 숲의 나무를 한 그루도 빠짐없이 센다고 가정합니다. <b>실제</b> 조사에서는 일부 구역만 표본으로 세기 때문에 드문 종을 놓치기 쉽고, 어떤 지수를 쓰느냐에 따라 값도 달라집니다.</li>
+      <li><b>모형의</b> 먹이 그물은 종이 5종 또는 9종뿐이고, ‘먹이를 모두 잃으면 사라진다’는 규칙만 있어 개체 수는 따지지 않습니다. <b>실제로는</b> 먹이가 줄기만 해도 개체 수가 흔들리고, 포식자가 사라지면 먹이 생물이 크게 늘어나는 것처럼 위아래 양쪽으로 영향이 퍼집니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 1840년대 아일랜드 감자 역병과 그로 미셸 바나나 사례, 2022 개정 교육과정 통합과학2 교과서의 생물다양성 내용. 이 소단원의 실제 자료 카드: 미국 국립 설빙자료센터(NSIDC) Sea Ice Index 버전 4(G02135), 북극 9월 월평균 해빙 면적, 1979 ~ 2026년.</p>
+      </details>
       <div class="info-card jinhae" style="margin:14px 0;border-left:5px solid #f472b6">📍 <b>우리 동네 진해에서는 — 진해만으로 돌아오는 대구</b><br>대구는 12월~이듬해 2월에 알을 낳으러 진해만으로 돌아옵니다. 2012년 국립수산과학원이 위성 전자표지를 단 어미 대구는 두 달 동안 거제도 남쪽 170 km까지 내려갔다가 대마도 남서쪽 30 km 바다에서 45일을 머물렀습니다. 경상남도는 대구 자원을 되살리려고 수정란과 어린 대구를 바다에 풀어 왔습니다. 2024년에는 수정란 35억 알과 어린 대구 1,400만 마리를 방류했고, 지금까지 쌓인 방류는 수정란 1,014억 알, 어린 대구 2억 8,800만 마리입니다. 2014~2023년 경상남도의 대구 어획은 해마다 평균 20만 마리였습니다.<br><b>🤔 방류로 개체 수를 늘리는 것과 산란장인 진해만을 지키는 것 가운데 생물다양성을 지키는 데 더 근본적인 것은 무엇일까요? 같은 부모에게서 나온 어린 대구를 아주 많이 풀면 유전적 다양성은 어떻게 될까요?</b><br><span style="font-size:12px;color:var(--mist)">출처: <a href="https://www.metroseoul.co.kr/article/20240116500205" target="_blank" rel="noopener">메트로신문 2024-01-16(경상남도 방류)</a> · <a href="https://m.go.seoul.co.kr/news/2012/11/22/20121122011021" target="_blank" rel="noopener">서울신문 2012-11-22(위성 전자표지 추적)</a></span></div>
       <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-03.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-03.html">개념정리 학습지</a>(<a href="sheet-03.html?key=1">정답</a>) · <a href="form-03.html">형성평가</a>(<a href="form-03.html?key=1">정답</a> · <a href="form-03.html?show=1">칠판에 띄우기</a>)</p>
     </section>
@@ -418,36 +445,36 @@
 </div>
 
 <button class="theme-toggle" id="themeToggle">라이트 모드</button>
-<script src="../assets/theme.js?v=c3418585"></script>
+<script src="../assets/theme.js?v=b0f7ed73"></script>
 <script src="../assets/scope.js?v=cecf172a"></script>
 <script src="../assets/kit.js?v=94e3bd47"></script>
 <script src="../assets/story.js?v=cd80882e"></script>
 <script src="../assets/quiz.js?v=d1e13494"></script>
-<script src="../assets/lab.js?v=5ab4e410"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
 <script src="../assets/share-config.js?v=645d418e"></script>
 <script src="../assets/share.js?v=8ebc37fa"></script>
 <script src="../assets/account.js?v=435378ac"></script>
 <script src="../assets/life-kit.js?v=138042b2"></script>
-<script src="life-items.js"></script>
-<script src="episodes.js"></script>
-<script src="worked.js"></script>
-<script src="handoff.js"></script>
-<script src="quiz-items.js"></script>
+<script src="life-items.js?v=b14663c0"></script>
+<script src="episodes.js?v=412ed0fb"></script>
+<script src="worked.js?v=2f24a978"></script>
+<script src="handoff.js?v=64d004a5"></script>
+<script src="quiz-items.js?v=5776ffd3"></script>
 <script src="../assets/review.js?v=c07fe051"></script>
 <script src="../assets/peer.js?v=b6f0b008"></script>
 <script src="../assets/qboard.js?v=b3bb8d32"></script>
-<script src="lab-cases.js"></script>
+<script src="lab-cases.js?v=56a58bd7"></script>
 <script src="../assets/inquiry.js?v=405fc23c"></script>
-<script src="inquiry-items.js"></script>
+<script src="inquiry-items.js?v=1f1a3e92"></script>
 <script src="../assets/link.js?v=48d3d217"></script>
-<script src="data/seaice-sep.js"></script>
-<script src="real-cases.js"></script>
+<script src="data/seaice-sep.js?v=d86e5e97"></script>
+<script src="real-cases.js?v=816cbdd6"></script>
 <script src="../assets/precheck.js?v=6e00687c"></script>
-<script src="precheck-items.js"></script>
+<script src="precheck-items.js?v=b6ee8fbb"></script>
 <script src="../assets/aicheck.js?v=59c8eb37"></script>
-<script src="aicheck-items.js"></script>
-<script src="try-items.js"></script>
-<script src="scale-items.js"></script>
+<script src="aicheck-items.js?v=229ea5c6"></script>
+<script src="try-items.js?v=0892f23e"></script>
+<script src="scale-items.js?v=e0ee55f1"></script>
 <script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
 </body>
 </html>

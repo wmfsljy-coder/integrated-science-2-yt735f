@@ -48,9 +48,9 @@
 
         <section class="scene" data-title="지도 위의 검은 막대 — 어느 펌프인가">
           <div class="story"><div class="who">🎩</div><div class="say"><span class="name">존 스노</span>“사망자 한 명을 막대 하나로, 죽은 사람이 살던 집 앞에 그려 넣었네. 이 동네에는 공동 펌프가 다섯 개 있지. 사람들은 보통 <b>가장 가까운 펌프</b>에서 물을 긷는다네. 펌프를 하나씩 골라, 그 펌프가 가장 가까운 집들에서 몇 명이 죽었는지 세어 보게.”</div></div>
-          <figure class="hero-art"><img src="img/soho-pump.webp" alt="1854년 런던 소호의 한 구역을 땅째 블록처럼 잘라 낸 모형. 자갈길 사이로 벽돌집들이 늘어서 있고, 길모퉁이의 쇠 펌프 아래로 벽돌로 쌓은 우물이 땅속 자갈층까지 내려가는 모습이 앞면 단면에 보인다. 사람들이 양동이를 들고 펌프 앞에 줄을 서 있다." width="900" height="900" loading="lazy"><figcaption><b>런던 길모퉁이의 펌프 아래에는 얕은 우물이 숨어 있었습니다</b> 1854년 소호의 집들에는 수도가 없었습니다. 사람들은 길거리 공동 펌프의 손잡이를 저어, 땅속 자갈층에 고인 물을 길어 마셨습니다. 다섯 펌프 가운데 어느 펌프 둘레에 사망자가 몰렸는지, 아래 모형에서 직접 세어 보세요.</figcaption></figure>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/soho-pump.webp" alt="1854년 런던 소호의 한 구역을 땅째 블록처럼 잘라 낸 모형. 자갈길 사이로 벽돌집들이 늘어서 있고, 길모퉁이의 쇠 펌프 아래로 벽돌로 쌓은 우물이 땅속 자갈층까지 내려가는 모습이 앞면 단면에 보인다. 사람들이 양동이를 들고 펌프 앞에 줄을 서 있다." width="900" height="900" loading="lazy"><figcaption><b>런던 길모퉁이의 펌프 아래에는 얕은 우물이 숨어 있었습니다</b> 1854년 소호의 집들에는 수도가 없었습니다. 사람들은 길거리 공동 펌프의 손잡이를 저어, 땅속 자갈층에 고인 물을 길어 마셨습니다. 다섯 펌프 가운데 어느 펌프 둘레에 사망자가 몰렸는지, 아래 모형에서 직접 세어 보세요.</figcaption></figure>
           <div class="stage-card">
-            <div class="canvas-wrap" style="background:#e4eaf1"><canvas id="a-map" width="900" height="660"></canvas></div>
+            <div class="canvas-wrap" style="background:#e4eaf1" data-kind="sketch" data-kind-pos="br"><canvas id="a-map" width="900" height="660"></canvas></div>
             <div class="controls">
               <div class="ctrl-group">
                 <div class="ctrl-label">조사할 펌프 (지도의 펌프를 눌러도 됩니다)</div>
@@ -107,7 +107,7 @@
             <div class="info-card" id="a-rt-msg" style="margin:14px 0 0">민감도 80% = 감염자 100명 중 양성이 나오는 사람의 비율, 특이도 98% = 비감염자 9,900명 중 음성이 나오는 사람의 비율입니다.</div>
           </div>
           <div class="stage-card" style="margin-top:14px">
-            <div class="canvas-wrap studio"><canvas id="a-rt" width="900" height="400"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="a-rt" width="900" height="400"></canvas></div>
             <div class="sim-side">
               <div class="readout" id="a-rt-read"></div>
               <div class="ctrl-group">
@@ -165,6 +165,15 @@
           </div>
         </section>
       </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>소호 지도는</b> 스노의 실제 지도를 그대로 옮긴 것이 아니라, 그 경향을 본떠 컴퓨터로 만든 가상의 집·사망자 분포이고 높이는 과장했습니다. 펌프까지의 거리도 곧은 선으로 잽니다. <b>실제</b> 스노는 집집을 찾아다니며 사망자와 마신 물을 조사했고, 펌프까지 실제로 걸어가는 길을 따라 거리를 따졌습니다.</li>
+      <li><b>PCR 장면은</b> 주기마다 DNA가 정확히 2배가 되다가 시약이 바닥나면 멈추는 식 하나로 계산합니다. <b>실제로는</b> 한 주기에 2배보다 조금 덜 늘어나기도 하고, Ct 값은 검사 장비와 시약에 따라 달라 서로 다른 검사끼리 그대로 비교할 수 없습니다.</li>
+      <li><b>신속항원검사 장면은</b> 민감도와 특이도를 한 값으로 고정하고 1만 명 모두에게 똑같이 적용합니다. <b>실제</b> 민감도는 몸속 바이러스의 양, 증상이 나타난 뒤 지난 날수, 검체를 채취하는 솜씨에 따라 달라집니다.</li>
+      <li><b>전파 모형은</b> 인구 10만 명이 모두 고르게 섞여 만나고, 감염 기간이 7일이며, 접종한 사람은 모두 면역이 된다고 가정합니다. <b>실제로는</b> 사람마다 만나는 사람 수가 다르고(가정·학교·직장), 백신의 예방 효과도 100%가 아니며 시간이 지나면 약해지기도 합니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 존 스노의 1854년 런던 소호 콜레라 조사, 2022 개정 교육과정 통합과학2 교과서의 과학 기술과 감염병 예방 내용. 이 소단원의 실제 자료 카드: 미국 질병통제예방센터(CDC) ILINet 전국 독감 의사환자 비율(가중), 2016년 40주 ~ 2025년 20주(카네기멜런 대학 Delphi Epidata API로 받음).</p>
+      </details>
       <div id="life-epi"></div>
       <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-01.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-01.html">개념정리 학습지</a>(<a href="sheet-01.html?key=1">정답</a>) · <a href="form-01.html">형성평가</a>(<a href="form-01.html?key=1">정답</a> · <a href="form-01.html?show=1">칠판에 띄우기</a>)</p>
     </section>
@@ -184,7 +193,7 @@
         <section class="scene" data-title="사상 최대의 여론 조사">
           <div class="story narr"><div class="who">📮</div><div class="say"><span class="name">이야기</span>1936년 미국 대통령 선거. 인기 주간지 <b>《리터러리 다이제스트》</b>는 <b>1,000만 명</b>에게 모의 투표 엽서를 보내 <b>약 240만 장</b>을 돌려받았습니다. 당시로서는 상상하기 힘든 ‘빅데이터’였습니다. 결과는 공화당 랜던 후보 57%, 현직 대통령 루스벨트 43%. 한편 신생 조사 회사를 차린 <b><span data-view="who:조지 갤럽">조지 갤럽</span></b>은 고작 <b>약 5만 명</b>을 조사하고는 정반대로 루스벨트의 승리를 예고했습니다.</div></div>
           <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">데이터 분석가 지안</span>“신입 분석가님, 환영해요. 우리 팀 첫 교육은 늘 이 사건으로 시작합니다. 주소는 <b>전화번호부, 자동차 등록 명부, 잡지 구독자 명단</b>에서 뽑았대요. 결과를 보기 전에 먼저 걸어 보세요.”</div></div>
-          <figure class="hero-art"><img src="img/postcard-poll.webp" alt="1936년 엽서 여론 조사를 블록처럼 잘라 낸 모형. 가운데 앞벽을 뗀 분류실에 흰 엽서가 산더미처럼 쌓여 있고 직원들이 두 상자에 나누어 담는다. 왼쪽 부유한 거리에는 큰 집마다 자동차와 전화선이 있고 엽서가 분류실로 쏟아져 들어오며, 오른쪽 소박한 거리의 작은 집들에는 자동차도 전화선도 없고 날아오는 엽서도 몇 장뿐이다." width="900" height="900" loading="lazy"><figcaption><b>1936년 여론 조사에는 엽서 240만 장이 모였습니다</b> 주소는 전화번호부·자동차 등록 명부·잡지 구독자 명단에서 뽑았습니다. 대공황이 한창이던 1936년, 전화와 자동차를 가진 집은 형편이 넉넉한 쪽에 몰려 있었습니다. 엽서 240만 장이 모두 같은 길목에서 왔다면, 수가 많다고 전체를 닮을까요? <span class="art-note">⚠ 두 동네의 크기와 엽서 수는 보기 쉽게 과장했습니다.</span></figcaption></figure>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/postcard-poll.webp" alt="1936년 엽서 여론 조사를 블록처럼 잘라 낸 모형. 가운데 앞벽을 뗀 분류실에 흰 엽서가 산더미처럼 쌓여 있고 직원들이 두 상자에 나누어 담는다. 왼쪽 부유한 거리에는 큰 집마다 자동차와 전화선이 있고 엽서가 분류실로 쏟아져 들어오며, 오른쪽 소박한 거리의 작은 집들에는 자동차도 전화선도 없고 날아오는 엽서도 몇 장뿐이다." width="900" height="900" loading="lazy"><figcaption><b>1936년 여론 조사에는 엽서 240만 장이 모였습니다</b> 주소는 전화번호부·자동차 등록 명부·잡지 구독자 명단에서 뽑았습니다. 대공황이 한창이던 1936년, 전화와 자동차를 가진 집은 형편이 넉넉한 쪽에 몰려 있었습니다. 엽서 240만 장이 모두 같은 길목에서 왔다면, 수가 많다고 전체를 닮을까요? <span class="art-note">⚠ 두 동네의 크기와 엽서 수는 보기 쉽게 과장했습니다.</span></figcaption></figure>
           <div class="case-file"><b class="k">다이제스트</b> 응답 약 240만 명 → 랜던 57% : 루스벨트 43% 예측 &nbsp;|&nbsp; <b class="k">갤럽</b> 약 5만 명 → 루스벨트 승리 예측 &nbsp;|&nbsp; <b class="k">명부</b> 전화번호부 · 자동차 등록 명부 · 구독자 명단</div>
           <div class="gate loose" id="g2"></div>
         </section>
@@ -281,6 +290,14 @@
           </div>
         </section>
       </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>S자 곡선은</b> 기술이 모두 같은 모양의 곡선(로지스틱 곡선)을 따라, 기술 시설에서 가까운 집부터 차례로 퍼진다고 그립니다. <b>실제</b> 보급 속도는 값, 정부 정책, 지역에 따라 다르고, 더 새로운 기술에 밀려 보급이 도중에 멈추거나 줄기도 합니다.</li>
+      <li><b>재현 실험의</b> 마을은 두 무리(보유층 35%, 비보유층 65%)로만 나뉘고, 무리마다의 지지율도 결과가 실제 선거와 비슷하게 나오도록 정한 가상의 값입니다. <b>실제</b> 다이제스트 조사에서는 명부의 치우침과 함께, 엽서를 돌려보낸 사람만 집계된 ‘무응답 편향’도 컸다고 분석됩니다.</li>
+      <li><b>익명 데이터 장면은</b> 가상 주민 2,000명의 동네·생년월일·성별을 고르게 무작위로 정했습니다. <b>실제</b> 인구는 나이와 동네가 고르게 퍼져 있지 않고, 공개된 다른 자료와 맞춰 보는 방법도 있어서 다시 알아낼 위험이 이 모형보다 클 수도 작을 수도 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 2022 개정 교육과정 통합과학2 교과서의 빅데이터와 과학 기술 내용. 이 소단원의 실제 자료 카드: 리터러리 다이제스트 1936년 10월 31일 호의 최종 집계, 실제 일반 투표 득표율, 갤럽 예측. 출처: Squire (1988), Public Opinion Quarterly 52, 125–133.</p>
+      </details>
       <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-02.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-02.html">개념정리 학습지</a>(<a href="sheet-02.html?key=1">정답</a>) · <a href="form-02.html">형성평가</a>(<a href="form-02.html?key=1">정답</a> · <a href="form-02.html?show=1">칠판에 띄우기</a>)</p>
     </section>
 
@@ -337,31 +354,31 @@
 </div>
 
 <button class="theme-toggle" id="themeToggle">라이트 모드</button>
-<script src="../assets/theme.js?v=c3418585"></script>
+<script src="../assets/theme.js?v=b0f7ed73"></script>
 <script src="../assets/scope.js?v=cecf172a"></script>
 <script src="../assets/kit.js?v=94e3bd47"></script>
 <script src="../assets/story.js?v=cd80882e"></script>
 <script src="../assets/quiz.js?v=d1e13494"></script>
-<script src="../assets/lab.js?v=5ab4e410"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
 <script src="../assets/share-config.js?v=645d418e"></script>
 <script src="../assets/share.js?v=8ebc37fa"></script>
 <script src="../assets/account.js?v=435378ac"></script>
 <script src="../assets/life-kit.js?v=138042b2"></script>
-<script src="life-items.js"></script>
-<script src="episodes.js"></script>
-<script src="worked.js"></script>
-<script src="handoff.js"></script>
-<script src="quiz-items.js"></script>
+<script src="life-items.js?v=081c1e14"></script>
+<script src="episodes.js?v=7e19f921"></script>
+<script src="worked.js?v=1adb4db1"></script>
+<script src="handoff.js?v=bdded52b"></script>
+<script src="quiz-items.js?v=4856438a"></script>
 <script src="../assets/review.js?v=c07fe051"></script>
 <script src="../assets/peer.js?v=b6f0b008"></script>
 <script src="../assets/qboard.js?v=b3bb8d32"></script>
-<script src="lab-cases.js"></script>
+<script src="lab-cases.js?v=91b13ad8"></script>
 <script src="../assets/link.js?v=48d3d217"></script>
-<script src="scale-items.js"></script>
-<script src="data/flu-us.js"></script>
-<script src="real-cases.js"></script>
+<script src="scale-items.js?v=6e7596e6"></script>
+<script src="data/flu-us.js?v=04f47291"></script>
+<script src="real-cases.js?v=9a26763b"></script>
 <script src="../assets/precheck.js?v=6e00687c"></script>
-<script src="precheck-items.js"></script>
+<script src="precheck-items.js?v=c1186ecf"></script>
 <script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
 </body>
 </html>
