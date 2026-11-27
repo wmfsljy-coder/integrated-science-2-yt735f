@@ -67,6 +67,7 @@
         <section class="scene" data-title="사라진 0.7% — 수소 핵융합">
           <div class="story narr"><div class="who">⚛️</div><div class="say"><span class="name">이야기</span>답은 20세기에 나왔습니다. 1905년 <span data-view="who:알베르트 아인슈타인">아인슈타인</span>은 질량과 에너지가 서로 바뀔 수 있다는 <b><span data-view="law:질량-에너지 등가">E = mc²</span></b>을 내놓았고, 1920년 <span data-view="who:아서 스탠리 에딩턴">에딩턴</span>은 “수소 원자핵 4개의 질량이 헬륨 원자핵 1개보다 조금 무겁다”는 측정값에 주목했습니다. 1930년대 말, <span data-view="who:한스 베테">한스 베테</span>가 태양 중심부(약 1,500만 ℃)에서 수소 원자핵이 헬륨 원자핵으로 합쳐지는 <b>수소 핵융합</b> 과정을 밝혀냅니다.</div></div>
           <div class="case-file"><b class="k">수소 원자핵 4개</b> 4 × 1.0073 = <b>4.0292</b> &nbsp;|&nbsp; <b class="k">헬륨 원자핵 1개</b> <b>4.0015</b> &nbsp;|&nbsp; <b class="k">줄어든 질량</b> 0.0277 → 처음 질량의 <b>약 0.7%</b> (질량 단위 u)</div>
+          <div class="pv" data-key="p1-3" data-form="2"><p class="pv-q">태양 중심에서 수소 원자핵 4개가 헬륨 원자핵 1개로 합쳐질 때, 반응 뒤 질량의 합은 반응 전과 비교해 어떻게 될까요?</p><button class="pv-o" data-why="화학 반응에서 질량이 보존된다고 배워 그렇게 생각하기 쉽지만, 핵융합에서는 질량의 일부가 에너지로 바뀌어 눈에 띄게 줄어듭니다.">질량은 보존되므로 똑같다</button><button class="pv-o" data-why="헬륨 원자핵 하나는 수소 원자핵 하나보다 무겁지만, 수소 원자핵 4개를 더한 것보다는 약 0.7% 가볍습니다.">헬륨이라는 더 무거운 원자핵이 생기므로 늘어난다</button><button class="pv-o" data-ok>아주 조금 줄어든다</button><p class="pv-a">핵융합 뒤 줄어든 질량을 <b>질량 결손</b>이라고 하며, 이 질량이 E = Δm × c² 만큼의 에너지로 바뀝니다. 태양은 타는 것이 아니라 <b>수소 핵융합</b>으로 빛납니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap studio" data-kind="calc"><canvas id="c-a-fus" width="900" height="400"></canvas></div>
             <div class="sim-side">
@@ -162,6 +163,7 @@
 
         <section class="scene" data-title="실험 — 자석을 넣었다 뺐다">
           <div class="story"><div class="who">🧑‍🔧</div><div class="say"><span class="name">지원단 선배</span>“말보다 실험이지. 코일에 검류계를 연결했어. 아래 손잡이를 끌어서 <b>자석을 직접 움직여 봐.</b> 빠르게도, 천천히도, 그리고 코일 속에 넣은 채 가만히도 있어 보고.”</div></div>
+          <div class="pv" data-key="p2-2" data-form="1"><p class="pv-q">자석을 코일 속으로 더 빠르게 넣으면 검류계 바늘은 어떻게 될까요?</p><button class="pv-o" data-why="유도 전류의 세기는 자석의 세기만이 아니라 코일을 지나는 자기장이 얼마나 빨리 변하느냐에 따라 달라집니다.">같은 자석이므로 속도와 관계없이 같은 만큼 움직인다</button><button class="pv-o" data-why="머무는 시간보다 변화의 빠르기가 중요합니다. 빨리 넣으면 같은 자기장 변화가 짧은 시간에 일어나 전압이 커집니다.">자석이 빨리 지나가 버리니 덜 움직인다</button><button class="pv-o" data-ok>더 크게 움직인다</button><p class="pv-a">코일을 지나는 자기장이 변할 때 전류가 흐르는 것이 <b>전자기 유도</b>입니다. 자석을 빠르게 움직일수록, 코일을 많이 감을수록 유도 전류가 커지고, 넣을 때와 뺄 때 방향이 반대입니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap studio"><canvas id="c-b-ind" width="900" height="380"></canvas></div>
             <div class="seg" id="b-ind-n" style="margin:0 20px 14px;">
@@ -182,6 +184,7 @@
 
         <section class="scene" data-title="설계 — 220 V, 60 Hz를 맞춰라">
           <div class="story"><div class="who">🧑‍🔧</div><div class="say"><span class="name">지원단 선배</span>“넣었다 뺐다 하는 대신, 자석 사이에서 코일을 <b>계속 회전</b>시키면 코일을 지나는 자기장이 쉬지 않고 변해. 그게 <b>발전기</b>야. 운동 에너지가 전기 에너지로 바뀌는 거지. 전압은 <b>코일 감은 수 × 자석 세기 × 회전 속도</b>에 비례해. 단, 마을 가전제품은 220 V, 60 Hz에 맞춰져 있어. 모자라도, 넘쳐도 안 돼.”</div></div>
+          <div class="pv" data-key="p2-3" data-form="4"><p class="pv-q">코일의 감은 수와 자석은 그대로 두고 1초에 도는 횟수(회전수)만 늘리면, 전압과 주파수는 어떻게 될까요?</p><button class="pv-o" data-ok>전압도 커지고 주파수도 커진다</button><button class="pv-o" data-why="주파수가 회전수로 정해지는 것은 맞지만, 빨리 돌수록 코일을 지나는 자기장도 빨리 변해 전압도 함께 커집니다.">주파수만 커지고 전압은 그대로다</button><button class="pv-o" data-why="코일이 한 바퀴 돌 때마다 전류의 방향이 바뀌는 한 주기가 생기므로, 1초에 도는 횟수가 곧 주파수입니다.">전압만 커지고 주파수는 그대로다</button><p class="pv-a">발전기는 <b>전자기 유도</b>로 운동 에너지를 전기 에너지로 바꿉니다. 빨리 돌수록 자기장 변화가 빨라 전압이 커지고, 1초 동안의 회전수가 <b>주파수</b>가 됩니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap studio" data-kind="model calc"><canvas id="c-b-gen" width="900" height="400"></canvas></div>
             <div class="sim-side">
@@ -285,6 +288,7 @@
         <section class="scene" data-title="추적 — 단계마다 새는 에너지">
           <div class="story"><div class="who">👨‍💼</div><div class="say"><span class="name">위원장</span>“조사해 보니 석탄 화력 발전소의 효율은 <b>약 40%</b>, 송전·배전 과정의 효율은 <b>약 96%</b>, 백열전구가 전기 에너지를 빛으로 바꾸는 효율은 <b>약 5%</b>랍니다. 단계를 거칠 때마다 효율이 <b>곱해진다</b>는 점을 눈으로 확인해 보세요.”</div></div>
           <figure class="hero-art" data-kind-pos="bl"><img src="img/power-path.webp" alt="석탄 화력 발전소에서 집까지를 블록처럼 잘라 낸 모형. 왼쪽에는 석탄 더미와 앞벽을 잘라 불꽃이 보이는 보일러, 증기 터빈과 발전기, 굴뚝, 하얀 수증기를 크게 내뿜는 냉각탑이 있고, 가운데에는 송전탑과 전선이, 오른쪽에는 앞벽을 잘라 백열전구 하나가 켜진 방이 보이는 집이 있다. 앞면 단면에 땅속 지층이 보인다." width="900" height="900" loading="lazy"><figcaption><b>화력 발전소에서 가장 큰 구름은 굴뚝이 아니라 냉각탑에서 피어오릅니다</b> 냉각탑 위의 하얀 구름은 연기가 아니라 대부분 수증기입니다. 터빈을 돌리고 나온 증기를 다시 물로 식히면서, 그때 나오는 열을 공기 중으로 내보내는 곳입니다. 발전소에 따라 냉각탑 대신 바닷물로 이 열을 내보내기도 합니다. <span class="art-note">⚠ 발전소에서 집까지의 거리는 줄여 그렸습니다.</span></figcaption></figure>
+          <div class="pv" data-key="p3-2" data-form="4"><p class="pv-q">발전 → 송전·배전 → 전기 기구로 이어지는 세 단계를 거치면, 최종적으로 빛이 되는 비율(전체 효율)은 각 단계의 효율과 비교해 어떨까요?</p><button class="pv-o" data-why="앞 단계에서 남은 에너지만 다음 단계로 넘어가므로, 효율은 더해서 나누는 것이 아니라 곱해집니다.">세 효율의 평균쯤 된다</button><button class="pv-o" data-ok>세 효율을 곱한 값이라, 가장 낮은 단계의 효율보다도 낮아진다</button><button class="pv-o" data-why="가장 약한 고리가 전체를 정한다고 생각하기 쉽지만, 다른 단계가 100%가 아닌 한 그 손실도 곱해져 더 낮아집니다.">가장 낮은 단계의 효율과 같아진다</button><p class="pv-a">에너지가 여러 단계를 거칠 때마다 일부가 열 등으로 빠져나가므로 전체 <b>에너지 효율</b>은 각 단계의 효율을 곱한 값입니다. 그래서 효율이 가장 낮은 단계를 고치는 것이 가장 효과적입니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap" style="background:#e4eaf1" data-kind="calc" data-kind-pos="bl"><canvas id="c-c-loss" width="900" height="686"></canvas></div>
             <div class="sim-side">
@@ -311,6 +315,7 @@
 
         <section class="scene" data-title="교체 — 같은 밝기, 다른 전구">
           <div class="story"><div class="who">👩‍🔧</div><div class="say"><span class="name">전기 기사</span>“회관 전구는 60 W 백열전구, 밝기는 약 <b>800 lm</b>(루멘)이에요. 전구의 종류를 바꿔 가며 <b>같은 밝기</b>를 내는 데 전력이 얼마나 필요한지 찾아보세요. 어두워도 안 되고, 쓸데없이 밝아도 낭비예요.”</div></div>
+          <div class="pv" data-key="p3-3" data-form="6"><p class="pv-q">세 전구를 같은 밝기로 맞출 때, 전기(소비 전력)가 가장 적게 드는 전구는 무엇일까요?</p><button class="pv-o" data-why="백열전구는 필라멘트를 뜨겁게 달궈 빛을 내므로 전기 에너지의 대부분이 열이 됩니다. 같은 밝기를 내려면 가장 많은 전력이 듭니다.">백열전구</button><button class="pv-o" data-why="빛의 양이 같아도 열로 버려지는 몫이 전구마다 달라서, 넣어야 할 전기 에너지가 다릅니다.">밝기가 같으면 쓰는 전기도 같으므로 세 전구가 같다</button><button class="pv-o" data-ok>LED 전구</button><p class="pv-a">같은 밝기를 내는 데 LED 전구가 가장 적은 전력을 씁니다. 열로 버려지는 에너지가 적어 <b>에너지 효율</b>이 높기 때문입니다.</p></div>
           <div class="stage-card">
             <div class="seg" id="c-lamp-type" style="margin:16px 20px 10px;">
               <button class="on" data-k="inc" type="button">💡 백열전구</button>
@@ -439,7 +444,7 @@
 </div>
 
 <button class="theme-toggle" id="themeToggle">라이트 모드</button>
-<script src="../assets/theme.js?v=b0f7ed73"></script>
+<script src="../assets/theme.js?v=f0b96aff"></script>
 <script src="../assets/scope.js?v=cecf172a"></script>
 <script src="../assets/kit.js?v=94e3bd47"></script>
 <script src="../assets/story.js?v=cd80882e"></script>

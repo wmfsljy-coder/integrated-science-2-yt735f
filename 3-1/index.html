@@ -73,6 +73,7 @@
         <section class="scene" data-title="170년 뒤 — 보이지 않는 것을 2배씩 불려라">
           <div class="story narr"><div class="who">🧬</div><div class="say"><span class="name">이야기</span><span data-view="commons:Snow-cholera-map-1.jpg|퍼블릭 도메인|존 스노가 직접 그린 소호의 콜레라 사망자 지도(1854)">스노</span>는 병원체를 끝내 보지 못했습니다. 지금은 다릅니다. 여러분은 20XX년, 신종 호흡기 감염병 ‘X’가 번지기 시작한 도시의 <b>질병 대응 센터</b>에 배치되었습니다. 첫 일은 <b>진단</b>입니다. 면봉에 묻은 <span data-view="mol:6VXX|코로나19 바이러스의 스파이크 단백질">바이러스</span> 유전자는 너무 적어서 그대로는 검출되지 않습니다.</div></div>
           <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">진단 팀장 서윤</span>“그래서 <b>PCR(중합 효소 연쇄 반응)</b>을 써요. 온도를 올렸다 내리는 주기를 한 번 돌 때마다 표적 유전자가 <b>2배</b>로 복제돼요. 형광 신호가 검출 기준선을 넘는 순간의 주기 수가 <b>Ct 값</b>이에요. 처음 양과 주기 수를 바꿔 가며 직접 확인해 보세요.”</div></div>
+          <div class="pv" data-key="p1-3" data-form="5"><p class="pv-q">처음 검체에 들어 있는 유전자 수를 더 많게 하면, 신호가 기준선을 처음 넘는 주기(Ct)는 어떻게 될까요?</p><button class="pv-o" data-why="양이 많으면 시간이 더 걸릴 것 같지만, 처음부터 많으면 기준선에 닿을 만큼 불어나는 데 필요한 2배 횟수가 줄어듭니다.">유전자가 많으면 다 불리는 데 오래 걸려 Ct가 커진다</button><button class="pv-o" data-ok>Ct가 작아진다</button><button class="pv-o" data-why="기준선(검출에 필요한 양)은 같지만 출발하는 양이 다르므로, 거기에 이르기까지의 주기 수가 달라집니다.">기준선은 늘 같으니 Ct도 변하지 않는다</button><p class="pv-a">PCR은 주기마다 유전자를 약 2배로 불립니다. 처음 양이 많을수록 일찍 기준선을 넘어 <b>Ct 값</b>이 작습니다. Ct가 작을수록 검체 속 병원체 유전자가 많다는 뜻입니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap studio"><canvas id="a-pcr" width="900" height="400"></canvas></div>
             <div class="sim-side">
@@ -106,6 +107,7 @@
             <div class="toggle-row" style="margin:14px 0 0"><button class="btn primary" id="a-rt-check" type="button">표 확인하기</button></div>
             <div class="info-card" id="a-rt-msg" style="margin:14px 0 0">민감도 80% = 감염자 100명 중 양성이 나오는 사람의 비율, 특이도 98% = 비감염자 9,900명 중 음성이 나오는 사람의 비율입니다.</div>
           </div>
+          <div class="pv" data-key="p1-4" data-form="8"><p class="pv-q">민감도와 특이도는 그대로 두고 유병률(검사받는 사람 가운데 실제 감염자의 비율)을 낮추면, ‘양성이 나온 사람이 진짜 감염자일 확률’은 어떻게 될까요?</p><button class="pv-o" data-why="정확도가 같으면 결과도 같을 것 같지만, 감염자가 적어지면 진짜 양성은 줄고 비감염자에게서 나오는 거짓 양성의 비중이 커집니다.">검사의 정확도가 그대로이니 변하지 않는다</button><button class="pv-o" data-why="감염자가 드물면 양성 가운데 비감염자의 거짓 양성이 차지하는 몫이 오히려 커집니다.">감염자가 드물수록 양성이 더 믿을 만해진다</button><button class="pv-o" data-ok>낮아진다</button><p class="pv-a">같은 검사라도 유병률이 낮은 집단에서는 거짓 양성의 비중이 커져 <b>양성 예측도</b>가 낮아집니다. 그래서 검사 결과는 누구를 검사했는지와 함께 해석해야 합니다.</p></div>
           <div class="stage-card" style="margin-top:14px">
             <div class="canvas-wrap studio" data-kind="calc"><canvas id="a-rt" width="900" height="400"></canvas></div>
             <div class="sim-side">
@@ -130,6 +132,7 @@
 
         <section class="scene" data-title="유행 곡선을 눌러라 — 감염 재생산 지수 R">
           <div class="story"><div class="who">🧑‍💼</div><div class="say"><span class="name">센터장</span>“역학 조사 결과가 나왔습니다. 감염병 X는 아무 대책이 없을 때 환자 한 명이 평균 <b>3명</b>을 감염시킵니다. 이 값을 <b><span data-view="law:기초감염재생산수">기초 감염 재생산 지수</span>(R₀)</b>라고 하지요. 인구 10만 명인 우리 시의 병상과 의료진으로는 <b>동시에 앓는 환자 5,000명</b>까지만 감당할 수 있습니다. 그대로 두면 어떻게 되는지 보고, 대책을 세워 주십시오.”</div></div>
+          <div class="pv" data-key="p1-5" data-form="6"><p class="pv-q">사람들 사이의 접촉을 줄이면, 유행 곡선의 봉우리(동시에 앓는 환자 수의 최대치)는 어떻게 될까요?</p><button class="pv-o" data-ok>봉우리가 낮아지고 더 늦게 온다</button><button class="pv-o" data-why="접촉이 줄면 한 사람이 옮기는 사람 수(재생산 지수 R)가 줄어, 한꺼번에 앓는 사람의 수 자체가 줄어듭니다.">봉우리 높이는 같고 오는 시기만 늦어진다</button><button class="pv-o" data-why="R이 작아지면 유행이 더 일찍 꺾여 끝까지 걸리지 않는 사람이 많아집니다. R을 1 미만으로 낮추면 유행이 스스로 꺼집니다.">걸릴 사람은 결국 다 걸리므로 곡선은 변하지 않는다</button><p class="pv-a">접촉 감소나 백신 접종으로 <b>감염 재생산 지수 R</b>을 낮추면 봉우리가 낮아지고 늦춰집니다. R이 1보다 작아지면 유행은 스스로 줄어듭니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap studio"><canvas id="a-sir" width="900" height="420"></canvas></div>
             <div class="sim-side">
@@ -225,6 +228,7 @@
 
         <section class="scene" data-title="재현 실험 — 240만 명 대 5만 명">
           <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">지안</span>“1936년은 대공황 한가운데였고, 전화나 자동차가 있는 집은 <b>형편이 넉넉한 쪽</b>이었어요. 가상의 유권자 집단으로 재현해 봅시다. 전체 유권자 가운데 <b>전화·자동차 보유층은 35%</b>, 이들의 루스벨트 지지율은 40%이고, 나머지 65%인 비보유층의 지지율은 72%라고 하죠. 표본의 <b>크기</b>와 <b>구성</b>을 바꿔 가며 뽑아 보세요.”</div></div>
+          <div class="pv" data-key="p2-3" data-form="4"><p class="pv-q">보유층(전화·자동차를 가진 사람)이 많이 몰린 명부에서 표본을 뽑을 때, 뽑는 사람 수를 크게 늘리면 예측은 어떻게 될까요?</p><button class="pv-o" data-why="표본을 늘리면 우연에 따른 흔들림(오차 범위)은 줄지만, 명부 자체가 한쪽으로 치우쳐 있으면 그 치우침은 그대로 남습니다.">사람 수가 많을수록 실제 결과에 가까워진다</button><button class="pv-o" data-ok>덜 흔들릴 뿐, 실제 결과와 벌어진 차이(치우침)는 줄지 않는다</button><button class="pv-o" data-why="표본을 늘린다고 치우침이 커지지는 않습니다. 같은 명부라면 치우친 정도는 그대로이고, 예측이 그 치우친 값 근처에 더 촘촘히 모일 뿐입니다.">사람이 많을수록 실제 결과에서 점점 더 멀어진다</button><p class="pv-a">표본이 커지면 <b>오차 범위</b>는 줄지만, 명부가 한쪽으로 치우친 <b>표본 편향</b>은 없어지지 않습니다. 크기보다 ‘고르게 뽑았는가’가 중요합니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap studio"><canvas id="b-poll" width="900" height="420"></canvas></div>
             <div class="controls">
@@ -252,6 +256,7 @@
 
         <section class="scene" data-title="이름을 지웠는데 — 익명 데이터의 함정">
           <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">지안</span>“마지막 과제예요. 가상의 도시 주민 <b>2,000명의 진료 기록</b>을 감염병 연구자들에게 공개하려 합니다. 이름과 주민 번호는 지웠어요. 그런데 1990년대 미국에서 연구자 라타냐 스위니가, ‘익명’으로 공개된 진료 기록을 선거인 명부와 맞춰 보아 주지사의 기록을 찾아낸 일이 있어요. 그는 <b>우편 번호·성별·생년월일 세 가지만으로 미국인의 약 87%가 단 한 명으로 특정된다</b>는 것도 보였죠. 어떤 항목을 얼마나 자세히 공개할지 정해 주세요.”</div></div>
+          <div class="pv" data-key="p2-5" data-form="7"><p class="pv-q">이름을 지운 진료 기록에 사는 곳·생년월일·성별을 더 자세히 공개할수록, ‘단 한 명’으로 좁혀지는 사람의 비율은 어떻게 될까요?</p><button class="pv-o" data-ok>늘어난다</button><button class="pv-o" data-why="이름이 없어도 여러 정보를 겹치면 조건에 맞는 사람이 한 명뿐인 경우가 생깁니다. 그러면 다른 자료와 맞춰 보아 누구인지 알아낼 수 있습니다.">이름을 지웠으니 아무리 자세히 공개해도 누구인지 알 수 없다</button><button class="pv-o" data-why="같은 동네, 같은 생일, 같은 성별을 모두 가진 사람은 아주 드뭅니다. 흔한 정보도 여러 개를 겹치면 사람을 콕 집어낼 수 있습니다.">정보 하나하나는 흔하니 거의 변하지 않는다</button><p class="pv-a">이름을 지워도 여러 정보를 결합하면 개인을 다시 알아내는 <b>재식별</b>이 가능합니다. 연구에 쓸 만큼만 정보를 덜 자세히 공개해 쓸모와 <b>개인 정보 보호</b> 사이의 균형을 찾아야 합니다.</p></div>
           <div class="stage-card">
             <div class="canvas-wrap studio"><canvas id="b-priv" width="900" height="420"></canvas></div>
             <div class="sim-side">
@@ -354,7 +359,7 @@
 </div>
 
 <button class="theme-toggle" id="themeToggle">라이트 모드</button>
-<script src="../assets/theme.js?v=b0f7ed73"></script>
+<script src="../assets/theme.js?v=f0b96aff"></script>
 <script src="../assets/scope.js?v=cecf172a"></script>
 <script src="../assets/kit.js?v=94e3bd47"></script>
 <script src="../assets/story.js?v=cd80882e"></script>
