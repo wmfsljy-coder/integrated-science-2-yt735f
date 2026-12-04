@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 지질시대와 대멸종 (통합과학2 Ⅰ-1 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; }
+  .lines p { margin-bottom: 18px; }
+  .chain5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 20px; }
+  .chain5 .st { position: relative; background: #fff; border: 4px solid var(--line); border-radius: 22px; padding: 22px 20px 20px; min-height: 300px; }
+  .chain5 .st .no { display: inline-block; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 24px; font-weight: 900; text-align: center; line-height: 46px; }
+  .chain5 .st .ic { font-size: 54px; margin: 10px 0 6px; }
+  .chain5 .st p { font-size: 25px; line-height: 1.45; margin: 0; }
+  .chain5 .st.k1 { border-color: #e8590c; } .chain5 .st.k5 { border-color: var(--green); }
+  .eras { width: 100%; border-collapse: collapse; }
+  .eras th, .eras td { font-size: 26px; padding: 13px 16px; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; line-height: 1.4; }
+  .eras th { font-size: 22px; color: var(--mute); }
+  .eras td.n { font-weight: 900; white-space: nowrap; }
+  .eras .sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; margin-right: 10px; vertical-align: 0; }
+  .ev { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ev .card { min-height: 220px; }
+  .ev .ic { font-size: 54px; }
+  .ev h3 { font-size: 30px; margin: 8px 0 8px; }
+  .ev p { font-size: 25px; color: var(--mute); line-height: 1.45; margin: 0; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="석회암 절벽 단면: 아래 석회암과 위 석회암 사이에 얇은 붉은 점토층이 끼어 있다">
+      <defs>
+        <linearGradient id="cv-low" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efe3c8"/><stop offset="1" stop-color="#cdb88f"/></linearGradient>
+        <linearGradient id="cv-up" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9d5cc"/><stop offset="1" stop-color="#b9b2a5"/></linearGradient>
+        <linearGradient id="cv-clay" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b8442c"/><stop offset="1" stop-color="#7d2a18"/></linearGradient>
+      </defs>
+      <path d="M380 60 L1220 60 L1250 470 L350 470 Z" fill="url(#cv-up)"/>
+      <path d="M368 290 L1236 290 L1250 470 L350 470 Z" fill="url(#cv-low)"/>
+      <path d="M367 276 L1235 276 L1236 290 L368 290 Z" fill="url(#cv-clay)"/>
+      <g stroke="rgba(90,70,40,.35)" stroke-width="2" fill="none">
+        <path d="M376 140 Q800 132 1226 142"/><path d="M372 210 Q800 204 1231 212"/><path d="M362 360 Q800 352 1240 362"/><path d="M356 420 Q800 414 1245 422"/>
+      </g>
+      <g fill="#fffaf0" opacity=".95" id="cv-dots"></g>
+      <g fill="#fffaf0" opacity=".8" id="cv-dots2"></g>
+      <line x1="1236" y1="283" x2="1330" y2="250" stroke="#ffd43b" stroke-width="3"/>
+      <text x="1340" y="246" fill="#ffd43b" font-size="28" font-weight="900">점토층 약 1 cm</text>
+      <text x="1340" y="160" fill="#c9d1df" font-size="22" font-weight="800">신생대 석회암</text>
+      <text x="1340" y="390" fill="#c9d1df" font-size="22" font-weight="800">중생대 백악기 석회암</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 점토층 두께와 화석 크기는 보기 쉽게 크게 그렸습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">통합과학2 · Ⅰ-1 지구 환경 변화와 생물다양성 · 01</p>
+    <h1>지질시대와 대멸종</h1>
+    <p class="sub" data-step="1">1 cm의 점토층이 쌓이는 동안 무슨 일이 있었을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 지층에 남은 기록으로 지구의 긴 역사를 읽고, 생물이 한꺼번에 사라진 사건들을 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니 번호가 열리면 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문은 오늘 첫 번째 파트에서 답이 나옵니다. 지금은 질문만 기억하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="구비오 절벽의 1 cm" data-part="도입">
+  <p class="kicker">도입 · 1970년대 말, 이탈리아 구비오</p>
+  <h2>겨우 1 cm를 사이에 두고 바다가 바뀌었다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger">
+        <tr><th>지층</th><th>현미경으로 본 화석</th></tr>
+        <tr><td><b>위 석회암</b> (신생대)</td><td>아주 작은 유공충 몇 종만 드물게</td></tr>
+        <tr><td><b class="c-red">점토층 1 cm</b></td><td>화석이 거의 없음</td></tr>
+        <tr><td><b>아래 석회암</b> (중생대 백악기)</td><td>크고 다양한 유공충이 빽빽함</td></tr>
+      </table>
+      <p class="small mt">유공충: 바다에 떠서 사는 플랑크톤. 점토층은 약 6600만 년 전, 공룡이 사라진 바로 그 시기의 지층입니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>첫 추리</h3>
+      <p>이 1 cm의 점토층이 쌓이는 동안 <b>무슨 일</b>이 있었을까요?</p>
+      <p class="small mt" data-step="1">까닭을 한 문장으로 말해 보세요. 답은 다음 장면부터 증거로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지질학자 월터 알바레즈가 구비오의 석회암 절벽에서 본 줄무늬입니다. 아래 석회암에는 유공충 화석이 빽빽한데, 얇은 점토층 위로 올라가면 거의 사라집니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻습니다. 화산, 기후 변화, 운석 무엇이 나와도 답은 주지 않고 "그걸 어떻게 확인할 수 있을까?"라고만 되묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>지질시대</b><span>지구가 탄생한 약 46억 년 전부터 지금까지</span></div>
+    <div class="card"><b>표준 화석</b><span>특정 시대에만 살아 지층의 시대를 알려 주는 화석</span></div>
+    <div class="card"><b>대멸종</b><span>짧은 기간에 많은 생물 종이 한꺼번에 사라진 사건</span></div>
+    <div class="card"><b>이리듐층</b><span>지각에는 드물고 운석에 많은 원소가 몰려 있는 층</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 네 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 이리듐 -->
+<section class="slide" id="s-ir" data-title="이리듐으로 시간을 재다" data-part="① 점토층의 비밀">
+  <p class="kicker">① 점토층의 비밀 · 높이별로 시료를 분석하면</p>
+  <h2>점토층에서만 튀어 오른 원소</h2>
+  <div class="cols" style="grid-template-columns:1fr 700px;align-items:start">
+    <div class="lines">
+      <p data-step="1">지각에는 거의 없고 운석·우주 먼지에 많은 원소 <br>→ <b class="blank" data-n="1" data-step="1">이리듐</b></p>
+      <p data-step="1" class="small">연구팀의 생각: 우주 먼지는 늘 일정하게 떨어진다 → 이리듐이 많을수록 오래 쌓인 층</p>
+      <p data-step="3">점토층에서만 바탕값의 약 <b class="blank" data-n="2" data-step="3">30</b>배</p>
+      <p data-step="3" class="c-red" style="font-weight:900">→ 우주 먼지만으로는 설명할 수 없다</p>
+    </div>
+    <svg id="irSvg" class="graph" viewBox="0 0 760 560" width="700" height="516" aria-label="높이에 따른 이리듐 농도 그래프: 점토층에서 가장 높다"></svg>
+  </div>
+  <aside class="script">
+    <p>알바레즈 연구팀은 점토층이 쌓인 시간을 알고 싶었어요. 그래서 고른 원소가 있습니다.</p>
+    <p data-at="1">빈칸 1번, 이리듐. 지구가 만들어질 때 철과 함께 핵으로 가라앉아 지각에는 거의 없고, 운석과 우주 먼지에 많아요. 우주 먼지가 늘 일정하게 떨어진다면 이리듐 양으로 쌓인 시간을 잴 수 있다고 생각한 거죠.</p>
+    <p data-at="2">절벽 높이를 바꿔 가며 잰 값입니다. 세로가 높이, 가로가 이리듐 농도예요. 위아래 석회암은 0.3 ppb 안팎인데 점토층에서 확 튀어 오릅니다.</p>
+    <p data-at="3">약 9 ppb, 빈칸 2번, 바탕값의 약 30배. 우주 먼지가 천천히 쌓였다고 보기에는 너무 많아요. 무언가 한꺼번에 들어온 겁니다.</p>
+  </aside>
+</section>
+
+<!-- 5 소행성 -->
+<section class="slide soft" id="s-ast" data-title="범인은 소행성" data-part="① 점토층의 비밀">
+  <p class="kicker">① 점토층의 비밀 · 거꾸로 계산하기</p>
+  <h2>이만한 이리듐을 지구 전체에 뿌리려면</h2>
+  <p class="big" data-step="1">1 cm²에 약 8 ng의 이리듐 → 지름 약 10 km의 <b class="blank" data-n="3" data-step="1">소행성</b> 충돌 <span class="small">(1980년 알바레즈 연구팀)</span></p>
+  <div class="ev mt">
+    <div class="card" data-step="2"><div class="ic">🌍</div><h3>세계 곳곳의 이리듐층</h3><p>덴마크·뉴질랜드 등 같은 시기 지층에서 같은 층이 나왔다</p></div>
+    <div class="card" data-step="3"><div class="ic">🕳️</div><h3>충돌구</h3><p>1991년 멕시코 유카탄반도 땅속, 지름 약 180 km의 <b class="blank" data-n="4" data-step="3">칙술루브</b> 충돌구</p></div>
+    <div class="card" data-step="4"><div class="ic">💎</div><h3>충격 석영·유리 알갱이</h3><p>충돌의 압력으로만 생기는 석영, 녹았다 굳은 유리 알갱이</p></div>
+  </div>
+  <p class="note">소행성 지름은 여러 방법으로 10 ± 4 km라고 추정했습니다. 같은 시기 인도 데칸고원의 대규모 화산 분출이 얼마나 영향을 주었는지는 지금도 연구 중입니다.</p>
+  <aside class="script">
+    <p>연구팀은 생각을 뒤집었습니다. 오래 쌓인 게 아니라 한꺼번에 들어왔다면, 이만한 이리듐을 지구 전체에 뿌리려면 얼마나 큰 천체가 필요할까?</p>
+    <p data-at="1">구비오 점토층의 이리듐은 1 cm²에 약 8 ng. 계산하면 지름 약 10 km, 빈칸 3번, 소행성입니다. 주장만으로는 부족하죠. 증거가 필요합니다.</p>
+    <p data-at="2">첫째, 같은 이리듐층이 세계 곳곳의 같은 시기 지층에서 나왔어요. 한 지역의 일이 아니라는 뜻입니다.</p>
+    <p data-at="3">둘째, 1991년 유카탄반도 땅속에서 지름 약 180 km의 충돌구가 확인됐어요. 빈칸 4번, 칙술루브.</p>
+    <p data-at="4">셋째, 충돌의 엄청난 압력으로만 생기는 충격 석영이 함께 나왔습니다. 화산설이 완전히 배제된 건 아니라는 점도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 6 사건 재구성 -->
+<section class="slide" id="s-chain" data-title="충돌에서 멸종까지" data-part="① 점토층의 비밀">
+  <p class="kicker">① 점토층의 비밀 · 사건 재구성</p>
+  <h2>충돌은 어떻게 멸종으로 이어졌을까</h2>
+  <div class="chain5">
+    <div class="st k1"><span class="no">1</span><div class="ic">☄️</div><p>지름 약 10 km의 소행성이 지금의 유카탄반도에 충돌</p></div>
+    <div class="st" data-step="1"><span class="no">2</span><div class="ic">🌫️</div><p>먼지와 그을음이 대기로 퍼져 햇빛을 가림</p></div>
+    <div class="st" data-step="2"><span class="no">3</span><div class="ic">🥶</div><p>기온이 떨어지고 식물·식물 플랑크톤의 <b class="blank" data-n="5" data-step="2">광합성</b>이 크게 줄어듦</p></div>
+    <div class="st" data-step="3"><span class="no">4</span><div class="ic">🦖</div><p>먹이 사슬이 아래부터 무너져 공룡·암모나이트 등이 멸종</p></div>
+    <div class="st k5" data-step="4"><span class="no">5</span><div class="ic">🐁</div><p>살아남은 작은 포유류와 조류가 빈 환경으로 퍼짐</p></div>
+  </div>
+  <aside class="script">
+    <p>충돌 하나가 어떻게 지구 생물의 상당수를 없앴을까요? 순서대로 따라갑니다.</p>
+    <p data-at="1">충돌로 엄청난 양의 먼지와 그을음이 대기로 올라가 햇빛을 가립니다.</p>
+    <p data-at="2">햇빛이 줄면 기온이 떨어지고, 빈칸 5번, 광합성이 크게 줄어요. 생산자가 무너지는 겁니다.</p>
+    <p data-at="3">먹이 사슬이 아래부터 무너져 공룡과 암모나이트가 사라집니다. 부딪쳐 죽은 게 아니라 먹이가 끊긴 거예요.</p>
+    <p data-at="4">살아남은 작은 포유류와 조류가 빈자리로 퍼져 나갑니다. 이건 세 번째 파트에서 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 7 지구 달력 -->
+<section class="slide" id="s-cal" data-title="46억 년을 1년 달력에" data-part="② 지질시대">
+  <p class="kicker">② 지질시대 · 지구 달력</p>
+  <h2>46억 년을 1년으로 줄이면</h2>
+  <p data-step="1">지구가 탄생한 약 46억 년 전부터 지금까지 → <b class="blank" data-n="6" data-step="1">지질시대</b> <span class="small">· 화석 생물이 크게 바뀌는 때를 경계로 나눈다</span></p>
+  <svg id="calSvg" class="graph" viewBox="0 0 1400 390" width="1400" height="390" aria-label="46억 년을 1년으로 줄인 달력 띠와 11~12월 확대 띠"></svg>
+  <div class="cols" style="gap:30px;margin-top:6px">
+    <p data-step="3" style="margin:0">고생대가 시작되는 날 → <b class="blank" data-n="7" data-step="3">11월 19일</b></p>
+    <p data-step="4" style="margin:0">공룡이 사라진 날 → <b class="blank" data-n="8" data-step="4">12월 26일</b></p>
+  </div>
+  <p class="note">하루 ≈ 1260만 년 · 현생 인류는 12월 31일 밤 11시 26분쯤 나타난다</p>
+  <aside class="script">
+    <p>6600만 년 전이 지구 역사에서 어디쯤일까요? 지구가 태어난 46억 년 전을 1월 1일 0시, 지금을 12월 31일 자정으로 놓은 달력입니다. 하루가 약 1260만 년이에요.</p>
+    <p data-at="1">지구 탄생부터 지금까지를 빈칸 6번, 지질시대라고 합니다. 화석으로 나오는 생물이 크게 바뀌는 때를 경계로 시대를 나눕니다.</p>
+    <p data-at="2">보라색 선캄브리아 시대가 1년의 거의 전부예요. 화석이 드문 시대입니다. 아래는 11~12월만 크게 늘린 띠예요.</p>
+    <p data-at="3">고생대가 시작되는 날은 빈칸 7번, 11월 19일. 단단한 껍데기를 가진 생물이 갑자기 다양해져 화석이 풍부해집니다.</p>
+    <p data-at="4">공룡이 사라진 날, 곧 중생대의 마지막 날은 빈칸 8번, 12월 26일. 현생 인류는 12월 31일 밤 11시 26분쯤에야 나타납니다.</p>
+  </aside>
+</section>
+
+<!-- 8 시대별 생물 -->
+<section class="slide soft" id="s-era" data-title="시대마다 다른 생물 · 표준 화석" data-part="② 지질시대">
+  <p class="kicker">② 지질시대 · 지층의 나이를 알려 주는 화석</p>
+  <h2>특정 시대에만 살았던 생물</h2>
+  <p data-step="1">특정 시대에만 번성해 지층이 쌓인 시대를 알려 주는 화석 → <b class="blank" data-n="9" data-step="1">표준 화석</b></p>
+  <table class="eras" style="background:#fff;border-radius:18px">
+    <tr><th>시대</th><th>환경</th><th>대표 생물</th></tr>
+    <tr><td class="n"><span class="sw" style="background:#7048e8"></span>선캄브리아</td><td>화석이 드물다. 남세균의 광합성으로 산소 증가</td><td>스트로마톨라이트</td></tr>
+    <tr><td class="n"><span class="sw" style="background:#12b886"></span>고생대</td><td>오존층이 두꺼워져 생물이 육상 진출, 말기에 판게아</td><td data-step="2"><b class="blank" data-n="10" data-step="2">삼엽충</b>, 방추충, 갑주어</td></tr>
+    <tr><td class="n"><span class="sw" style="background:#ff8a80"></span>중생대</td><td>빙하기 없이 온난, 판게아가 갈라지기 시작</td><td data-step="3"><b class="blank" data-n="11" data-step="3">암모나이트</b>, 공룡, 시조새</td></tr>
+    <tr><td class="n"><span class="sw" style="background:#fcc419"></span>신생대</td><td>후기에 빙하기와 간빙기 반복, 지금과 비슷한 수륙 분포</td><td data-step="4">화폐석, 매머드</td></tr>
+  </table>
+  <aside class="script">
+    <p>시대마다 살았던 생물이 다릅니다. 그래서 화석을 보면 지층의 시대를 알 수 있어요.</p>
+    <p data-at="1">빈칸 9번, 표준 화석. 특정 시대에만 번성해서 그 지층이 언제 쌓였는지 알려 주는 화석입니다.</p>
+    <p data-at="2">고생대 바다의 대표는 빈칸 10번, 삼엽충. 쌀알 모양의 방추충, 단단한 골판의 갑주어도 고생대입니다.</p>
+    <p data-at="3">중생대 바다는 빈칸 11번, 암모나이트. 육지는 공룡, 쥐라기 지층에서는 시조새가 나옵니다.</p>
+    <p data-at="4">신생대 전기 바다에는 동전 모양 유공충인 화폐석, 후기 빙하기에는 매머드가 살았습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 다섯 번의 대멸종 -->
+<section class="slide" id="s-ext" data-title="다섯 번의 대멸종" data-part="③ 대멸종">
+  <p class="kicker">③ 대멸종 · 화석으로 센 해양 생물 무리의 수</p>
+  <h2>곡선이 푹 꺼진 다섯 곳</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:30px">
+    <p data-step="1" style="margin:0">많은 종이 짧은 기간에 한꺼번에 사라짐 → <b class="blank" data-n="12" data-step="1">대멸종</b></p>
+    <p data-step="3" style="margin:0">가장 큰 대멸종 → <b class="blank" data-n="13" data-step="3">페름기 말</b></p>
+  </div>
+  <svg id="extSvg" class="graph" viewBox="0 0 1400 540" width="1400" height="540" aria-label="고생대 이후 해양 생물 무리 수의 변화와 다섯 번의 대멸종, 사라진 종의 비율 막대"></svg>
+  <aside class="script">
+    <p>6600만 년 전 같은 일이 처음이었을까요? 화석으로 남은 해양 생물 무리의 수를 시간에 따라 그린 개략도입니다. 왼쪽이 5억 4천만 년 전, 오른쪽이 지금이에요.</p>
+    <p data-at="1">곡선이 갑자기 꺼지는 곳, 빈칸 12번, 대멸종입니다.</p>
+    <p data-at="2">다섯 번이에요. 오르도비스기 말은 빙하기, 데본기 후기는 바다의 산소 부족, 트라이아스기 말은 화산 활동, 백악기 말은 소행성 충돌.</p>
+    <p data-at="3">가장 큰 것은 빈칸 13번, 페름기 말. 시베리아의 대규모 화산 분출로 해양 생물 종의 약 96%가 사라졌고 삼엽충도 이때 멸종했어요. 이 사건이 고생대와 중생대의 경계입니다. 비율은 화석 기록으로 추정한 값이라는 점도 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 10 전환점 -->
+<section class="slide soft" id="s-turn" data-title="대멸종 뒤에 일어난 일" data-part="③ 대멸종">
+  <p class="kicker">③ 대멸종 · 끝일까, 시작일까</p>
+  <h2>곡선은 꺼졌다가 다시 올라갔다</h2>
+  <div class="cols" style="align-items:center">
+    <svg viewBox="0 0 620 380" width="620" height="380" aria-label="대멸종 뒤 생물다양성이 회복되고 주인공이 바뀌는 모식도">
+      <path d="M20 120 C120 110 200 100 250 110 L285 300 C330 280 420 200 600 70" fill="none" stroke="#1462d8" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="285" cy="300" r="13" fill="#d9302c"/>
+      <text x="300" y="345" font-size="24" font-weight="900" fill="#d9302c">대멸종</text>
+      <text x="40" y="80" font-size="25" font-weight="900" fill="#5f6b80">공룡의 시대</text>
+      <text x="400" y="62" font-size="25" font-weight="900" fill="#198a4a" data-step="1">포유류의 시대</text>
+      <text x="20" y="375" font-size="19" fill="#5f6b80">생물다양성 (모식도)</text>
+    </svg>
+    <div class="lines">
+      <p>환경이 급격히 변할 때 → 대멸종 → 생물다양성이 크게 줄어듦</p>
+      <p data-step="1">살아남은 생물이 비어 있는 환경으로 퍼져 다시 다양해짐 <br>예) 공룡이 사라진 뒤 신생대에 <b class="blank" data-n="14" data-step="1">포유류</b> 번성</p>
+      <p data-step="2" class="big">대멸종 = 주인공이 바뀌는 <span class="c-orange">전환점</span></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지질시대 내내 지구 환경은 끊임없이 변했고, 변화가 급격할 때마다 대멸종이 일어나 생물다양성이 크게 줄었습니다.</p>
+    <p data-at="1">그런데 곡선은 다시 올라가요. 살아남은 생물이 빈자리로 퍼져 다시 다양해집니다. 공룡이 사라진 뒤 번성한 것이 빈칸 14번, 포유류. 우리도 그 후손이죠.</p>
+    <p data-at="2">대멸종은 생물다양성의 끝이 아니라 주인공이 바뀌는 전환점이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="공룡 뼈 화석은 진짜 뼈일까" data-part="③ 대멸종">
+  <p class="kicker">③ 대멸종 · 확인</p>
+  <h2>박물관의 공룡 뼈 화석에 대한 설명으로 옳은 것은?</h2>
+  <div class="opts" style="max-width:1250px">
+    <div class="opt wrong" data-step="1">① 공룡이 살았을 때의 뼈가 그대로 남은 것이다</div>
+    <div class="opt right" data-step="1">② 뼈 속 빈틈을 광물이 채우거나 다른 광물로 바뀌어 돌처럼 된 것이 많다</div>
+    <div class="opt wrong" data-step="1">③ 화석은 뼈가 있는 동물에게서만 만들어진다</div>
+    <div class="opt wrong" data-step="1">④ 화석은 모두 그 생물이 죽은 자리에서 만들어진다</div>
+  </div>
+  <p class="why mt" data-step="2">원래 물질이 그대로 남는 경우는 드뭅니다. 모양만 암석에 찍혀 남은 화석도 많고, 스트로마톨라이트처럼 생물이 만든 구조나 발자국도 화석입니다.</p>
+  <aside class="script">
+    <p>30초 동안 짝과 이야기하게 한 뒤 번호를 손가락으로 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①을 고른 학생이 많으면 "그렇다면 6600만 년 동안 왜 썩지 않았을까?"라고 물어봅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>1 cm의 점토층은 충돌의 재였다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">점토층의 <b>이리듐</b>이 바탕값의 약 30배 + 칙술루브 충돌구 → 약 6600만 년 전 지름 약 10 km의 <b>소행성</b> 충돌</li>
+    <li data-k="2" data-step="2"><b>지질시대</b>는 화석 생물이 크게 바뀌는 때를 경계로 선캄브리아·고생대·중생대·신생대로 나눈다</li>
+    <li data-k="3" data-step="3"><b>표준 화석</b>: 삼엽충(고생대), 암모나이트(중생대), 화폐석·매머드(신생대)</li>
+    <li data-k="4" data-step="4"><b>대멸종</b> 다섯 번(가장 큰 것은 페름기 말) → 생물다양성이 줄었다가 살아남은 생물이 다시 다양해진다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p>
+    <p data-at="4">표지의 질문, 1 cm의 점토층이 쌓이는 동안 무슨 일이 있었나요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 백악기 말 소행성 충돌설의 증거로 알맞지 <u>않은</u> 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 세계 곳곳의 같은 시기 지층에 이리듐층이 있다</div>
+        <div class="opt wrong" data-step="1">㉡ 유카탄반도에 지름 약 180 km의 충돌구가 있다</div>
+        <div class="opt right" data-step="1">㉢ 점토층 아래 석회암에 유공충 화석이 많다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 지층에서 삼엽충 화석이 나왔다. 이 지층이 쌓인 시대는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">선캄브리아 시대</div>
+        <div class="opt right" data-step="2">고생대</div>
+        <div class="opt wrong" data-step="2">중생대</div>
+        <div class="opt wrong" data-step="2">신생대</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 유공충이 많다는 것은 충돌 전 바다가 풍요로웠다는 사실일 뿐 충돌의 증거는 아닙니다.</p>
+    <p data-at="2">2번은 고생대. 삼엽충은 고생대의 표준 화석이고 페름기 말 대멸종 때 사라졌습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「1센티미터의 점토층」</h2>
+  <div class="cols">
+    <div class="card"><h3>시료를 직접 분석해 보세요</h3><p>높이별 이리듐 그래프 그리기, 소행성 지름 맞히기, 지구 달력과 다섯 번의 대멸종 찾기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 가뭄이 지나간 섬</h3><p>가뭄 한 해 뒤 핀치의 부리가 어떻게 달라졌는지 따라가며 자연선택과 진화를 확인합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 칠판에서 본 그래프를 학생이 직접 시료를 떠서 그려 봅니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* 표지: 화석 점 (아래는 크고 빽빽, 위는 작고 드묾) */
+  (function () {
+    var s = 7; function R() { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }
+    var a = "", b = "", i;
+    for (i = 0; i < 90; i++) { var x = 380 + R() * 840, y = 300 + R() * 160; a += "<ellipse cx='" + x.toFixed(0) + "' cy='" + y.toFixed(0) + "' rx='" + (4 + R() * 4).toFixed(1) + "' ry='" + (3 + R() * 3).toFixed(1) + "'/>"; }
+    for (i = 0; i < 9; i++) { var x2 = 400 + R() * 800, y2 = 80 + R() * 180; b += "<circle cx='" + x2.toFixed(0) + "' cy='" + y2.toFixed(0) + "' r='2'/>"; }
+    document.getElementById("cv-dots").innerHTML = a; document.getElementById("cv-dots2").innerHTML = b;
+  })();
+
+  /* 이리듐 그래프: 단원 화면과 같은 모형 0.3 + 8.7·exp(−|z|/(위 5, 아래 2)) ppb */
+  (function () {
+    var svg = document.getElementById("irSvg"), X0 = 110, X1 = 720, Y0 = 500, Y1 = 40;
+    function ir(z) { return 0.3 + 8.7 * Math.exp(-Math.abs(z) / (z >= 0 ? 5 : 2)); }
+    function X(v) { return X0 + v / 10 * (X1 - X0); }
+    function Y(z) { return Y0 - (z + 30) / 60 * (Y0 - Y1); }
+    var h = "";
+    h += "<rect x='" + X0 + "' y='" + Y1 + "' width='" + (X1 - X0) + "' height='" + (Y(0) - Y1 - 8) + "' fill='rgba(185,178,165,.18)'/>";
+    h += "<rect x='" + X0 + "' y='" + (Y(0) + 8) + "' width='" + (X1 - X0) + "' height='" + (Y0 - Y(0) - 8) + "' fill='rgba(239,227,200,.35)'/>";
+    h += "<rect x='" + X0 + "' y='" + (Y(0) - 8) + "' width='" + (X1 - X0) + "' height='16' fill='rgba(184,68,44,.35)'/>";
+    h += "<text x='" + (X1 - 10) + "' y='" + (Y1 + 30) + "' font-size='21' font-weight='800' fill='#5f6b80' text-anchor='end'>위 석회암 (신생대)</text>";
+    h += "<text x='" + (X1 - 10) + "' y='" + (Y0 - 14) + "' font-size='21' font-weight='800' fill='#5f6b80' text-anchor='end'>아래 석회암 (백악기)</text>";
+    h += "<text x='" + (X1 - 10) + "' y='" + (Y(0) - 14) + "' font-size='21' font-weight='900' fill='#b8442c' text-anchor='end'>점토층</text>";
+    h += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='3'/><line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    [0, 2, 4, 6, 8, 10].forEach(function (v) { h += "<text x='" + X(v) + "' y='" + (Y0 + 30) + "' font-size='20' font-weight='800' fill='#161b28' text-anchor='middle'>" + v + "</text>"; });
+    [-30, -15, 0, 15, 30].forEach(function (z) { h += "<text x='" + (X0 - 12) + "' y='" + (Y(z) + 7) + "' font-size='20' font-weight='800' fill='#161b28' text-anchor='end'>" + (z > 0 ? "+" : "") + z + "</text>"; });
+    h += "<text x='" + X1 + "' y='" + (Y0 + 56) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>이리듐 농도 (ppb, 10억분의 1)</text>";
+    h += "<text x='" + (X0 - 100) + "' y='" + (Y1 - 14) + "' font-size='20' font-weight='800' fill='#5f6b80'>높이 (cm)</text>";
+    var pts = []; for (var z = -30; z <= 30; z += 0.5) pts.push(X(ir(z)).toFixed(1) + " " + Y(z).toFixed(1));
+    var dots = [-30, -20, -10, -5, -2, 0, 2, 5, 10, 20, 30];
+    h += "<g data-step='2'><path d='M" + pts.join(" L") + "' fill='none' stroke='#6741d9' stroke-width='4'/>";
+    dots.forEach(function (z) { h += "<circle cx='" + X(ir(z)).toFixed(1) + "' cy='" + Y(z).toFixed(1) + "' r='8' fill='#6741d9' stroke='#fff' stroke-width='3'/>"; });
+    h += "<line x1='" + X(0.3) + "' y1='" + Y1 + "' x2='" + X(0.3) + "' y2='" + Y0 + "' stroke='#5f6b80' stroke-width='2' stroke-dasharray='6 5'/>";
+    h += "<text x='" + (X(0.3) + 8) + "' y='" + (Y(-25) + 6) + "' font-size='19' font-weight='800' fill='#5f6b80'>바탕값 약 0.3</text></g>";
+    h += "<g data-step='3'><rect x='" + (X(9) - 168) + "' y='" + (Y(0) - 70) + "' width='160' height='46' rx='12' fill='#d9302c'/><text x='" + (X(9) - 88) + "' y='" + (Y(0) - 38) + "' font-size='23' font-weight='900' fill='#fff' text-anchor='middle'>약 9 ppb</text></g>";
+    svg.innerHTML = h;
+  })();
+
+  /* 지구 달력 */
+  (function () {
+    var svg = document.getElementById("calSvg"), X0 = 0, X1 = 1400;
+    var ERAS = [["선캄브리아 시대", 4600, 539, "#7048e8"], ["고생대", 539, 252, "#12b886"], ["중생대", 252, 66, "#ff8a80"], ["신생대", 66, 0, "#fcc419"]];
+    function day(ma) { return (1 - ma / 4600) * 365; }
+    function X(d) { return X0 + d / 365 * (X1 - X0); }
+    var ML = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], cum = [0]; ML.forEach(function (m, i) { cum.push(cum[i] + m); });
+    var h = "";
+    h += "<g data-step='2'>";
+    ERAS.forEach(function (e, i) { h += "<rect x='" + X(day(e[1])) + "' y='40' width='" + (X(day(e[2])) - X(day(e[1]))) + "' height='70' fill='" + e[3] + "'" + (i === 0 ? " rx='12'" : "") + "/>"; });
+    h += "<text x='" + X(150) + "' y='86' font-size='28' font-weight='900' fill='#fff' text-anchor='middle'>선캄브리아 시대 · 1월 1일 ~ 11월 18일</text>";
+    for (var m = 0; m < 12; m++) h += "<text x='" + X(cum[m] + ML[m] / 2) + "' y='26' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='middle'>" + (m + 1) + "월</text>";
+    for (m = 1; m < 12; m++) h += "<line x1='" + X(cum[m]) + "' y1='34' x2='" + X(cum[m]) + "' y2='40' stroke='#9aa4b5' stroke-width='2'/>";
+    /* 확대 표시 */
+    var zx0 = X(cum[10]);
+    h += "<path d='M" + zx0 + " 112 L0 190 M" + X1 + " 112 L" + X1 + " 190' stroke='#9aa4b5' stroke-width='2' stroke-dasharray='6 5' fill='none'/>";
+    h += "<rect x='" + zx0 + "' y='38' width='" + (X1 - zx0) + "' height='74' fill='none' stroke='#161b28' stroke-width='3'/>";
+    /* 11월 1일 ~ 12월 31일 확대 띠 */
+    var d0 = cum[10], d1 = 365;
+    function Z(d) { return (d - d0) / (d1 - d0) * 1400; }
+    ERAS.forEach(function (e) { var a = Math.max(day(e[1]), d0), b = day(e[2]); if (b <= d0) return; h += "<rect x='" + Z(a) + "' y='200' width='" + (Z(b) - Z(a)) + "' height='90' fill='" + e[3] + "'/>"; });
+    h += "<text x='" + Z(day(539)) / 2 + "' y='254' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>선캄브리아</text>";
+    h += "<text x='" + (Z(day(539)) + Z(day(252))) / 2 + "' y='254' font-size='26' font-weight='900' fill='#fff' text-anchor='middle'>고생대</text>";
+    h += "<text x='" + (Z(day(252)) + Z(day(66))) / 2 + "' y='254' font-size='26' font-weight='900' fill='#fff' text-anchor='middle'>중생대</text>";
+    h += "<text x='" + (Z(day(66)) + 1400) / 2 + "' y='254' font-size='22' font-weight='900' fill='#5c3b00' text-anchor='middle'>신생대</text>";
+    h += "<text x='0' y='320' font-size='19' font-weight='800' fill='#5f6b80'>11월 1일</text><text x='" + Z(cum[11]) + "' y='320' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='middle'>12월 1일</text><text x='1400' y='320' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>12월 31일</text>";
+    h += "<line x1='" + Z(cum[11]) + "' y1='290' x2='" + Z(cum[11]) + "' y2='300' stroke='#5f6b80' stroke-width='2'/></g>";
+    /* 깃발 */
+    function flag(d, step, txt, n, ans, ty) {
+      var x = Z(d);
+      return "<g data-step='" + step + "'><line x1='" + x + "' y1='196' x2='" + x + "' y2='" + (ty - 30) + "' stroke='#161b28' stroke-width='4'/><circle cx='" + x + "' cy='196' r='8' fill='#161b28'/>" +
+        "<text x='" + x + "' y='" + ty + "' font-size='27' font-weight='900' fill='#161b28' text-anchor='middle'>" + txt + "</text></g>";
+    }
+    h += flag(day(539), 3, "▲ 고생대 시작", 7, "", 372);
+    h += flag(day(66), 4, "공룡이 사라진 날 ▲", 8, "", 372);
+    svg.innerHTML = h;
+  })();
+
+  /* 대멸종 곡선(개략도)과 비율 막대 */
+  (function () {
+    var svg = document.getElementById("extSvg"), X0 = 70, X1 = 1380, Y0 = 290, Y1 = 30;
+    var EXT = [["오르도비스기 말", 445, 85, .42], ["데본기 후기", 372, 75, .38], ["페름기 말", 252, 96, .6], ["트라이아스기 말", 201, 80, .4], ["백악기 말", 66, 75, .36]];
+    function base(t) { return 0.15 + 0.85 * Math.pow(1 - t / 540, 1.6) + 0.12 * Math.sin((540 - t) / 60); }
+    function fam(t) { var f = base(t); EXT.forEach(function (e) { if (t < e[1]) f *= 1 - e[3] * Math.exp(-(e[1] - t) / 22); }); return f; }
+    var mx = 0, t; for (t = 540; t >= 0; t -= 1) mx = Math.max(mx, fam(t));
+    function X(t) { return X0 + (540 - t) / 540 * (X1 - X0); }
+    function Y(f) { return Y0 - f / mx * (Y0 - Y1); }
+    var h = "", pts = [];
+    [[539, 252, "rgba(18,184,134,.1)", "고생대"], [252, 66, "rgba(255,138,128,.12)", "중생대"], [66, 0, "rgba(252,196,25,.16)", "신생대"]].forEach(function (E) {
+      h += "<rect x='" + X(Math.min(E[0], 540)) + "' y='" + Y1 + "' width='" + (X(E[1]) - X(Math.min(E[0], 540))) + "' height='" + (Y0 - Y1) + "' fill='" + E[2] + "'/>";
+      h += "<text x='" + (X(E[0]) + X(E[1])) / 2 + "' y='" + (Y0 - 14) + "' font-size='21' font-weight='900' fill='#5f6b80' text-anchor='middle'>" + E[3] + "</text>";
+    });
+    for (t = 540; t >= 0; t -= 1) pts.push(X(t).toFixed(1) + " " + Y(fam(t)).toFixed(1));
+    h += "<path d='M" + pts.join(" L") + "' fill='none' stroke='#1462d8' stroke-width='5' stroke-linejoin='round'/>";
+    h += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='3'/>";
+    [500, 400, 300, 200, 100, 0].forEach(function (v) { h += "<text x='" + X(v) + "' y='" + (Y0 + 26) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + (v ? (v / 100) + "억 년 전" : "지금") + "</text>"; });
+    h += "<text x='" + X0 + "' y='" + (Y1 - 8) + "' font-size='19' font-weight='800' fill='#5f6b80'>선: 해양 생물 무리의 수 (개략도) · 막대: 사라진 종의 비율 (화석으로 추정)</text>";
+    /* 사건 표시 + 막대 */
+    var BY = 470, BH = 120;
+    h += "<line x1='" + X0 + "' y1='" + BY + "' x2='" + X1 + "' y2='" + BY + "' stroke='#c9d1dd' stroke-width='2'/>";
+    
+    EXT.forEach(function (e) {
+      var x = X(e[1]), big = e[0] === "페름기 말", st = big ? 3 : 2;
+      h += "<g data-step='" + st + "'><line x1='" + x + "' y1='" + Y1 + "' x2='" + x + "' y2='" + BY + "' stroke='" + (big ? "#d9302c" : "#9aa4b5") + "' stroke-width='" + (big ? 4 : 2) + "' stroke-dasharray='7 6'/>";
+      var bh = e[2] / 100 * BH;
+      h += "<rect x='" + (x - 34) + "' y='" + (BY - bh) + "' width='68' height='" + bh + "' rx='8' fill='" + (big ? "#d9302c" : "#ff8787") + "'/>";
+      h += "<text x='" + x + "' y='" + (BY - bh - 10) + "' font-size='23' font-weight='900' fill='" + (big ? "#d9302c" : "#161b28") + "' text-anchor='middle'>약 " + e[2] + "%</text>";
+      var lx = Math.min(Math.max(x, 140), 1300);
+      h += "<text x='" + lx + "' y='" + (BY + (e[0] === "트라이아스기 말" ? 56 : 30)) + "' font-size='" + (big ? 23 : 20) + "' font-weight='900' fill='" + (big ? "#d9302c" : "#161b28") + "' text-anchor='middle'>" + e[0] + "</text></g>";
+    });
+    svg.innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

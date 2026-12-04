@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 발전 방식과 에너지원 (통합과학2 Ⅱ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .chain { display: flex; align-items: center; gap: 12px; }
+  .chain .box { background: #fff; border: 4px solid var(--line); border-radius: 20px; padding: 14px 18px; text-align: center; min-width: 190px; font-size: 25px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+  .chain .box.end { border-color: #f59f00; background: #fff8db; }
+  .chain i { font-style: normal; font-size: 34px; color: var(--dim); font-weight: 900; }
+  .chains { display: grid; gap: 18px; }
+  .chains .nm { width: 170px; font-size: 30px; font-weight: 900; flex: none; }
+  .buckets { display: grid; grid-template-columns: 1.25fr 1.1fr .85fr; gap: 22px; margin-top: 22px; }
+  .bucket { background: #fff; border-radius: 20px; padding: 18px 22px; border-top: 10px solid var(--line); min-height: 380px; }
+  .bucket h3 { font-size: 29px; margin-bottom: 4px; }
+  .bucket .sb { font-size: 22px; color: var(--mute); margin-bottom: 12px; display: block; }
+  .bucket .it { font-size: 25px; font-weight: 800; padding: 10px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 8px; line-height: 1.35; }
+  .bucket .it small { display: block; font-size: 19px; font-weight: 500; color: var(--mute); margin-top: 2px; }
+  .bucket.s { border-top-color: var(--red); } .bucket.d { border-top-color: var(--blue); } .bucket.n { border-top-color: #f59f00; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .three .card { text-align: center; padding: 24px 22px; }
+  .three .ic { font-size: 60px; line-height: 1.1; }
+  .three b.t { display: block; font-size: 34px; margin: 10px 0 6px; letter-spacing: -.03em; }
+  .three span { font-size: 24px; color: var(--mute); line-height: 1.45; display: block; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .impact .card h3 { font-size: 32px; }
+  .impact ul { margin: 0; padding-left: 28px; }
+  .impact li { font-size: 26px; line-height: 1.5; margin-bottom: 6px; }
+  .both { margin-top: 20px; }
+  .both p { font-size: 26px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="불이 꺼진 섬마을과 그 앞에 놓인 자석과 코일">
+      <defs>
+        <linearGradient id="cv-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16324f"/><stop offset="1" stop-color="#0a1626"/></linearGradient>
+        <linearGradient id="cv-hill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b3a2e"/><stop offset="1" stop-color="#17201a"/></linearGradient>
+        <linearGradient id="cv-cu" x1="0" x2="1"><stop offset="0" stop-color="#8a4b12"/><stop offset=".5" stop-color="#f0a95b"/><stop offset="1" stop-color="#8a4b12"/></linearGradient>
+        <radialGradient id="cv-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe066" stop-opacity=".7"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="0" y="330" width="1600" height="190" fill="url(#cv-sea)"/>
+      <path d="M240 360 Q420 200 640 230 Q860 170 1080 260 Q1240 300 1360 360 Z" fill="url(#cv-hill)"/>
+      <g fill="#3a4250">
+        <rect x="520" y="268" width="70" height="56"/><polygon points="512,270 555,236 598,270"/>
+        <rect x="640" y="246" width="80" height="62"/><polygon points="632,248 680,210 728,248"/>
+        <rect x="780" y="256" width="66" height="56"/><polygon points="772,258 813,226 854,258"/>
+        <rect x="900" y="270" width="74" height="54"/><polygon points="892,272 937,240 982,272"/>
+      </g>
+      <g fill="#1c2129"><rect x="540" y="285" width="16" height="16"/><rect x="664" y="266" width="16" height="16"/><rect x="800" y="276" width="14" height="14"/><rect x="924" y="290" width="16" height="16"/></g>
+      <path d="M1360 360 L1500 330" stroke="#5c6675" stroke-width="4"/><path d="M1500 330 l20 -6 m-10 18 l14 10" stroke="#ff8787" stroke-width="4" fill="none"/>
+      <text x="1470" y="306" fill="#ff8787" font-size="22" font-weight="800" text-anchor="middle">끊긴 해저 전선</text>
+      <g transform="translate(160 120)">
+        <circle cx="140" cy="60" r="120" fill="url(#cv-glow)"/>
+        <rect x="0" y="40" width="80" height="40" fill="#e03131"/><rect x="80" y="40" width="80" height="40" fill="#1c7ed6"/>
+        <text x="40" y="70" fill="#fff" font-size="26" font-weight="900" text-anchor="middle">N</text><text x="120" y="70" fill="#fff" font-size="26" font-weight="900" text-anchor="middle">S</text>
+        <g fill="none" stroke="url(#cv-cu)" stroke-width="7"><ellipse cx="200" cy="60" rx="14" ry="48"/><ellipse cx="220" cy="60" rx="14" ry="48"/><ellipse cx="240" cy="60" rx="14" ry="48"/><ellipse cx="260" cy="60" rx="14" ry="48"/><ellipse cx="280" cy="60" rx="14" ry="48"/></g>
+      </g>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 섬과 건물의 크기는 보기 쉽게 줄였습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">통합과학2 · Ⅱ-2 에너지 전환과 활용 · 02</p>
+    <h1>발전 방식과 에너지원</h1>
+    <p class="sub" data-step="1">센 자석을 코일 옆에 두기만 하면 전기가 나올까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 발전기가 전기를 만드는 원리와, 그 발전기를 무엇으로 돌리는지에 따라 달라지는 발전 방식을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문에는 지금 답하지 않고 끝에서 다시 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="불 꺼진 섬" data-part="도입">
+  <p class="kicker">도입 · 태풍이 지나간 누리섬(가상의 섬)</p>
+  <h2>자석과 코일로 전기를 만들 수 있을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>해저 전선이 끊겨 섬 전체가 정전되었습니다. 수리선이 오려면 일주일. 학교 창고에는 <b>네오디뮴 자석</b>, <b>코일</b>(100·200·300회), 검류계, 자전거, 낡은 물레방아가 있습니다.</p>
+      <p class="small">마을이 쓰는 전기: 교류 220 V · 60 Hz</p>
+      <p class="mt">👵 이장님: “자석이 그렇게 세다니, 코일 옆에 딱 붙여 두기만 하면 전기가 나오지 않겠소?”</p>
+    </div>
+    <div class="card yel">
+      <h3>센 자석을 코일 옆에 가만히 두면?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 흐른다. 자석이 셀수록 계속 흐른다</div>
+        <div class="opt">㉡ 코일을 많이 감으면 가만히 있어도 흐른다</div>
+        <div class="opt">㉢ 흐르지 않는다. 움직일 때만 흐른다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요. 답은 실험으로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 시간에 태양 에너지가 지구에서 여러 에너지로 바뀌는 것을 봤어요. 오늘은 그 에너지를 우리가 쓰는 전기로 바꾸는 방법입니다. 섬이 정전됐는데 창고에 자석과 코일이 있어요.</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>전자기 유도</b><span>코일을 지나는 자기장이 변할 때 전류가 흐르는 현상</span></div>
+    <div class="card"><b>발전기</b><span>운동 에너지를 전기 에너지로 바꾸는 장치</span></div>
+    <div class="card"><b>터빈</b><span>증기·물·바람이 돌리는 날개 바퀴</span></div>
+    <div class="card"><b>화석 연료·핵에너지</b><span>물을 끓이는 열원</span></div>
+    <div class="card"><b>온실 기체</b><span>지구 복사를 흡수해 지표를 데우는 기체</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 전자기 유도 -->
+<section class="slide" id="s-induct" data-title="1831년 패러데이의 실험" data-part="① 전자기 유도">
+  <p class="kicker">① 전자기 유도 · 1831년 패러데이의 실험</p>
+  <h2>자석이 움직이는 순간에만 바늘이 흔들린다</h2>
+  <svg id="indSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="자석을 코일에 넣을 때, 넣은 채 가만히 둘 때, 뺄 때 검류계 바늘"></svg>
+  <p class="big" data-step="3" style="margin-top:6px">코일을 지나는 자기장이 <b class="blank" data-n="1" data-step="3">변할</b> 때만 전류가 흐른다</p>
+  <p class="big" data-step="4">이 현상 → <b class="blank" data-n="2" data-step="4">전자기 유도</b> &nbsp;<span class="small">(흐르는 전류 = 유도 전류)</span></p>
+  <aside class="script">
+    <p>1831년 패러데이가 한 실험 그대로입니다. 코일에 검류계를 잇고 막대자석을 움직여 봅니다.</p>
+    <p data-at="1">자석을 코일 속으로 밀어 넣는 순간, 바늘이 오른쪽으로 갑니다.</p>
+    <p data-at="2">넣은 채 가만히 두면? 바늘은 0으로 돌아옵니다. 자석이 아무리 세도요. 그래서 이장님 생각, ㉠과 ㉡은 틀렸어요.</p>
+    <p data-at="3">빼는 순간에는 반대쪽으로 흔들립니다. 정리하면 빈칸 1번, 자기장이 변할 때만 전류가 흐릅니다.</p>
+    <p data-at="4">빈칸 2번, 전자기 유도. 이때 흐르는 전류를 유도 전류라고 합니다. 오늘날 모든 발전기의 출발점이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 더 큰 전류 -->
+<section class="slide soft" id="s-bigger" data-title="유도 전류를 키우려면" data-part="① 전자기 유도">
+  <p class="kicker">① 전자기 유도 · 바늘을 더 크게 흔들려면</p>
+  <h2>무엇을 바꾸면 더 큰 전압이 생길까</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">⚡</div><b class="t">더 빠르게</b><span>자석(코일)을 빨리 움직여 자기장이 빠르게 변하게</span></div>
+    <div class="card" data-step="2"><div class="ic">🌀</div><b class="t">코일을 더 많이</b><span>100회 → 200회 → 300회</span></div>
+    <div class="card" data-step="3"><div class="ic">🧲</div><b class="t">더 센 자석</b><span>자기장이 셀수록</span></div>
+  </div>
+  <p class="formula center" data-step="4" style="margin-top:60px">유도 전압 ∝ 코일 <b class="blank" data-n="3" data-step="4">감은 수</b> × 자석의 세기 × 움직이는(회전) 빠르기</p>
+  <aside class="script">
+    <p>바늘을 더 크게 흔들려면 무엇을 바꾸면 될까요? 학생들에게 먼저 물어봅니다.</p>
+    <p data-at="1">빠르게 넣으면 바늘이 더 크게 흔들려요. 자기장이 빨리 변하니까요.</p>
+    <p data-at="2">코일을 더 많이 감아도 커집니다.</p>
+    <p data-at="3">더 센 자석을 써도 커지고요.</p>
+    <p data-at="4">세 가지를 한 줄로. 빈칸 3번, 코일 감은 수. 셋 중 하나라도 0이면, 곧 움직이지 않으면 전압도 0이라는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 발전기 -->
+<section class="slide" id="s-gen" data-title="발전기의 원리" data-part="② 발전기">
+  <p class="kicker">② 발전기 · 넣었다 뺐다 대신 돌린다</p>
+  <h2>자석 사이에서 코일을 계속 돌리면</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg viewBox="0 0 760 440" width="760" height="440" aria-label="두 자석 사이에서 손잡이로 코일을 돌리고, 코일에 이은 전구가 켜진다">
+      <defs>
+        <linearGradient id="gn-n" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#c92a2a"/></linearGradient>
+        <linearGradient id="gn-s" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+        <linearGradient id="gn-cu" x1="0" x2="1"><stop offset="0" stop-color="#9c5a1c"/><stop offset=".5" stop-color="#f4b26b"/><stop offset="1" stop-color="#9c5a1c"/></linearGradient>
+        <radialGradient id="gn-bulb" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff9db"/><stop offset=".6" stop-color="#ffe066"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+        <marker id="gn-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+      </defs>
+      <path d="M90 120 h110 v200 h-110 z" fill="url(#gn-n)"/><text x="145" y="232" font-size="44" font-weight="900" fill="#fff" text-anchor="middle">N</text>
+      <path d="M520 120 h110 v200 h-110 z" fill="url(#gn-s)"/><text x="575" y="232" font-size="44" font-weight="900" fill="#fff" text-anchor="middle">S</text>
+      <g stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 6"><line x1="200" y1="160" x2="520" y2="160"/><line x1="200" y1="220" x2="520" y2="220"/><line x1="200" y1="280" x2="520" y2="280"/></g>
+      <path d="M270 140 L450 175 L450 300 L270 265 Z" fill="none" stroke="url(#gn-cu)" stroke-width="12" stroke-linejoin="round"/>
+      <line x1="360" y1="90" x2="360" y2="350" stroke="#495057" stroke-width="6"/>
+      <path d="M300 74 A70 26 0 1 1 420 74" fill="none" stroke="#e8590c" stroke-width="5" marker-end="url(#gn-ar)" data-step="1"/>
+      <text x="470" y="60" font-size="25" font-weight="900" fill="#e8590c" data-step="1">회전 (운동 에너지)</text>
+      <rect x="340" y="350" width="40" height="18" rx="6" fill="#868e96"/><rect x="340" y="372" width="40" height="18" rx="6" fill="#868e96"/>
+      <path d="M380 359 H684 V300" fill="none" stroke="#495057" stroke-width="4"/><path d="M380 381 H716 V300" fill="none" stroke="#495057" stroke-width="4"/>
+      <g data-step="2"><circle cx="700" cy="270" r="56" fill="url(#gn-bulb)" opacity=".35"/></g>
+      <circle cx="700" cy="270" r="36" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/>
+      <circle cx="700" cy="270" r="36" fill="url(#gn-bulb)" data-step="2"/>
+      <rect x="682" y="300" width="36" height="22" fill="#868e96"/>
+      <text x="145" y="350" font-size="23" font-weight="800" fill="#5f6b80" text-anchor="middle">자석</text>
+      <text x="270" y="128" font-size="23" font-weight="800" fill="#9c5a1c" text-anchor="middle">코일</text>
+      <text x="700" y="215" font-size="23" font-weight="800" fill="#5f6b80" text-anchor="middle">전구</text>
+      <text x="756" y="432" font-size="17" fill="#7b8598" text-anchor="end">⚠ 코일 한 겹으로 단순화한 그림</text>
+    </svg>
+    <div>
+      <p data-step="1">코일이 돌면 코일을 지나는 자기장이 쉬지 않고 변한다 → 전류가 계속 흐른다</p>
+      <p class="big mt" data-step="2">발전기: <b class="blank" data-n="4" data-step="2">운동</b> 에너지 →<br><b class="blank" data-n="5" data-step="3">전기</b> 에너지</p>
+      <p class="small mt" data-step="3">돌 때마다 전류의 방향이 바뀐다 → 교류</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>자석을 넣었다 뺐다 하는 대신, 자석 사이에서 코일을 계속 돌리면 어떨까요?</p>
+    <p data-at="1">코일이 돌면 코일을 지나는 자기장이 쉬지 않고 변합니다. 그러니 전류가 계속 흐르죠.</p>
+    <p data-at="2">돌리는 힘, 곧 빈칸 4번, 운동 에너지를</p>
+    <p data-at="3">빈칸 5번, 전기 에너지로 바꾸는 장치가 발전기입니다. 반 바퀴마다 방향이 바뀌는 전류가 나오는데, 이것이 가정에 오는 교류예요.</p>
+  </aside>
+</section>
+
+<!-- 7 220 V 60 Hz -->
+<section class="slide" id="s-60hz" data-title="220 V · 60 Hz 맞추기" data-part="② 발전기">
+  <p class="kicker">② 발전기 · 마을 가전제품에 맞추기</p>
+  <h2>220 V, 60 Hz를 만들려면</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>주파수 = 1초 동안의 회전수</h3>
+      <p class="big" data-step="1">1초에 <b class="blank" data-n="6" data-step="1">60</b> 바퀴 → 60 Hz</p>
+      <p class="small">덜 돌면 주파수가 낮아지고, 더 돌면 높아진다</p>
+    </div>
+    <div class="card">
+      <h3>전압 ∝ 감은 수 × 자석의 세기 × 회전수</h3>
+      <p data-step="2" style="font-size:30px">예) 코일 <b>200회</b> × 자석 <b>0.20 T</b> × 1초 <b>60회</b><br>→ 약 <b class="c-orange">220 V</b></p>
+      <p class="small" data-step="2">(단원 화면의 단순화한 모형: 코일 넓이 약 206 cm², 전압은 교류의 실횻값)</p>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="3">자전거로 1초에 60바퀴를 일주일 내내? → <span class="c-blue">터빈을 다른 힘으로 돌리자</span></p>
+  <aside class="script">
+    <p>마을 가전제품은 220 V, 60 Hz에 맞춰져 있어요. 모자라도 넘쳐도 안 됩니다.</p>
+    <p data-at="1">주파수는 1초 동안 도는 횟수와 같습니다. 빈칸 6번, 60. 1초에 60바퀴를 돌려야 해요.</p>
+    <p data-at="2">회전수를 60에 묶어 두었으니 전압은 감은 수와 자석의 세기로 맞춥니다. 단원 화면 모형으로는 200회, 0.20 T이면 약 220 V예요. 실제 발전소는 코일 대신 전자석을 돌린다는 점도 말해 줍니다.</p>
+    <p data-at="3">그런데 사람이 1초에 60바퀴를 계속 돌릴 수는 없죠. 그래서 발전기에 날개, 곧 터빈을 달고 다른 것이 돌리게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 터빈을 무엇이 돌리나 -->
+<section class="slide soft" id="s-turbine" data-title="터빈을 무엇이 돌리나" data-part="③ 발전 방식">
+  <p class="kicker">③ 발전 방식 · 터빈을 무엇이 돌리는가</p>
+  <h2>여덟 가지 발전, 세 갈래로 나누면</h2>
+  <div class="buckets">
+    <div class="bucket s"><h3>🔥 증기가 터빈을 돌린다</h3><span class="sb">열원으로 물을 끓인다</span>
+      <div data-step="1"><div class="it">석탄 화력 · 천연가스 화력</div><div class="it">원자력<small>핵분열의 열 · '불 없는 보일러'</small></div><div class="it">지열<small>땅속 열로 만든 증기</small></div></div></div>
+    <div class="bucket d"><h3>💧 물·바람이 직접</h3><span class="sb">끓이는 과정이 없다</span>
+      <div data-step="2"><div class="it">수력<small>떨어지는 물</small></div><div class="it">풍력<small>바람이 날개를</small></div><div class="it">조력<small>밀물·썰물의 바닷물</small></div></div></div>
+    <div class="bucket n"><h3>☀️ 터빈이 없다</h3><span class="sb">곧바로 전기로</span>
+      <div data-step="3"><div class="it">태양광<small>태양 전지가 빛을 곧바로 전기로</small></div></div></div>
+  </div>
+  <p class="big center" data-step="4" style="margin-top:18px">화력·원자력·지열은 열원만 다를 뿐 물을 끓여 <b class="blank" data-n="7" data-step="4">증기</b>로 터빈을 돌린다</p>
+  <aside class="script">
+    <p>발전 방식 여덟 가지를 '터빈을 무엇이 돌리는가'로 나눠 봅시다. 하나씩 어디로 갈지 먼저 물어봅니다.</p>
+    <p data-at="1">석탄, 천연가스, 원자력, 지열은 모두 물을 끓여 증기를 만듭니다. 원자로는 불 없는 보일러예요.</p>
+    <p data-at="2">수력, 풍력, 조력은 물이나 바람이 날개를 직접 돌립니다.</p>
+    <p data-at="3">태양광은 돌아가는 부분이 없어요. 태양 전지가 빛을 곧바로 전기로 바꿉니다.</p>
+    <p data-at="4">빈칸 7번, 증기. 화력과 원자력은 열원만 다르고 나머지 과정은 같다는 것이 오늘의 핵심 가운데 하나입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 에너지 전환 과정 -->
+<section class="slide" id="s-chain" data-title="발전소의 에너지 전환 과정" data-part="③ 발전 방식">
+  <p class="kicker">③ 발전 방식 · 에너지 전환 과정</p>
+  <h2>무엇이 무엇으로 바뀌나</h2>
+  <div class="chains">
+    <div class="chain"><span class="nm">🔥 화력</span><div class="box"><b class="blank" data-n="8" data-step="1">화학</b> 에너지<br><span class="small">화석 연료</span></div><i>→</i><div class="box">열에너지<br><span class="small">보일러의 증기</span></div><i>→</i><div class="box">운동 에너지<br><span class="small">터빈</span></div><i>→</i><div class="box end">전기 에너지</div></div>
+    <div class="chain" data-step="2"><span class="nm">☢️ 원자력</span><div class="box"><b class="blank" data-n="9" data-step="2">핵</b> 에너지<br><span class="small">우라늄</span></div><i>→</i><div class="box">열에너지<br><span class="small">원자로의 증기</span></div><i>→</i><div class="box">운동 에너지<br><span class="small">터빈</span></div><i>→</i><div class="box end">전기 에너지</div></div>
+    <div class="chain" data-step="3"><span class="nm">💧 수력</span><div class="box">위치 에너지<br><span class="small">높은 곳의 물</span></div><i>→</i><div class="box">운동 에너지<br><span class="small">떨어지는 물</span></div><i>→</i><div class="box">운동 에너지<br><span class="small">터빈</span></div><i>→</i><div class="box end">전기 에너지</div></div>
+    <div class="chain" data-step="3"><span class="nm">☀️ 태양광</span><div class="box">빛에너지<br><span class="small">태양</span></div><i>→</i><div class="box end">전기 에너지<br><span class="small">태양 전지</span></div></div>
+  </div>
+  <aside class="script">
+    <p>화력 발전소의 에너지 전환입니다. 석탄이나 가스 속에 저장된 에너지는 무엇일까요?</p>
+    <p data-at="1">빈칸 8번, 화학 에너지. 태우면 열에너지, 증기가 터빈을 돌려 운동 에너지, 발전기에서 전기 에너지.</p>
+    <p data-at="2">원자력은 첫 칸만 다릅니다. 빈칸 9번, 우라늄 원자핵의 핵에너지. 나머지는 화력과 똑같아요.</p>
+    <p data-at="3">수력은 높은 곳 물의 위치 에너지에서, 태양광은 빛에너지에서 곧바로 전기로 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 10 CO2 비교 -->
+<section class="slide" id="s-co2" data-title="CO₂ 배출량 비교" data-part="③ 발전 방식">
+  <p class="kicker">③ 발전 방식 · 전기 1 kWh를 만들 때 나오는 CO₂</p>
+  <h2>발전 방식마다 CO₂는 얼마나 다를까</h2>
+  <svg id="co2Svg" viewBox="0 0 1400 450" width="1400" height="450" aria-label="발전 방식별 CO₂ 배출량과 발전 효율 막대그래프"></svg>
+  <p class="big" data-step="2" style="margin-top:4px">화력 820 ÷ 원자력 12 ≈ 약 <b class="blank" data-n="10" data-step="2">70</b> 배 &nbsp;<span class="small">화석 연료는 태우는 과정 자체에서 CO₂가 나온다</span></p>
+  <p class="note">CO₂ 배출량은 발전소를 짓고 연료를 캐는 과정까지 합친 값(IPCC 2014 중앙값, g/kWh). 효율은 단원 화면의 대푯값입니다.</p>
+  <aside class="script">
+    <p>같은 1 kWh의 전기를 만들 때 나오는 CO₂입니다. 발전소를 짓고 연료를 캐는 과정까지 다 합친 값이에요. 오른쪽 숫자는 효율입니다.</p>
+    <p data-at="1">화력이 압도적으로 큽니다. 나머지는 막대가 거의 안 보일 정도예요. 태양광·풍력도 0은 아닌데, 짓는 과정에서 나오기 때문입니다.</p>
+    <p data-at="2">화력은 원자력의 몇 배일까요? 820 나누기 12, 빈칸 10번, 약 70배. 섬이 1년에 1,000만 kWh를 화력으로 만들면 CO₂ 약 8,200톤이에요.</p>
+  </aside>
+</section>
+
+<!-- 11 온실 기체 -->
+<section class="slide soft" id="s-ghg" data-title="온실 효과에 가장 큰 몫은?" data-part="④ 발전소와 생활">
+  <p class="kicker">④ 발전소와 생활 · 오개념 짚기</p>
+  <h2>온실 효과에 가장 크게 기여하는 기체는?</h2>
+  <div class="cols w46" style="align-items:start">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 이산화 탄소</div>
+      <div class="opt wrong" data-step="1">㉡ 메테인</div>
+      <div class="opt right" data-step="1">㉢ 수증기</div>
+      <div class="opt wrong" data-step="1">㉣ 오존</div>
+    </div>
+    <div class="card">
+      <p class="big" data-step="1" style="margin:0 0 14px">자연적인 온실 효과의 가장 큰 몫 → <b class="blank" data-n="11" data-step="1">수증기</b></p>
+      <p data-step="2" style="font-size:27px">그런데 왜 이산화 탄소를 걱정할까?</p>
+      <p data-step="2" style="font-size:26px">수증기의 양은 주로 기온이 정한다. 사람이 내보낸 수증기는 며칠 안에 비로 내린다. <b>사람이 늘린 CO₂가 기온을 올리면 → 수증기가 따라 늘어 온난화를 더 키운다.</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>주민의 질문이에요. 온실 효과는 전부 이산화 탄소 탓일까요? 먼저 넷 중 하나를 고르게 합니다.</p>
+    <p data-at="1">빈칸 11번, 수증기. 의외라는 반응이 많을 거예요. 흔한 오개념입니다.</p>
+    <p data-at="2">그래도 기후 변화에서 CO₂를 이야기하는 까닭은, 사람이 늘린 CO₂는 쌓이고 그 결과 기온이 오르면 수증기까지 따라 늘어나기 때문이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 두 발전소의 영향 -->
+<section class="slide" id="s-impact" data-title="화석 연료 발전소와 핵발전소" data-part="④ 발전소와 생활">
+  <p class="kicker">④ 발전소와 생활 · 주민 설명회 자료</p>
+  <h2>어느 쪽도 공짜는 아니다</h2>
+  <div class="impact">
+    <div class="card red"><h3>🔥 화석 연료 발전소</h3>
+      <ul><li data-step="1">태울 때 <b class="blank" data-n="12" data-step="1">이산화 탄소</b>가 많이 나와 지구 온난화를 부추긴다</li>
+        <li data-step="1">미세 먼지, 황·질소 산화물로 대기 오염</li>
+        <li data-step="1">섬의 1년 전기에 석탄 약 <b>3,000톤</b></li></ul></div>
+    <div class="card violet"><h3>☢️ 핵발전소</h3>
+      <ul><li data-step="2">발전하는 동안 CO₂를 거의 내보내지 않는다</li>
+        <li data-step="2">섬의 1년 전기에 우라늄-235 약 <b>1.4 kg</b></li>
+        <li data-step="2"><b class="blank" data-n="13" data-step="2">방사성 폐기물</b>을 수만 년 넘게 보관해야 하고, 사고 위험이 있다</li></ul></div>
+  </div>
+  <div class="card both" data-step="3"><p><b>두 발전소 모두:</b> 날씨와 상관없이 대규모로 안정적인 전기 · 증기를 식힌 온배수가 바다 생태계에 영향 · 연료는 한정되어 있고 우리나라는 대부분 수입</p></div>
+  <aside class="script">
+    <p>우리나라 전기의 대부분은 화석 연료와 핵에너지를 열원으로 물을 끓여 만듭니다. 두 발전소가 생활에 미치는 영향을 정리해요.</p>
+    <p data-at="1">화석 연료는 빈칸 12번, 이산화 탄소와 대기 오염 물질이 문제입니다. 섬 하나 1년에 석탄 3,000톤이에요.</p>
+    <p data-at="2">핵발전은 같은 전기를 우라늄-235 1.4 kg으로 만들고 CO₂도 거의 없지만, 빈칸 13번, 방사성 폐기물과 사고 위험이라는 숙제가 남습니다. 체르노빌, 후쿠시마 사고를 예로 듭니다.</p>
+    <p data-at="3">둘 다 해당하는 것도 있어요. 어느 쪽도 공짜가 아니라는 결말 문장으로 마무리합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="s-check" data-title="처음 질문 다시 보기" data-part="정리">
+  <p class="kicker">확인 · 처음 질문으로</p>
+  <h2>센 자석을 코일 옆에 가만히 두면?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">㉠ 흐른다. 자석이 셀수록 계속 흐른다</div>
+    <div class="opt wrong" data-step="1">㉡ 코일을 많이 감으면 가만히 있어도 흐른다</div>
+    <div class="opt right" data-step="1">㉢ 흐르지 않는다. 움직일 때만 흐른다</div>
+  </div>
+  <p class="why mt" data-step="2">자석이 아무리 세고 코일을 아무리 많이 감아도, 코일을 지나는 자기장이 변하지 않으면 전류는 흐르지 않습니다. 감은 수와 자석의 세기는 '변할 때' 생기는 전압을 키울 뿐입니다.</p>
+  <aside class="script">
+    <p>처음 골랐던 답을 떠올리게 하고 다시 고르게 합니다.</p>
+    <p data-at="1">정답은 ㉢. ㉡을 고른 학생에게는 감은 수가 '변할 때'의 전압을 키운다는 점을 다시 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>섬에 다시 불이 켜졌다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">코일을 지나는 자기장이 <b>변할 때</b>만 전류가 흐른다 (<b>전자기 유도</b>) · 빠를수록, 많이 감을수록, 자석이 셀수록 전압이 크다</li>
+    <li data-k="2" data-step="2"><b>발전기</b>는 자석 사이에서 코일을 돌려 <b>운동 에너지 → 전기 에너지</b> · 1초 회전수 = 주파수</li>
+    <li data-k="3" data-step="3">화력·원자력·지열은 열원만 다르고 모두 <b>증기</b>로 <b>터빈</b>을 돌린다</li>
+    <li data-k="4" data-step="4">화석 연료는 CO₂와 대기 오염, 핵에너지는 방사성 폐기물과 사고 위험 → 어느 쪽도 공짜가 아니다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 발전기에서 일어나는 에너지 전환은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 전기 에너지 → 운동 에너지</div>
+        <div class="opt right" data-step="1">㉡ 운동 에너지 → 전기 에너지</div>
+        <div class="opt wrong" data-step="1">㉢ 화학 에너지 → 빛에너지</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 물을 끓인 증기로 터빈을 돌리지 <u>않는</u> 발전은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 원자력 발전</div>
+        <div class="opt wrong" data-step="2">㉡ 지열 발전</div>
+        <div class="opt right" data-step="2">㉢ 수력 발전</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. ㉠은 전동기(모터)에서 일어나는 전환이에요.</p>
+    <p data-at="2">2번은 ㉢. 수력은 떨어지는 물이 터빈을 직접 돌립니다.</p>
+  </aside>
+</section>
+
+<!-- 16 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「불 꺼진 섬」</h2>
+  <div class="cols">
+    <div class="card"><h3>자석을 직접 움직여 보세요</h3><p>검류계 바늘 관찰, 220 V·60 Hz 발전기 설계, 여섯 가지 발전 방식의 1년 계산서가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 사라진 98</h3><p>발전소에 넣은 에너지 100 가운데 우리 집 전구의 빛이 되는 것은 얼마일까요?</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면 이야기 ②의 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* ---- 전자기 유도: 세 칸 (넣을 때 · 가만히 · 뺄 때) ---- */
+  (function () {
+    var h = "<defs><linearGradient id='in-cu' x1='0' x2='1'><stop offset='0' stop-color='#9c5a1c'/><stop offset='.5' stop-color='#f4b26b'/><stop offset='1' stop-color='#9c5a1c'/></linearGradient>" +
+      "<marker id='in-ar' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#e8590c'/></marker></defs>";
+    var P = [
+      { t: "넣을 때", mx: 30, dir: 1, ang: 38, lab: "바늘 오른쪽(+)", c: "#e8590c" },
+      { t: "넣은 채 가만히", mx: 205, dir: 0, ang: 0, lab: "바늘 0", c: "#161b28" },
+      { t: "뺄 때", mx: 30, dir: -1, ang: -38, lab: "바늘 왼쪽(−)", c: "#1462d8" }
+    ];
+    P.forEach(function (p, i) {
+      var ox = i * 470, g = "<g transform='translate(" + ox + " 0)'><g data-step='" + (i + 1) + "'>";
+      g += "<rect x='4' y='4' width='452' height='352' rx='18' fill='#f2f5f9'/>";
+      g += "<text x='230' y='42' font-size='27' font-weight='900' fill='#161b28' text-anchor='middle'>" + p.t + "</text>";
+      /* 검류계 */
+      g += "<path d='M150 150 A80 80 0 0 1 310 150 Z' fill='#fff' stroke='#adb5bd' stroke-width='3'/>";
+      for (var k = -3; k <= 3; k++) { var a = (k * 20 - 90) * Math.PI / 180; g += "<line x1='" + (230 + Math.cos(a) * 66) + "' y1='" + (150 + Math.sin(a) * 66) + "' x2='" + (230 + Math.cos(a) * 76) + "' y2='" + (150 + Math.sin(a) * 76) + "' stroke='#495057' stroke-width='" + (k ? 2 : 3) + "'/>"; }
+      var na = (p.ang - 90) * Math.PI / 180;
+      g += "<line x1='230' y1='150' x2='" + (230 + Math.cos(na) * 64) + "' y2='" + (150 + Math.sin(na) * 64) + "' stroke='" + p.c + "' stroke-width='5' stroke-linecap='round'/><circle cx='230' cy='150' r='7' fill='#343a40'/>";
+      g += "<text x='230' y='184' font-size='22' font-weight='900' fill='" + p.c + "' text-anchor='middle'>" + p.lab + "</text>";
+      /* 도선 */
+      g += "<path d='M170 150 V200 H215 V240' fill='none' stroke='#495057' stroke-width='3'/><path d='M290 150 V200 H330 V240' fill='none' stroke='#495057' stroke-width='3'/>";
+      /* 코일 */
+      for (var c = 0; c < 7; c++) g += "<ellipse cx='" + (220 + c * 18) + "' cy='285' rx='13' ry='44' fill='none' stroke='url(#in-cu)' stroke-width='6'/>";
+      /* 자석 */
+      g += "<rect x='" + p.mx + "' y='268' width='70' height='34' fill='#e03131'/><rect x='" + (p.mx + 70) + "' y='268' width='70' height='34' fill='#1c7ed6'/>";
+      g += "<text x='" + (p.mx + 35) + "' y='294' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>N</text><text x='" + (p.mx + 105) + "' y='294' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>S</text>";
+      if (p.dir) { var y = 250, x0 = p.dir > 0 ? 40 : 160, x1 = p.dir > 0 ? 160 : 40; g += "<line x1='" + x0 + "' y1='" + y + "' x2='" + x1 + "' y2='" + y + "' stroke='#e8590c' stroke-width='5' marker-end='url(#in-ar)'/>"; }
+      else g += "<text x='275' y='350' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='middle'>자석이 멈춰 있다</text>";
+      h += g + "</g></g>";
+    });
+    document.getElementById("indSvg").innerHTML = h;
+  })();
+
+  /* ---- CO₂ 막대그래프 ---- */
+  (function () {
+    var D = [["🔥 화력", 820, 40], ["☀️ 태양광", 48, 20], ["🌋 지열", 38, 16], ["💧 수력", 24, 90], ["☢️ 원자력", 12, 33], ["💨 풍력", 11, 35]];
+    var X0 = 220, W = 900, h = "<text x='" + X0 + "' y='28' font-size='22' font-weight='800' fill='#5f6b80'>CO₂ 배출량 (g/kWh)</text><text x='1390' y='28' font-size='22' font-weight='800' fill='#5f6b80' text-anchor='end'>발전 효율</text>";
+    D.forEach(function (d, i) {
+      var y = 52 + i * 64, w = Math.max(4, d[1] / 820 * W), hot = i === 0, nuc = d[0].indexOf("원자력") >= 0;
+      var st = hot ? "" : " data-step='1'";
+      h += "<text x='0' y='" + (y + 36) + "' font-size='28' font-weight='900' fill='#161b28'>" + d[0] + "</text>";
+      h += "<rect x='" + X0 + "' y='" + y + "' width='" + W + "' height='48' rx='10' fill='#eef2f7'/>";
+      h += "<g" + st + "><rect x='" + X0 + "' y='" + y + "' width='" + w + "' height='48' rx='10' fill='" + (hot ? "#e03131" : (nuc ? "#7048e8" : "#2f9e44")) + "'/>";
+      h += "<text x='" + (hot ? X0 + w - 16 : X0 + w + 14) + "' y='" + (y + 35) + "' font-size='27' font-weight='900' fill='" + (hot ? "#fff" : "#161b28") + "' text-anchor='" + (hot ? "end" : "start") + "'>" + d[1] + "</text>";
+      h += "<text x='1390' y='" + (y + 35) + "' font-size='27' font-weight='800' fill='#5f6b80' text-anchor='end'>" + d[2] + "%</text></g>";
+    });
+    document.getElementById("co2Svg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

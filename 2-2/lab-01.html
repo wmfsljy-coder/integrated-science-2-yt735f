@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상실험 · 원자핵을 부딪쳐 보기 (통합과학2 Ⅱ-2 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 가상실험 — 칠판 강의(board-01.html) 「가상실험으로 확인」 장면에서 연다. 원자핵 충돌 모형: 온도에 따른 경향만 보여 준다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  * { box-sizing: border-box; }
+  :root { --ink: #161b28; --mute: #5f6b80; --line: #d5dbe6; --soft: #f2f5f9; --blue: #1462d8; --red: #d9302c; --green: #198a4a; --orange: #e8590c; --violet: #5f3dc4; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: var(--ink); word-break: keep-all; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 18px 22px 28px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  header .k { font-size: 15px; font-weight: 800; color: var(--mute); }
+  header h1 { font-size: 30px; font-weight: 900; letter-spacing: -.03em; margin: 2px 0 0; }
+  header nav a { font-size: 15px; font-weight: 800; color: var(--ink); text-decoration: none; padding: 8px 14px; border: 2px solid #c9d1dd; border-radius: 10px; background: #fff; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(330px, 1fr); gap: 18px; align-items: start; }
+  .panel { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 2px 12px rgba(20,30,50,.07); }
+  .box { position: relative; border-radius: 14px; overflow: hidden; background: #0b0e15; }
+  canvas { display: block; width: 100%; height: auto; }
+  .hud { position: absolute; left: 12px; top: 10px; right: 12px; display: flex; justify-content: space-between; color: #fff; font-size: 17px; font-weight: 900; pointer-events: none; }
+  .hud .big { font-size: 26px; color: #ffd43b; }
+  .legend { display: flex; gap: 18px; font-size: 15px; font-weight: 800; color: var(--mute); margin: 10px 2px 0; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 5px; }
+  h2 { font-size: 19px; font-weight: 900; margin: 16px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  .temps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .temps button { font: inherit; font-size: 15px; font-weight: 900; padding: 10px 4px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: var(--ink); cursor: pointer; line-height: 1.25; }
+  .temps button small { display: block; font-size: 11.5px; color: var(--orange); font-weight: 800; }
+  .temps button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .temps button.on small { color: #ffd43b; }
+  .run { display: flex; gap: 8px; margin-top: 10px; }
+  .run button { font: inherit; font-size: 17px; font-weight: 900; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; cursor: pointer; flex: 1; }
+  .run button.sec { background: #fff; color: var(--blue); flex: 0 0 auto; }
+  .run button:disabled { opacity: .45; cursor: default; }
+  .ask { font-size: 16px; font-weight: 800; background: #fff6cc; border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+  th { background: var(--soft); font-weight: 900; }
+  td.f { font-weight: 900; color: var(--orange); }
+  .ledger { background: var(--soft); border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.7; }
+  .ledger .row { display: flex; justify-content: space-between; }
+  .ledger .row b { font-weight: 900; }
+  .ledger .res { display: none; border-top: 2px dashed var(--line); margin-top: 6px; padding-top: 6px; color: var(--orange); font-weight: 900; }
+  .ledger.open .res { display: block; }
+  .ledger button { font: inherit; font-size: 15px; font-weight: 900; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--orange); background: #fff; color: var(--orange); cursor: pointer; margin-top: 8px; }
+  .ledger.open button { display: none; }
+  .note { font-size: 14px; color: var(--mute); margin: 12px 0 0; line-height: 1.55; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 24px; } .temps { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="k">통합과학2 Ⅱ-2 01 · 태양 에너지의 생성과 전환 · 가상실험</div><h1>수소 원자핵을 부딪쳐 보기</h1></div>
+    <nav><a href="board-01.html#10">← 칠판 강의</a><a href="index.html">단원 화면</a></nav>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="box">
+        <canvas id="cv" width="900" height="560" aria-label="상자 안에서 수소 원자핵이 움직이며 부딪치는 모습. 합쳐지면 빛이 번쩍인다"></canvas>
+        <div class="hud"><span id="hT">1000만 K</span><span>남은 시간 <span id="hS">10.0</span>초</span><span>합쳐짐 <span class="big" id="hF">0</span>번</span></div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#ff6b6b"></i>수소 원자핵(+)</span>
+        <span><i class="dot" style="background:#b197fc"></i>합쳐져 생긴 원자핵</span>
+        <span><i class="dot" style="background:#ffd43b"></i>방출된 에너지</span>
+      </div>
+      <p class="note">⚠ 모형입니다. 원자핵의 크기와 속력은 보기 좋게 바꾸었고, 합쳐지는 확률은 온도에 따른 <b>경향</b>만 나타냅니다. 실제 태양에서 수소 원자핵 4개가 헬륨이 되는 과정은 여러 단계를 거치고 훨씬 드물게 일어납니다. 합쳐진 원자핵은 새 수소 원자핵으로 바꿔 넣어 개수를 유지합니다.</p>
+    </div>
+
+    <div class="panel">
+      <h2>① 온도 고르기</h2>
+      <div class="temps" id="temps"></div>
+      <div class="run"><button type="button" id="go">▶ 10초 실험</button><button type="button" class="sec" id="stop" disabled>■ 멈추기</button></div>
+      <p class="ask">예상해 보세요. 온도를 높이면 10초 동안 합쳐지는 수는 어떻게 될까요? 태양 중심(약 1500만 K)에서는?</p>
+
+      <h2>② 기록</h2>
+      <table>
+        <thead><tr><th>온도</th><th>충돌 수</th><th>합쳐진 수</th></tr></thead>
+        <tbody id="rec"></tbody>
+      </table>
+
+      <h2>③ 질량 장부</h2>
+      <div class="ledger" id="led">
+        <div class="row"><span>반응 전 · 수소 원자핵 4개</span><b>4 × 1.0073 = 4.0292 u</b></div>
+        <div class="row"><span>반응 후 · 헬륨 원자핵 1개</span><b>4.0015 u</b></div>
+        <div class="res">줄어든 질량 0.0277 u (약 0.7 %) → E = Δm × c²<br>수소 1 kg이 헬륨이 되면 약 6×10¹⁴ J, 석탄 1 kg의 약 2000만 배</div>
+        <button type="button" id="ledBtn">예상한 뒤 질량 비교하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv = document.getElementById("cv"), cx = cv.getContext("2d"), W = cv.width, Hh = cv.height;
+  var TEMPS = [{ T: 1e7, n: "1000만 K" }, { T: 1.5e7, n: "1500만 K", s: "태양 중심" }, { T: 5e7, n: "5000만 K" }, { T: 1e8, n: "1억 K" }, { T: 3e8, n: "3억 K" }];
+  var N = 40, R = 11, DUR = 10;
+  var EG = 500, C = 5;                      /* 합쳐질 확률 = C·exp(−√(EG/E)), E: 충돌 에너지(keV) — 모형용 상수 */
+  var cur = 0, P = [], fx = [], running = false, left = DUR, fused = 0, hits = 0, last = 0, raf = 0, rec = {};
+  function gauss() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function sig() { return 34 * Math.sqrt(TEMPS[cur].T / 1e7); }       /* 화면 속력 px/s */
+  function kT() { return 8.617e-8 * TEMPS[cur].T; }                   /* keV */
+  function spawn(p) { var s = sig(); p.x = R + Math.random() * (W - 2 * R); p.y = R + Math.random() * (Hh - 2 * R); p.vx = gauss() * s; p.vy = gauss() * s; return p; }
+  function init() { P = []; for (var i = 0; i < N; i++) P.push(spawn({})); fx = []; }
+  function rescale(f) { P.forEach(function (p) { p.vx *= f; p.vy *= f; }); }
+
+  function step(dt) {
+    var i, j, p, q;
+    for (i = 0; i < P.length; i++) {
+      p = P[i]; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < R) { p.x = R; p.vx = Math.abs(p.vx); } if (p.x > W - R) { p.x = W - R; p.vx = -Math.abs(p.vx); }
+      if (p.y < R) { p.y = R; p.vy = Math.abs(p.vy); } if (p.y > Hh - R) { p.y = Hh - R; p.vy = -Math.abs(p.vy); }
+    }
+    var s = sig();
+    for (i = 0; i < P.length; i++) for (j = i + 1; j < P.length; j++) {
+      p = P[i]; q = P[j];
+      var dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy;
+      if (d2 >= 4 * R * R || d2 === 0) continue;
+      var d = Math.sqrt(d2), nx = dx / d, ny = dy / d, rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+      if (rv >= 0) continue;                                  /* 이미 멀어지는 중 */
+      hits++;
+      var vr2 = (q.vx - p.vx) * (q.vx - p.vx) + (q.vy - p.vy) * (q.vy - p.vy);
+      var E = kT() * vr2 / (2 * s * s);
+      var prob = Math.min(1, C * Math.exp(-Math.sqrt(EG / Math.max(E, 1e-6))));
+      if (Math.random() < prob) {
+        fused++; fx.push({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, t: 0 });
+        spawn(p); spawn(q);
+      } else {                                                 /* 튕겨 나감 (같은 질량 탄성 충돌) */
+        p.vx += rv * nx; p.vy += rv * ny; q.vx -= rv * nx; q.vy -= rv * ny;
+        var o = (2 * R - d) / 2; p.x -= nx * o; p.y -= ny * o; q.x += nx * o; q.y += ny * o;
+      }
+    }
+  }
+  function draw() {
+    cx.fillStyle = "#0b0e15"; cx.fillRect(0, 0, W, Hh);
+    fx.forEach(function (f) {
+      var a = Math.max(0, 1 - f.t);
+      cx.beginPath(); cx.arc(f.x, f.y, 16 + f.t * 60, 0, Math.PI * 2); cx.strokeStyle = "rgba(255,212,59," + a + ")"; cx.lineWidth = 5; cx.stroke();
+      cx.beginPath(); cx.arc(f.x, f.y, 13, 0, Math.PI * 2); cx.fillStyle = "rgba(177,151,252," + a + ")"; cx.fill();
+      if (f.t < 0.8) { cx.fillStyle = "rgba(255,212,59," + a + ")"; cx.font = "900 22px 'Gothic A1', sans-serif"; var tx = f.x > W - 120 ? f.x - 110 : f.x + 18, ty = f.y < 50 ? f.y + 34 : f.y - 14; cx.fillText("+에너지", tx, ty); }
+    });
+    P.forEach(function (p) {
+      cx.beginPath(); cx.arc(p.x, p.y, R, 0, Math.PI * 2); cx.fillStyle = "#ff6b6b"; cx.fill();
+      cx.fillStyle = "#fff"; cx.font = "900 15px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("+", p.x, p.y + 1); cx.textAlign = "start"; cx.textBaseline = "alphabetic";
+    });
+  }
+  function hud() {
+    document.getElementById("hT").textContent = TEMPS[cur].n;
+    document.getElementById("hS").textContent = left.toFixed(1);
+    document.getElementById("hF").textContent = fused;
+  }
+  function frame(ts) {
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    var sub = Math.max(1, Math.ceil(sig() * dt / (R * 0.6)));
+    for (var k = 0; k < sub; k++) step(dt / sub);
+    fx.forEach(function (f) { f.t += dt; }); fx = fx.filter(function (f) { return f.t < 1.2; });
+    left = Math.max(0, left - dt);
+    draw(); hud();
+    if (left <= 0) { finish(); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function finish() {
+    running = false; cancelAnimationFrame(raf);
+    rec[cur] = { hits: hits, fused: fused }; table();
+    document.getElementById("go").disabled = false; document.getElementById("stop").disabled = true;
+    fx = []; draw(); hud();
+  }
+  function table() {
+    var h = "";
+    TEMPS.forEach(function (t, i) { var r = rec[i]; h += "<tr><td>" + t.n + (t.s ? " <small>(" + t.s + ")</small>" : "") + "</td><td>" + (r ? r.hits : "") + "</td><td class='f'>" + (r ? r.fused : "") + "</td></tr>"; });
+    document.getElementById("rec").innerHTML = h;
+  }
+  function choose(i) {
+    if (running) return;
+    var f = Math.sqrt(TEMPS[i].T / TEMPS[cur].T); cur = i; rescale(f);
+    left = DUR; fused = 0; hits = 0;
+    Array.prototype.forEach.call(document.querySelectorAll("#temps button"), function (b, k) { b.classList.toggle("on", k === i); });
+    draw(); hud();
+  }
+  var tb = document.getElementById("temps");
+  TEMPS.forEach(function (t, i) {
+    var b = document.createElement("button"); b.type = "button";
+    b.innerHTML = t.n + (t.s ? "<small>" + t.s + "</small>" : "");
+    b.addEventListener("click", function () { choose(i); }); tb.appendChild(b);
+  });
+  document.getElementById("go").addEventListener("click", function () {
+    if (running) return;
+    left = DUR; fused = 0; hits = 0; running = true;
+    document.getElementById("go").disabled = true; document.getElementById("stop").disabled = false;
+    last = performance.now(); raf = requestAnimationFrame(frame);
+  });
+  document.getElementById("stop").addEventListener("click", function () { if (running) { running = false; cancelAnimationFrame(raf); document.getElementById("go").disabled = false; document.getElementById("stop").disabled = true; } });
+  document.getElementById("ledBtn").addEventListener("click", function () { document.getElementById("led").classList.add("open"); });
+  init(); choose(0); table();
+  /* 움직임 줄이기 설정이어도 실험은 단추를 눌러야만 10초 동안 움직이고 멈춘다(자동 재생 없음). */
+  if (REDUCE) { /* 변화 없음: 처음부터 멈춘 상태 */ }
+})();
+</script>
+</body>
+</html>

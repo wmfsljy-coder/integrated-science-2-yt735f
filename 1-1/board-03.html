@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 생물다양성의 의미 (통합과학2 Ⅰ-1 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; }
+  .lines p { margin-bottom: 18px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .facts .card h3 { font-size: 32px; }
+  .facts .card p { font-size: 26px; line-height: 1.5; margin: 0 0 6px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.55; margin: 0 0 10px; }
+  .lv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .lv .card { min-height: 300px; border-top: 10px solid var(--line); }
+  .lv .ic { font-size: 54px; }
+  .lv h3 { font-size: 32px; margin: 8px 0 6px; }
+  .lv .def { font-size: 24px; color: var(--mute); line-height: 1.45; margin-bottom: 10px; display: block; }
+  .lv p { font-size: 24px; line-height: 1.45; margin: 0 0 6px; }
+  .lv .g { border-top-color: var(--violet); } .lv .s { border-top-color: var(--blue); } .lv .e { border-top-color: var(--green); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, .opts.sm .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="두 감자밭의 땅속 단면: 왼쪽은 모두 같은 감자, 오른쪽은 색과 모양이 제각각인 감자">
+      <defs>
+        <linearGradient id="cv-soil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a5536"/><stop offset="1" stop-color="#4a3220"/></linearGradient>
+        <linearGradient id="cv-top" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#74b816"/><stop offset="1" stop-color="#2b8a3e"/></linearGradient>
+      </defs>
+      <g id="cv-fields"></g>
+      <text x="460" y="500" fill="#c9d1df" font-size="24" font-weight="900" text-anchor="middle">1845년 아일랜드의 밭</text>
+      <text x="1140" y="500" fill="#c9d1df" font-size="24" font-weight="900" text-anchor="middle">안데스의 계단밭</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 감자 크기와 땅속 깊이는 보기 쉽게 크게 그렸습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">통합과학2 · Ⅰ-1 지구 환경 변화와 생물다양성 · 03</p>
+    <h1>생물다양성의 의미</h1>
+    <p class="sub" data-step="1">같은 역병이 휩쓸어도 무너진 밭은 한쪽뿐이었다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 지난 시간에 본 생물다양성이 왜 중요한지, 밭과 숲과 들판에서 확인합니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">두 밭의 땅속을 비교해 보게 하고, 무엇이 다른지만 말하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="병 하나에 무너진 밭" data-part="도입">
+  <p class="kicker">도입 · 같은 이유로 무너진 두 농장</p>
+  <h2>병 하나에 나라 전체의 밭이 무너졌다</h2>
+  <div class="facts">
+    <div class="card"><h3>🥔 1845년 아일랜드</h3><p>감자 역병이 돌자 나라 전체의 감자밭이 한꺼번에 썩었다</p><p>대기근(1845~1852): 약 100만 명 사망, 100만 명 이상이 나라를 떠남</p><p class="small">농민 대부분이 수확량이 많은 ‘럼퍼’ 한 품종만 씨감자를 잘라 심었다</p></div>
+    <div class="card"><h3>🍌 1950년대 바나나 농장</h3><p>흙 속 곰팡이가 일으키는 파나마병으로 ‘그로 미셸’ 품종의 상업 재배가 불가능해졌다</p><p>1960년대에 지금의 캐번디시 품종으로 교체</p></div>
+  </div>
+  <div class="card yel mt">
+    <p style="margin:0"><b>첫 추리</b> · 아일랜드의 감자밭과 그로 미셸 농장은 왜 병 하나에 한꺼번에 무너졌을까요?</p>
+    <p class="small" data-step="1" style="margin:8px 0 0">감자의 고향 안데스에는 수천 가지 품종이 있는데, 그곳 밭은 통째로 무너진 적이 없습니다.</p>
+  </div>
+  <aside class="script">
+    <p>1950년대까지 세계인이 먹던 바나나는 지금 바나나가 아니었습니다. 그로 미셸이라는 품종이었는데 병 하나에 사라졌어요. 100년 전 아일랜드에서는 더 끔찍한 일이 있었습니다.</p>
+    <p data-at="1">까닭을 한 문장으로 말하게 하고 답은 주지 않습니다. 안데스와의 차이를 힌트로만 던집니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>유전적 다양성</b><span>같은 종 안에서 유전자가 다양한 정도</span></div>
+    <div class="card"><b>종 다양성</b><span>한 지역에 사는 종의 수와 고른 정도</span></div>
+    <div class="card"><b>생태계 다양성</b><span>숲·갯벌·습지처럼 생태계의 종류가 다양한 정도</span></div>
+    <div class="card"><b>종 풍부도와 균등도</b><span>종이 몇 종인가, 얼마나 고르게 있는가</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 네 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 복제 밭 -->
+<section class="slide" id="s-clone" data-title="똑같은 감자만 심은 밭" data-part="① 유전적 다양성">
+  <p class="kicker">① 유전적 다양성 · 역병균이 지나간 뒤</p>
+  <h2>무너진 밭과 버틴 밭의 차이</h2>
+  <svg id="fieldSvg" class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="한 품종만 심은 밭과 여러 품종을 섞어 심은 밭에 역병이 지나간 결과"></svg>
+  <p data-step="1">씨감자·곁순으로 번식 → 밭 전체가 유전적으로 같은 <b class="blank" data-n="1" data-step="1">복제</b> 개체</p>
+  <p data-step="3">같은 종 안에서 유전자가 다양한 정도 → <b class="blank" data-n="2" data-step="3">유전적 다양성</b></p>
+  <aside class="script">
+    <p>왼쪽은 럼퍼 한 품종만 심은 밭, 오른쪽은 여러 품종을 섞어 심은 밭입니다. 색이 품종이에요.</p>
+    <p data-at="1">감자는 씨감자를 잘라 심고, 바나나는 땅속줄기에서 돋은 곁순으로 번식시킵니다. 그래서 밭 전체가 빈칸 1번, 복제 개체, 유전적으로 똑같아요.</p>
+    <p data-at="2">역병균이 지나갑니다. 병원균 하나가 저항성 없는 한 개체를 뚫으면 똑같은 나머지도 모두 뚫려요. 왼쪽 밭은 전부 무너지고, 오른쪽은 그 병에 약한 품종만 피해를 봅니다.</p>
+    <p data-at="3">범인은 병원균이 아니라 '똑같음'이었어요. 같은 종 안에서 유전자가 다양한 정도, 빈칸 2번, 유전적 다양성입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 유전적 다양성의 의미 -->
+<section class="slide soft" id="s-gmean" data-title="유전적 다양성이 높으면" data-part="① 유전적 다양성">
+  <p class="kicker">① 유전적 다양성 · 왜 중요할까</p>
+  <h2>환경이 급변해도 누군가는 살아남는다</h2>
+  <div class="cols">
+    <div class="card"><h3>유전적 다양성이 높은 집단</h3>
+      <p data-step="1">환경이 급변해도 살아남는 개체가 있다 → 멸종할 위험이 낮다</p>
+      <p data-step="2">그 차이, 곧 <b class="blank" data-n="3" data-step="2">변이</b>가 자연선택의 재료가 된다</p></div>
+    <div class="card"><h3>단원 화면의 밭 실험</h3>
+      <p>품종 ①(럼퍼)이 수확량이 가장 많고, 번호가 커질수록 5%씩 적다</p>
+      <p data-step="3">너무 적게 섞으면 → 병에 무너진다</p>
+      <p data-step="3">너무 많이 섞으면 → 수확량이 모자란다</p>
+      <p class="small" data-step="3">6년 동안 기근 없이 버티는 설계는 단원 화면에서 직접 찾아보세요.</p></div>
+  </div>
+  <p class="note">밭 화면은 “역병균 하나가 품종 하나만 감염시킨다”고 가정한 단순화한 모형입니다. 실제 저항성은 여러 유전자가 관여하고, 병원균도 진화합니다.</p>
+  <aside class="script">
+    <p>유전적 다양성이 높은 집단은 왜 유리할까요?</p>
+    <p data-at="1">환경이 갑자기 바뀌어도 그 환경을 견디는 개체가 일부는 있어서, 집단 전체가 사라질 위험이 낮습니다.</p>
+    <p data-at="2">빈칸 3번, 변이. 지난 시간의 핀치 부리처럼, 이 차이가 자연선택의 재료입니다.</p>
+    <p data-at="3">그렇다고 무조건 많이 섞는 게 답은 아니에요. 수확량과 안전 사이의 균형, 단원 화면에서 직접 찾게 합니다. 답은 말하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 종 다양성 -->
+<section class="slide" id="s-sp" data-title="종 풍부도와 종 균등도" data-part="② 종 다양성">
+  <p class="kicker">② 종 다양성 · 나무 100그루의 두 숲</p>
+  <h2>네 종이 사는 두 숲, 어느 쪽이 더 다양할까</h2>
+  <svg id="forestSvg" class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="네 종이 25그루씩인 숲과 한 종이 85그루인 숲"></svg>
+  <p data-step="1">한 지역에 사는 종의 다양한 정도 → <b class="blank" data-n="4" data-step="1">종 다양성</b></p>
+  <div class="cols" style="gap:30px">
+    <p data-step="2" style="margin:0">종의 수 → <b class="blank" data-n="5" data-step="2">종 풍부도</b> <span class="small">(두 숲 모두 4종)</span></p>
+    <p data-step="3" style="margin:0">각 종이 고르게 있는 정도 → <b class="blank" data-n="6" data-step="3">종 균등도</b></p>
+  </div>
+  <aside class="script">
+    <p>나무 100그루가 있는 숲 두 곳입니다. (가)는 네 종이 25그루씩, (나)는 참나무가 85그루, 나머지 세 종이 5그루씩이에요.</p>
+    <p data-at="1">한 지역에 얼마나 다양한 종이 사는지, 빈칸 4번, 종 다양성입니다. 종의 수만 세면 될까요?</p>
+    <p data-at="2">종의 수, 빈칸 5번, 종 풍부도. 두 숲 모두 4종이라 같습니다.</p>
+    <p data-at="3">그런데 (나) 숲을 걸으면 거의 참나무만 보이죠. 각 종이 얼마나 고르게 있는지, 빈칸 6번, 종 균등도까지 함께 봐야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 다양성 지수 -->
+<section class="slide soft" id="s-index" data-title="다양성 지수로 계산하기" data-part="② 종 다양성">
+  <p class="kicker">② 종 다양성 · 다양성 지수(심슨 지수)</p>
+  <h2>아무렇게나 두 그루를 골랐을 때 서로 다른 종일 확률</h2>
+  <p class="formula" style="text-align:center">D = 1 − Σp² &nbsp;<span class="small">(p: 각 종의 비율)</span></p>
+  <div class="cols mt" style="gap:30px">
+    <div class="card"><h3>(가) 25 · 25 · 25 · 25</h3>
+      <p class="eq" data-step="1">1 − 4 × 0.25² = 1 − 0.25</p>
+      <p class="eq" data-step="1">= <b class="blank" data-n="7" data-step="1">0.75</b></p></div>
+    <div class="card"><h3>(나) 85 · 5 · 5 · 5</h3>
+      <p class="eq" data-step="2">1 − (0.85² + 3 × 0.05²) = 1 − 0.73</p>
+      <p class="eq" data-step="2">= <b class="blank" data-n="8" data-step="2">0.27</b></p></div>
+  </div>
+  <p class="big center mt" data-step="3">종 풍부도가 같으면 <span class="c-blue">균등도가 높은 쪽</span>이 종 다양성이 높다</p>
+  <aside class="script">
+    <p>종 다양성을 숫자로 나타내는 방법 하나입니다. D는 숲에서 아무렇게나 두 그루를 골랐을 때 서로 다른 종일 확률이에요. 한 종뿐이면 늘 같은 종이니 0입니다.</p>
+    <p data-at="1">(가)는 각 종 비율이 0.25. 제곱해서 네 번 더하면 0.25, 1에서 빼면 빈칸 7번, 0.75. 네 종으로 낼 수 있는 가장 큰 값이에요.</p>
+    <p data-at="2">(나)는 0.85의 제곱 0.7225에 0.05의 제곱 세 개 0.0075를 더해 0.73. 1에서 빼면 빈칸 8번, 0.27.</p>
+    <p data-at="3">종 수는 같아도 (가)가 훨씬 다양합니다. 단원 화면에서 '세 종뿐인데 0.6 넘는 숲'도 만들어 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 먹이 그물 -->
+<section class="slide" id="s-web" data-title="개구리가 사라지면" data-part="② 종 다양성">
+  <p class="kicker">② 종 다양성 · 두 들판에서 똑같이 개구리를 없애면</p>
+  <h2>종이 많으면 왜 좋을까</h2>
+  <svg id="webSvg" class="graph" viewBox="0 0 1400 440" width="1400" height="440" aria-label="종이 적은 들판의 먹이 사슬과 종이 많은 들판의 먹이 그물에서 개구리를 없앤 결과"></svg>
+  <p data-step="3">종 다양성이 높으면 <b class="blank" data-n="9" data-step="3">먹이 그물</b>이 복잡해 한 종이 사라져도 생태계 <b class="blank" data-n="10" data-step="3">평형</b>이 쉽게 깨지지 않는다</p>
+  <aside class="script">
+    <p>왼쪽은 종이 적어 먹이 관계가 한 줄인 들판, 오른쪽은 종이 많아 그물처럼 얽힌 들판입니다. 화살표는 먹히는 쪽에서 먹는 쪽으로 갑니다. 규칙은 하나, 먹이를 모두 잃은 동물은 사라져요.</p>
+    <p data-at="1">왼쪽에서 개구리를 없앱니다. 뱀은 먹이가 개구리뿐이라 사라지고, 매도 먹이인 뱀을 잃어 사라집니다.</p>
+    <p data-at="2">오른쪽에서 똑같이 개구리를 없앱니다. 뱀은 들쥐를 먹으면 되고, 매도 먹이가 여럿이에요. 아무도 사라지지 않습니다.</p>
+    <p data-at="3">빈칸 9번, 먹이 그물. 빈칸 10번, 평형. 실제로는 먹이가 줄기만 해도 개체 수가 흔들린다는 점도 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 세 층위 -->
+<section class="slide soft" id="s-levels" data-title="생물다양성의 세 층위" data-part="③ 세 층위">
+  <p class="kicker">③ 세 층위 · 밭, 숲, 들판에서 본 것</p>
+  <h2>생물다양성은 세 층위로 나눈다</h2>
+  <div class="lv">
+    <div class="card g"><div class="ic">🧬</div><h3>유전적 다양성</h3><span class="def">같은 종 안에서 유전자가 다양한 정도</span><p data-step="1">· 무당벌레의 등 무늬가 개체마다 다름</p><p data-step="1">· 안데스의 감자 품종 수십 가지</p></div>
+    <div class="card s"><div class="ic">🐾</div><h3>종 다양성</h3><span class="def">한 지역에 사는 종의 수와 고른 정도</span><p data-step="2">· 갯벌에 게·조개·갯지렁이가 고르게 산다</p><p data-step="2">· 외래종 한 종이 호수를 뒤덮어 토종 물고기가 줄었다</p></div>
+    <div class="card e" data-step="3"><div class="ic">🏞️</div><h3><b class="blank" data-n="11" data-step="3">생태계 다양성</b></h3><span class="def">생태계의 종류가 다양한 정도</span><p>· 우리나라에 숲·하천·갯벌·습지·농경지가 함께 있다</p></div>
+  </div>
+  <p class="big center mt" data-step="4">세 층위는 서로를 떠받친다 <span class="small">(다양한 생태계 → 더 많은 종과 유전자가 깃든다)</span></p>
+  <aside class="script">
+    <p>밭에서 본 것이 같은 종 안의 유전적 다양성, 숲과 들판에서 본 것이 종 다양성이었어요.</p>
+    <p data-at="1">예를 들어 봅니다. 무당벌레 무늬, 감자 품종은 모두 한 종 안의 차이입니다.</p>
+    <p data-at="2">갯벌의 여러 종, 외래종이 뒤덮은 호수는 종 다양성의 이야기예요.</p>
+    <p data-at="3">세 번째 층위, 빈칸 11번, 생태계 다양성. 숲·갯벌·습지·사막처럼 생태계 자체의 종류입니다.</p>
+    <p data-at="4">생태계가 다양할수록 서로 다른 환경에 적응한 더 많은 종과 유전자가 깃들 수 있어요. 세 층위는 따로가 아닙니다.</p>
+  </aside>
+</section>
+
+<!-- 10 확인 -->
+<section class="slide" id="s-check" data-title="어느 층위일까" data-part="③ 세 층위">
+  <p class="kicker">③ 세 층위 · 확인</p>
+  <h2>“치타는 개체 사이의 유전자 차이가 매우 작아 전염병에 약하다.” 어느 층위의 이야기일까?</h2>
+  <div class="opts sm" style="max-width:1100px">
+    <div class="opt right" data-step="1">① 유전적 다양성</div>
+    <div class="opt wrong" data-step="1">② 종 다양성</div>
+    <div class="opt wrong" data-step="1">③ 생태계 다양성</div>
+  </div>
+  <p class="why mt" data-step="2">치타라는 한 종 안의 이야기입니다. 유전적 다양성이 낮으면 아일랜드의 감자밭처럼 병 하나에 집단 전체가 위험해집니다.</p>
+  <aside class="script">
+    <p>손가락으로 번호를 들게 합니다.</p>
+    <p data-at="1">정답은 ①. '종'이라는 말이 들어 있어도 한 종 안의 차이면 유전적 다양성입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 지금도 -->
+<section class="slide soft" id="s-now" data-title="바나나는 지금도 위험하다" data-part="③ 세 층위">
+  <p class="kicker">③ 세 층위 · 지금 우리 식탁</p>
+  <h2>이야기는 끝나지 않았다</h2>
+  <div class="cols">
+    <div class="card"><h3>🍌 다시 한 품종</h3><p>오늘날 세계의 수출용 바나나는 다시 <b>캐번디시</b> 한 품종에 기대고 있다</p><p data-step="1" class="c-red" style="font-weight:900">새로운 파나마병(TR4)이 퍼지고 있다</p></div>
+    <div class="card green" data-step="2"><h3>🌱 스발바르 국제 종자 저장고</h3><p>노르웨이, 2008년 개관</p><p>세계 곳곳에서 작물의 다양한 <b class="blank" data-n="12" data-step="2">품종</b>을 보존한다</p></div>
+  </div>
+  <aside class="script">
+    <p>그로 미셸의 빈자리를 채운 캐번디시, 지금 세계 수출용 바나나는 다시 이 한 품종이에요.</p>
+    <p data-at="1">그리고 캐번디시를 감염시키는 새로운 파나마병 TR4가 퍼지고 있습니다. 같은 일이 되풀이될 수 있는 거죠.</p>
+    <p data-at="2">그래서 노르웨이 스발바르의 종자 저장고처럼 작물의 다양한 빈칸 12번, 품종을 보존합니다. 진해만 대구 방류 이야기(단원 화면)로 "같은 부모의 어린 대구를 많이 풀면 유전적 다양성은?"이라고 물어봐도 좋습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>범인은 병원균이 아니라 ‘똑같음’이었다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">밭 전체가 복제 개체면 병 하나에 모두 무너진다 → <b>유전적 다양성</b>이 높으면 멸종 위험이 낮고, 변이는 자연선택의 재료</li>
+    <li data-k="2" data-step="2"><b>종 다양성</b> = <b>종 풍부도</b>(종의 수) + <b>종 균등도</b>(고른 정도), 다양성 지수 D = 1 − Σp²</li>
+    <li data-k="3" data-step="3">종 다양성이 높으면 먹이 그물이 복잡해 생태계 평형이 쉽게 깨지지 않는다</li>
+    <li data-k="4" data-step="4">유전적·종·<b>생태계 다양성</b>, 세 층위는 서로를 떠받친다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p>
+    <p data-at="4">첫 추리로 돌아가, 아일랜드 감자밭이 왜 한꺼번에 무너졌는지 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 나무 100그루의 두 숲 가운데 종 다양성이 더 높은 것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 3종이 비슷한 비율로 섞인 숲</div>
+        <div class="opt wrong" data-step="1">㉡ 4종인데 한 종이 70그루인 숲</div>
+        <div class="opt wrong" data-step="1">㉢ 종 수가 많은 쪽이 늘 더 높다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 아일랜드 감자밭이 역병에 한꺼번에 무너진 까닭과 가장 관계 깊은 것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">유전적 다양성이 낮았다</div>
+        <div class="opt wrong" data-step="2">종 다양성이 높았다</div>
+        <div class="opt wrong" data-step="2">생태계 다양성이 높았다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 3종이 같은 비율이면 D ≈ 0.67, 4종 중 한 종이 70%면 1 − (0.49 + 3 × 0.01) = 0.48입니다.</p>
+    <p data-at="2">2번은 유전적 다양성이 낮았다. 럼퍼 한 품종의 복제 개체였기 때문입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「한 가지만 심은 밭」</h2>
+  <div class="cols">
+    <div class="card"><h3>밭과 숲을 직접 설계해 보세요</h3><p>6년 농사 설계, 세 가지 숲의 다양성 지수 만들기, 두 들판에서 개구리 없애기, 조사 카드 분류 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 · 수준별 문제와 응용 실험실</h3><p>세 이야기의 개념을 문제와 처음 보는 상황에 적용해 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function rng(s) { return function () { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
+  var COLS = ["#c9a26b", "#8e5aa8", "#d9534f", "#e8c547"];   /* 품종 색 */
+  function potato(x, y, r, c, rot) { return "<ellipse cx='" + x.toFixed(0) + "' cy='" + y.toFixed(0) + "' rx='" + r + "' ry='" + (r * .72).toFixed(1) + "' transform='rotate(" + rot.toFixed(0) + " " + x.toFixed(0) + " " + y.toFixed(0) + ")' fill='" + c + "' stroke='rgba(0,0,0,.25)' stroke-width='2'/>"; }
+
+  /* 표지: 두 밭의 땅속 단면 */
+  (function () {
+    var R = rng(5), h = "";
+    [[200, 0], [880, 1]].forEach(function (f) {
+      var x0 = f[0];
+      h += "<rect x='" + x0 + "' y='170' width='520' height='290' rx='14' fill='url(#cv-soil)'/><rect x='" + x0 + "' y='150' width='520' height='30' rx='10' fill='url(#cv-top)'/>";
+      for (var i = 0; i < 6; i++) {
+        var px = x0 + 50 + i * 84;
+        h += "<path d='M" + px + " 150 q-14 -40 -30 -56 M" + px + " 150 q6 -48 4 -70 M" + px + " 150 q18 -38 32 -50' stroke='#2b8a3e' stroke-width='6' fill='none' stroke-linecap='round'/>";
+        for (var k = 0; k < 3; k++) { var c = f[1] ? COLS[Math.floor(R() * 4)] : COLS[0]; h += potato(px - 20 + k * 20 + (R() - .5) * 8, 260 + k * 46 + (R() - .5) * 20, f[1] ? 16 + R() * 8 : 20, c, R() * 60 - 30); }
+      }
+    });
+    document.getElementById("cv-fields").innerHTML = h;
+  })();
+
+  /* 밭 두 개: 10×6 칸 */
+  (function () {
+    var svg = document.getElementById("fieldSvg"), R = rng(11), h = "";
+    function field(x0, mixed, title) {
+      var s = "<text x='" + (x0 + 300) + "' y='30' font-size='26' font-weight='900' fill='#161b28' text-anchor='middle'>" + title + "</text>";
+      s += "<rect x='" + x0 + "' y='46' width='600' height='300' rx='16' fill='#8a6a48'/>";
+      var healthy = "", sick = "";
+      for (var r = 0; r < 6; r++) for (var c = 0; c < 12; c++) {
+        var v = mixed ? Math.floor(R() * 4) : 0, x = x0 + 30 + c * 49, y = 76 + r * 46, col = COLS[v];
+        healthy += "<circle cx='" + x + "' cy='" + y + "' r='17' fill='#2f9e44'/><circle cx='" + x + "' cy='" + y + "' r='8' fill='" + col + "'/>";
+        if (v === 0) sick += "<circle cx='" + x + "' cy='" + y + "' r='18' fill='#5c3d24'/><path d='M" + (x - 7) + " " + (y - 7) + " l14 14 M" + (x + 7) + " " + (y - 7) + " l-14 14' stroke='#2b1a0e' stroke-width='3'/>";
+      }
+      return s + healthy + "<g data-step='2'>" + sick + "</g>";
+    }
+    h += field(0, false, "럼퍼 한 품종만 심은 밭");
+    h += field(800, true, "여러 품종을 섞어 심은 밭");
+    h += "<g data-step='2'><rect x='610' y='150' width='180' height='96' rx='14' fill='#fff' stroke='#5c3d24' stroke-width='3'/><text x='700' y='190' font-size='23' font-weight='900' fill='#5c3d24' text-anchor='middle'>역병균 A</text><text x='700' y='224' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='middle'>품종 ①만 감염</text></g>";
+    svg.innerHTML = h;
+  })();
+
+  /* 두 숲: 10×10 나무 */
+  (function () {
+    var svg = document.getElementById("forestSvg"), h = "", TC = ["#2b8a3e", "#1864ab", "#e8590c", "#d6336c"], TN = ["참나무", "소나무", "단풍나무", "벚나무"];
+    function forest(x0, counts, title) {
+      var list = []; counts.forEach(function (n, i) { for (var k = 0; k < n; k++) list.push(i); });
+      var R = rng(counts[0] * 7 + 3); for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
+      var s = "<text x='" + x0 + "' y='28' font-size='26' font-weight='900' fill='#161b28'>" + title + "</text>";
+      list.forEach(function (sp, i) { var x = x0 + 14 + (i % 20) * 28, y = 60 + Math.floor(i / 20) * 40; s += "<path d='M" + x + " " + (y - 14) + " l11 22 h-22 Z' fill='" + TC[sp] + "'/><rect x='" + (x - 2) + "' y='" + (y + 8) + "' width='4' height='8' fill='#6b4f36'/>"; });
+      s += "<text x='" + x0 + "' y='290' font-size='21' font-weight='800' fill='#5f6b80'>" + counts.map(function (n, i) { return TN[i] + " " + n; }).join(" · ") + "</text>";
+      return s;
+    }
+    h += forest(0, [25, 25, 25, 25], "(가) 숲");
+    h += forest(800, [85, 5, 5, 5], "(나) 숲");
+    h += "<text x='1400' y='322' font-size='18' fill='#5f6b80' text-anchor='end'>나무 하나 = 한 그루</text>";
+    svg.innerHTML = h;
+  })();
+
+  /* 먹이 사슬과 먹이 그물 (단원 화면과 같은 종·관계) */
+  (function () {
+    var svg = document.getElementById("webSvg"), h = "";
+    var SIMPLE = [["grass", "🌿 풀", 300, 400, []], ["hopper", "🦗 메뚜기", 300, 315, ["grass"]], ["frog", "🐸 개구리", 300, 230, ["hopper"]], ["snake", "🐍 뱀", 300, 145, ["frog"]], ["hawk", "🦅 매", 300, 60, ["snake"]]];
+    var COMPLEX = [["grass", "🌿 풀", 290, 330, []], ["oak", "🌰 참나무", 660, 330, []], ["hopper", "🦗 메뚜기", 170, 255, ["grass"]], ["mouse", "🐭 들쥐", 450, 255, ["grass", "oak"]], ["rabbit", "🐇 토끼", 730, 255, ["grass"]],
+      ["frog", "🐸 개구리", 230, 180, ["hopper"]], ["bird", "🐦 박새", 570, 180, ["hopper", "oak"]], ["snake", "🐍 뱀", 360, 105, ["frog", "mouse"]], ["hawk", "🦅 매", 540, 30, ["snake", "mouse", "bird", "rabbit"]]];
+    function web(list, ox, oy, sx, sy, gone, step) {
+      var at = {}, s = "", g = "";
+      list.forEach(function (n) { at[n[0]] = { x: ox + n[2] * sx, y: oy + n[3] * sy }; });
+      list.forEach(function (n) { n[4].forEach(function (f) { var a = at[f], b = at[n[0]], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+        s += "<line x1='" + (a.x + ux * 26) + "' y1='" + (a.y + uy * 22) + "' x2='" + (b.x - ux * 30) + "' y2='" + (b.y - uy * 24) + "' stroke='#9aa4b5' stroke-width='3' marker-end='url(#web-ar)'/>"; }); });
+      list.forEach(function (n) { var p = at[n[0]];
+        s += "<rect x='" + (p.x - 70) + "' y='" + (p.y - 20) + "' width='140' height='40' rx='20' fill='#fff' stroke='#c9d1dd' stroke-width='2'/><text x='" + p.x + "' y='" + (p.y + 8) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>" + n[1] + "</text>";
+        if (n[0] === "frog") g += "<path d='M" + (p.x - 60) + " " + (p.y - 20) + " L" + (p.x + 60) + " " + (p.y + 20) + " M" + (p.x + 60) + " " + (p.y - 20) + " L" + (p.x - 60) + " " + (p.y + 20) + "' stroke='#d9302c' stroke-width='6'/>";
+        else if (gone.indexOf(n[0]) >= 0) g += "<rect x='" + (p.x - 72) + "' y='" + (p.y - 22) + "' width='144' height='44' rx='22' fill='rgba(80,80,80,.72)'/><text x='" + p.x + "' y='" + (p.y + 8) + "' font-size='21' font-weight='900' fill='#fff' text-anchor='middle'>사라짐</text>";
+      });
+      return s + "<g data-step='" + step + "'>" + g + "</g>";
+    }
+    h += "<defs><marker id='web-ar' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#9aa4b5'/></marker></defs>";
+    h += "<rect x='0' y='0' width='520' height='440' rx='16' fill='#f2f5f9'/><rect x='540' y='0' width='860' height='440' rx='16' fill='#f2f5f9'/>";
+    h += "<text x='20' y='34' font-size='24' font-weight='900' fill='#161b28'>종이 적은 들판 (5종)</text><text x='560' y='34' font-size='24' font-weight='900' fill='#161b28'>종이 많은 들판 (9종)</text>";
+    h += web(SIMPLE, -40, 40, 1, 0.85, ["snake", "hawk"], 1);
+    h += web(COMPLEX, 560, 40, 1.0, 1.08, [], 2);
+    h += "<g data-step='1'><text x='500' y='34' font-size='22' font-weight='900' fill='#d9302c' text-anchor='end'>뱀·매도 사라짐</text></g>";
+    h += "<g data-step='2'><text x='1380' y='34' font-size='22' font-weight='900' fill='#198a4a' text-anchor='end'>사라진 종 없음</text></g>";
+    svg.innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

@@ -52,6 +52,14 @@
   .seg100 p { position: absolute; left: 6px; right: 6px; top: 112px; font-size: 29px; line-height: 1.4; }
   .seg100 + p { margin-top: 170px !important; }  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
   #s-quiz .opt { font-size: 27px; padding: 14px 22px; }
+  /* 가상실험으로 확인 장면 (lab-01.html 로 이어짐) */
+  .labq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; word-break: keep-all; }
+  .labq .card { padding: 24px 26px; }
+  .labq h3 { font-size: 31px; margin: 12px 0 10px; }
+  .labq p { font-size: 27px; line-height: 1.45; }
+  .labq .res { color: var(--green); font-weight: 900; font-size: 28px; border-top: 3px dashed var(--line); padding-top: 12px; margin-top: 12px; }
+  .labwarn { word-break: keep-all; font-size: 26px !important; color: var(--mute); margin-top: 24px !important; }
+  .labgo { display: inline-block; font-size: 27px; font-weight: 900; color: #fff; background: var(--blue); padding: 12px 26px; border-radius: 14px; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -332,6 +340,30 @@
   </aside>
 </section>
 
+<!-- 9+ 가상실험으로 확인 (lab-01.html) — 빈칸 없음: 학습지 번호에 영향 없음 -->
+<section class="slide" id="s-lab" data-title="가상실험으로 확인" data-part="② 핵융합">
+  <p class="kicker">② 수소 핵융합 · 가상실험으로 확인</p>
+  <h2>수소 원자핵을 부딪쳐 보면</h2>
+  <div class="labq">
+    <div class="card"><span class="tag red">① 온도 올리기</span><h3>1000만 K → 3억 K</h3>
+      <p>예상: 10초 동안 합쳐지는 수는?</p>
+      <p class="res" data-step="1">낮은 온도에서는 거의 0번<br>온도를 높이면<br>급격히 늘어난다</p></div>
+    <div class="card"><span class="tag blue">② 왜 높은 온도?</span><h3>+ 와 + 의 만남</h3>
+      <p>예상: 원자핵끼리 왜 잘 안 합쳐질까?</p>
+      <p class="res" data-step="2">원자핵은 모두 + 전기<br>→ 서로 밀어낸다<br>아주 빨라야 가까이 붙는다</p></div>
+    <div class="card"><span class="tag green">③ 질량 장부</span><h3>4.0292 u → 4.0015 u</h3>
+      <p>예상: 줄어든 질량은 어디로?</p>
+      <p class="res" data-step="3">0.0277 u (약 0.7 %) 줄어<br>E = Δm × c² 의 에너지로<br>수소 1 kg이면 석탄의 약 2000만 배</p></div>
+  </div>
+  <p class="labwarn" data-step="3">태양 중심(약 1500만 K)은 가상실험에서 거의 합쳐지지 않는 온도. 그래도 태양에서는 원자핵이 엄청나게 많고 빽빽해 드물게 일어나는 핵융합이 쉬지 않고 이어진다.</p>
+  <p><a class="labgo" href="lab-01.html" target="_blank" rel="noopener">가상실험 「수소 원자핵을 부딪쳐 보기」 열기 ↗</a></p>
+  <aside class="script">
+    <p>칠판에서 본 ‘줄어든 0.7 %’를 가상실험으로 이어 봅니다. 아래 단추로 가상실험 화면을 열고, 온도마다 ‘10초 실험’을 돌리며 기록 표를 채웁니다. 돌리기 전에 먼저 예상을 묻습니다.</p>
+    <p data-at="1">1000만 K, 1500만 K에서는 거의 0번입니다. 5000만, 1억, 3억 K로 올리면 합쳐지는 수가 갑자기 늘어요. 무작위라 횟수는 돌릴 때마다 조금씩 다르지만 경향은 같습니다.</p>
+    <p data-at="2">원자핵은 모두 + 전기를 띠어 가까워질수록 세게 밀어냅니다. 온도가 높으면 원자핵이 빨라서 이 반발을 이기고 붙을 수 있어요. 그래서 핵융합에는 아주 높은 온도가 필요합니다.</p>
+    <p data-at="3">가상실험의 질량 장부를 엽니다. 아까 칠판에서 구한 값과 같아요. 수소 1 kg이 헬륨이 되면 약 6×10¹⁴ J, 석탄 1 kg의 약 2000만 배입니다. 마지막으로 태양 중심 1500만 K에서는 왜 핵융합이 되는지 짧게 짚어 줍니다.</p>
+  </aside>
+</section>
 <!-- 10 지구에 닿는 에너지 -->
 <section class="slide" id="s-earth" data-title="지구에 닿는 태양 에너지" data-part="③ 에너지 흐름">
   <p class="kicker">③ 지구에서의 에너지 흐름</p>

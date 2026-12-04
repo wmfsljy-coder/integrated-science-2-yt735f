@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 산화와 환원 (통합과학2 Ⅰ-2 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">통합과학2 · Ⅰ-2 화학 변화 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 산화와 환원</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 산소의 이동</h2>
+  <ul>
+    <li>철광석(적철석)의 주성분 = 산화 철(Ⅲ) <b class="blank" data-n="1">Fe₂O₃</b> (질량의 약 70%가 철) → 달구기만 해서는 철이 되지 않는다.</li>
+    <li>용광로: 코크스(C) + 뜨거운 공기 속 산소 → 일산화 탄소(CO). 철광석의 산소를 떼어 가는 것 → <b class="blank" data-n="2">일산화 탄소</b></li>
+  </ul>
+  <p><span class="formula">Fe₂O₃ + 3CO → 2Fe + 3CO₂</span></p>
+  <table>
+    <tr><th style="width:30%">물질</th><th>변화</th><th style="width:22%">이름</th></tr>
+    <tr><td>산화 철(Ⅲ) Fe₂O₃ → Fe</td><td>산소를 잃음</td><td><b class="blank" data-n="3">환원</b></td></tr>
+    <tr><td>일산화 탄소 CO → CO₂</td><td>산소를 얻음</td><td><b class="blank" data-n="4">산화</b></td></tr>
+  </table>
+  <ul>
+    <li>한쪽이 잃은 산소를 다른 쪽이 얻는다 → 산화와 환원은 언제나 <b class="blank" data-n="5">함께</b> 일어난다.</li>
+    <li>철광석 160 kg을 남김없이 철로 → 코크스 <b class="blank" data-n="6">36</b> kg, 철 112 kg (400 kg + 90 kg → 280 kg) → 반응하는 물질의 양은 늘 <b class="blank" data-n="7">같은 비율</b></li>
+    <li>화석 연료의 연소 CH₄ + 2O₂ → CO₂ + 2H₂O: 메테인은 산소를 얻어 <b class="blank" data-n="8">이산화 탄소</b>와 물이 된다(산화).</li>
+    <li>광합성 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂: CO₂는 산소를 잃고(환원) 포도당, 물은 산화되어 <b class="blank" data-n="9">산소</b> 기체가 된다.</li>
+  </ul>
+
+  <h2>② 전자의 이동</h2>
+  <ul>
+    <li>철 못 + 황산 구리 수용액: 철 원자는 전자 2개를 잃고 <b class="blank" data-n="10">Fe²⁺</b> 이온이 되어 녹아 나온다(산화). Fe → Fe²⁺ + 2e⁻</li>
+    <li>구리 이온은 그 전자를 얻어 구리로 달라붙는다(환원). Cu²⁺ + 2e⁻ → Cu</li>
+    <li>산소가 없어도 <b class="blank" data-n="11">전자</b>를 잃으면 산화, 얻으면 환원</li>
+    <li>전자를 잃고 이온이 되려는 정도 = 금속의 <b class="blank" data-n="12">반응성</b>: Mg &gt; Zn &gt; Fe &gt; Cu &gt; Ag</li>
+    <li>반응성이 큰 금속을 반응성이 <b class="blank" data-n="13">작은</b> 금속의 이온 수용액에 넣으면 반응한다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 2CuO + C → 2Cu + CO₂ 에서 산화되는 물질은? &nbsp;㉠ 산화 구리(Ⅱ) &nbsp;㉡ 탄소 &nbsp;㉢ 구리 <span class="ans">→ ㉡</span></p>
+    <p>2. 황산 아연 수용액에 넣었을 때 표면에 아연이 생기는 금속은? &nbsp;㉠ 마그네슘 &nbsp;㉡ 철 &nbsp;㉢ 구리 <span class="ans">→ ㉠</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>장작불로 달구기만 해서는 철이 나오지 않는 까닭을 '산소'와 '환원'이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「붉은 돌에서 철을 꺼내라」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

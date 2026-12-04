@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 반응과 에너지 출입 (통합과학2 Ⅰ-2 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">통합과학2 · Ⅰ-2 화학 변화 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 반응과 에너지 출입</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 에너지의 출입</h2>
+  <table>
+    <tr><th style="width:18%"></th><th>에너지 비교</th><th>에너지</th><th>주변 온도</th><th>이름</th></tr>
+    <tr><td>메테인의 연소</td><td>반응물 &gt; 생성물</td><td><b class="blank" data-n="1">방출</b> (1몰당 약 890 kJ)</td><td><b class="blank" data-n="2">올라간다</b></td><td><b class="blank" data-n="3">발열 반응</b></td></tr>
+    <tr><td>질산 암모늄의 용해</td><td>반응물 &lt; 생성물</td><td><b class="blank" data-n="4">흡수</b> (1몰당 약 26 kJ)</td><td><b class="blank" data-n="5">내려간다</b></td><td><b class="blank" data-n="6">흡열 반응</b></td></tr>
+  </table>
+  <ul>
+    <li>손난로는 손으로 열을 내보내고, 냉찜질 팩은 발목의 열을 흡수한다. 냉찜질 팩은 <b class="blank" data-n="7">냉기</b>를 내보내는 것이 아니다.</li>
+    <li>에너지는 사라지지도 새로 생기지도 않고, 물질과 주변 사이를 옮겨 다닐 뿐이다.</li>
+  </ul>
+
+  <h2>② 손난로와 냉찜질 팩</h2>
+  <ul>
+    <li>손난로: 철 가루가 산소와 만나 <b class="blank" data-n="8">산화</b>되며 열을 낸다. (4Fe + 3O₂ → 2Fe₂O₃, 철 1 g당 약 7.4 kJ)</li>
+    <li>열의 총량은 철의 양이, 공기 구멍은 반응의 <b class="blank" data-n="9">빠르기</b>를 정한다. (조건: 60 ℃ 이하 · 50 ℃ 이상 8시간 · 철 30 g 이하)</li>
+    <li>냉찜질 팩: 물 100 g(20 ℃) + 질산 암모늄 25 g(약 0.31몰) → 흡수한 열 약 <b class="blank" data-n="10">8.0</b> kJ</li>
+    <li>8.0 kJ ÷ (125 g × 4.18 J/(g·℃)) ≈ 15.4 ℃ 하강 → 약 <b class="blank" data-n="11">4.6</b> ℃ (알맞은 온도 2~6 ℃)</li>
+    <li>발열: 연소, 철의 산화, 금속과 산, 산과 염기의 <b class="blank" data-n="12">중화</b> 반응, 세포 호흡, 발열 도시락 · 흡수: 질산 암모늄 용해, 탄산수소 나트륨 + 구연산, 얼음 + 소금, 광합성</li>
+    <li>빛에너지를 흡수해 양분을 만든다 → <b class="blank" data-n="13">광합성</b> · 양분을 산화시켜 에너지를 얻는다 → <b class="blank" data-n="14">세포 호흡</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 반응물의 에너지가 생성물보다 큰 반응이 일어나면 주변 온도는? &nbsp;㉠ 올라간다 &nbsp;㉡ 내려간다 &nbsp;㉢ 변하지 않는다 <span class="ans">→ ㉠</span></p>
+    <p>2. 다음 중 에너지를 흡수하는 반응은? &nbsp;㉠ 메테인의 연소 &nbsp;㉡ 광합성 &nbsp;㉢ 중화 반응 <span class="ans">→ ㉡</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>냉찜질 팩이 발목을 시원하게 하는 까닭을 '열'과 '흡수'라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「불 없이 따뜻하게, 얼음 없이 차갑게」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

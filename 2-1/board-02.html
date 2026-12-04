@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 생태계 평형 (통합과학2 Ⅱ-1 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  @keyframes valIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .current .art .vwrap { animation: valIn 1.2s ease both; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; }
+  .steps5 { display: grid; gap: 10px; }
+  .steps5 .s { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 16px; background: #fff; border-radius: 18px; padding: 12px 20px; font-size: 29px; font-weight: 700; }
+  .steps5 .s i { font-style: normal; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; text-align: center; line-height: 46px; font-size: 24px; }
+  .steps5 .s.last { background: #e3f7eb; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .facts .card { padding: 20px 24px; }
+  .facts .card b { display: block; font-size: 40px; letter-spacing: -.03em; }
+  .facts .card span { display: block; font-size: 24px; color: var(--mute); line-height: 1.45; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="옐로스톤 강가 풍경과 버드나무, 엘크, 늑대로 이어지는 먹이 사슬">
+      <defs>
+        <linearGradient id="c2-mt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b4a63"/><stop offset="1" stop-color="#1c2433"/></linearGradient>
+        <linearGradient id="c2-rv" x1="0" x2="1"><stop offset="0" stop-color="#1c7ed6"/><stop offset="1" stop-color="#74c0fc"/></linearGradient>
+        <radialGradient id="c2-wl" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#8ce99a"/><stop offset="1" stop-color="#2b8a3e"/></radialGradient>
+      </defs>
+      <g class="vwrap">
+        <polygon points="0,330 220,140 380,300 560,110 780,330 980,160 1180,320 1380,130 1600,320 1600,520 0,520" fill="url(#c2-mt)"/>
+        <rect x="0" y="330" width="1600" height="190" fill="#1f3a26"/>
+        <path d="M0 470 C300 400 500 500 800 440 S1300 380 1600 450 L1600 500 C1300 430 1000 500 800 490 S300 450 0 510Z" fill="url(#c2-rv)" opacity=".85"/>
+        <g fill="url(#c2-wl)"><circle cx="210" cy="380" r="36"/><circle cx="250" cy="370" r="30"/><circle cx="1290" cy="380" r="34"/><circle cx="1330" cy="372" r="28"/><circle cx="1380" cy="385" r="30"/></g>
+      </g>
+      <g font-size="60" text-anchor="middle">
+        <circle cx="560" cy="220" r="62" fill="rgba(255,255,255,.1)" stroke="#69db7c" stroke-width="4"/><text x="560" y="242">🌿</text>
+        <circle cx="800" cy="220" r="62" fill="rgba(255,255,255,.1)" stroke="#ffa94d" stroke-width="4"/><text x="800" y="242">🦌</text>
+        <circle cx="1040" cy="220" r="62" fill="rgba(255,255,255,.1)" stroke="#ced4da" stroke-width="4"/><text x="1040" y="242">🐺</text>
+      </g>
+      <g stroke="#fff" stroke-width="5" opacity=".8"><path d="M630 220 H722"/><path d="M712 208 L728 220 L712 232"/><path d="M870 220 H962"/><path d="M952 208 L968 220 L952 232"/></g>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 생물 크기와 풍경은 상징적으로 그렸습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">통합과학2 · Ⅱ-1 생태계와 환경 변화 · 02</p>
+    <h1>생태계 평형</h1>
+    <p class="sub" data-step="1">늑대가 나무를 심은 것도 아닌데, 숲이 돌아왔다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 먹고 먹히는 관계와 생태계 평형을 봅니다. 미국 옐로스톤 국립공원에서 실제로 있었던 일이 바탕이에요.</p>
+    <p data-at="1">부제의 수수께끼, 늑대가 어떻게 숲을 되살렸는지는 수업 끝에 풀립니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="늑대가 사라진 숲" data-part="도입">
+  <p class="kicker">도입 · 1926년 옐로스톤</p>
+  <h2>마지막 늑대 무리가 사라졌다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>1926년, 가축을 해친다는 이유로 옐로스톤의 마지막 늑대 무리가 사냥으로 사라졌습니다. 수십 년 뒤 관리인들은 이상한 점을 발견합니다.</p>
+      <p class="mt"><b>강가의 버드나무와 사시나무 어린 나무가 거의 자라지 못하고</b>, 비버와 물새도 눈에 띄게 줄었습니다. 나무를 벤 사람은 없었습니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>늑대가 사라진 뒤 수십 년 동안 엘크와 숲은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 엘크가 계속 늘고 숲도 그대로다</div>
+        <div class="opt">㉡ 엘크가 크게 늘었다가 다시 줄고, 숲은 망가진 채 남는다</div>
+        <div class="opt">㉢ 엘크도 숲도 별 변화가 없다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>새로 온 조사관이 되어 봅시다. 나무를 벤 사람이 없는데 숲이 왜 사라졌을까요? 단서는 먹이 사슬에 있습니다.</p>
+    <p data-at="1">손을 들게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다. 그래프로 70년을 직접 보게 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>먹이 사슬</b><span>먹고 먹히는 관계를 한 줄로 이은 것</span></div>
+    <div class="card"><b>생태 피라미드</b><span>영양 단계별 양을 쌓은 모양</span></div>
+    <div class="card"><b>생태계 평형</b><span>흔들려도 다시 균형을 찾는 상태</span></div>
+    <div class="card"><b>개체수 변동</b><span>먹이 관계를 따라 오르내리는 수</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 네 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 먹이 사슬·먹이 그물 -->
+<section class="slide" id="s-chain" data-title="먹이 사슬과 먹이 그물" data-part="① 먹이 관계">
+  <p class="kicker">① 먹이 관계 · 버드나무 → 엘크 → 늑대</p>
+  <h2>누가 누구를 먹을까</h2>
+  <div class="cols" style="grid-template-columns:820px 1fr;align-items:center;gap:30px">
+    <svg viewBox="0 0 820 560" width="820" height="560" aria-label="먹이 사슬 한 줄과 여러 먹이 사슬이 얽힌 먹이 그물">
+      <defs><marker id="s4c-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <g font-size="50" text-anchor="middle">
+        <circle cx="110" cy="100" r="62" fill="#d3f9d8" stroke="#2f9e44" stroke-width="4"/><text x="110" y="118">🌿</text>
+        <circle cx="410" cy="100" r="62" fill="#fff4e6" stroke="#e8590c" stroke-width="4"/><text x="410" y="118">🦌</text>
+        <circle cx="710" cy="100" r="62" fill="#f1f3f5" stroke="#495057" stroke-width="4"/><text x="710" y="118">🐺</text>
+      </g>
+      <g stroke="#495057" stroke-width="5"><path d="M180 100 H330" marker-end="url(#s4c-a)"/><path d="M480 100 H630" marker-end="url(#s4c-a)"/></g>
+      <g font-size="23" font-weight="900" text-anchor="middle">
+        <text x="110" y="195" fill="#2b8a3e">버드나무</text><text x="410" y="195" fill="#d9480f">엘크</text><text x="710" y="195" fill="#343a40">늑대</text>
+      </g>
+      <g data-step="2" font-size="21" font-weight="800" text-anchor="middle" fill="#5f6b80">
+        <text x="110" y="225">생산자</text><text x="410" y="225">1차 소비자</text><text x="710" y="225">2차 소비자</text>
+      </g>
+      <text x="255" y="85" font-size="19" fill="#5f6b80" text-anchor="middle">먹힘</text>
+      <g data-step="3">
+        <rect x="0" y="260" width="820" height="296" rx="20" fill="#f2f5f9"/>
+        <g font-size="22" font-weight="800" text-anchor="middle">
+          <rect x="30" y="470" width="150" height="56" rx="14" fill="#d3f9d8"/><text x="105" y="506" fill="#2b8a3e">🌾 풀</text>
+          <rect x="250" y="470" width="190" height="56" rx="14" fill="#d3f9d8"/><text x="345" y="506" fill="#2b8a3e">🌿 버드나무</text>
+          <rect x="30" y="375" width="150" height="56" rx="14" fill="#fff4e6"/><text x="105" y="411" fill="#d9480f">🐭 들쥐</text>
+          <rect x="250" y="375" width="150" height="56" rx="14" fill="#fff4e6"/><text x="325" y="411" fill="#d9480f">🦌 엘크</text>
+          <rect x="470" y="375" width="150" height="56" rx="14" fill="#fff4e6"/><text x="545" y="411" fill="#d9480f">🦫 비버</text>
+          <rect x="110" y="280" width="170" height="56" rx="14" fill="#f1f3f5"/><text x="195" y="316" fill="#343a40">🦊 코요테</text>
+          <rect x="390" y="280" width="150" height="56" rx="14" fill="#f1f3f5"/><text x="465" y="316" fill="#343a40">🐺 늑대</text>
+        </g>
+        <g stroke="#868e96" stroke-width="3" fill="none" marker-end="url(#s4c-a)">
+          <path d="M105 470 V435"/><path d="M150 470 L290 435"/><path d="M330 470 V435"/><path d="M400 470 L520 435"/>
+          <path d="M105 375 L180 340"/><path d="M310 375 L230 340"/><path d="M340 375 L440 340"/><path d="M530 375 L490 340"/>
+        </g>
+        <text x="800" y="540" font-size="18" fill="#7b8598" text-anchor="end">⚠ 일부 관계만 그린 예시</text>
+      </g>
+    </svg>
+    <div class="lines">
+      <p data-step="1">먹고 먹히는 관계를 한 줄로 이은 것 → <b class="blank" data-n="1" data-step="1">먹이 사슬</b></p>
+      <p data-step="2">먹이 사슬에서 생물이 차지하는 각 단계 → <b class="blank" data-n="2" data-step="2">영양 단계</b></p>
+      <p data-step="3">여러 먹이 사슬이 그물처럼 얽힌 것 → <b class="blank" data-n="3" data-step="3">먹이 그물</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>리나가 준 단서, 버드나무 → 엘크 → 늑대. 화살표는 먹히는 쪽에서 먹는 쪽으로, 곧 에너지가 흘러가는 방향입니다.</p>
+    <p data-at="1">빈칸 1번, 먹이 사슬.</p>
+    <p data-at="2">생산자, 1차 소비자, 2차 소비자처럼 각 단계를 빈칸 2번, 영양 단계라고 합니다.</p>
+    <p data-at="3">실제 자연에서는 한 생물이 여러 생물을 먹고 여러 생물에게 먹혀요. 빈칸 3번, 먹이 그물. 그물이 복잡할수록 한 종이 사라져도 다른 먹이로 버틸 수 있어 생태계가 안정합니다.</p>
+  </aside>
+</section>
+
+<!-- 5 에너지는 단계마다 줄어든다 -->
+<section class="slide" id="s-energy" data-title="에너지는 단계마다 줄어든다" data-part="① 먹이 관계">
+  <p class="kicker">① 먹이 관계 · 에너지는 어디로 갈까</p>
+  <h2>위 단계로 갈수록 에너지가 확 줄어든다</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="생산자 100,000, 엘크 10,000, 늑대 1,000으로 줄어드는 에너지와 빠져나가는 열">
+    <defs>
+      <linearGradient id="s5e-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8ce99a"/><stop offset="1" stop-color="#2f9e44"/></linearGradient>
+      <linearGradient id="s5e-o" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffc078"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+      <linearGradient id="s5e-k" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#adb5bd"/><stop offset="1" stop-color="#495057"/></linearGradient>
+      <marker id="s5e-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+    </defs>
+    <text x="0" y="40" font-size="24" font-weight="900" fill="#5f6b80">막대 길이 = 에너지양 (실제 비율)</text>
+    <rect x="0" y="330" width="1300" height="64" rx="12" fill="url(#s5e-g)"/>
+    <text x="20" y="373" font-size="28" font-weight="900" fill="#fff">🌿 생산자 100,000</text>
+    <g data-step="1"><rect x="0" y="210" width="130" height="64" rx="12" fill="url(#s5e-o)"/>
+      <text x="146" y="253" font-size="28" font-weight="900" fill="#d9480f">🦌 엘크 10,000</text>
+      <path d="M700 320 q14 -20 0 -40 q-14 -20 0 -40 q14 -20 0 -40" stroke="#e03131" stroke-width="5" fill="none" marker-end="url(#s5e-r)"/>
+      <text x="720" y="230" font-size="25" font-weight="900" fill="#c92a2a">90,000 → 호흡·열, 먹히지 않고 남음</text></g>
+    <g data-step="2"><rect x="0" y="90" width="13" height="64" rx="5" fill="url(#s5e-k)"/>
+      <text x="30" y="133" font-size="28" font-weight="900" fill="#343a40">🐺 늑대 1,000</text>
+      <path d="M400 200 q14 -20 0 -40 q-14 -20 0 -40" stroke="#e03131" stroke-width="5" fill="none" marker-end="url(#s5e-r)"/>
+      <text x="420" y="140" font-size="25" font-weight="900" fill="#c92a2a">9,000 → 호흡·열</text></g>
+  </svg>
+  <p data-step="2">다음 영양 단계로 전달되는 에너지 → 약 <b class="blank" data-n="4" data-step="2">10%</b> <span class="small">(이 장면의 설정값)</span></p>
+  <p data-step="3">나머지는 생명 활동(호흡)에 쓰이고 <b class="blank" data-n="5" data-step="3">열</b>로 빠져나가거나, 먹히지 않은 채 남는다</p>
+  <aside class="script">
+    <p>리나가 말했죠. 늑대는 많을 때도 백여 마리, 엘크는 수천 마리. 까닭은 에너지에 있습니다. 생산자가 가진 에너지를 100,000이라 합시다.</p>
+    <p data-at="1">엘크에게 전달되는 것은 10,000뿐. 나머지 90,000은 어디로 갔을까요?</p>
+    <p data-at="2">늑대에게는 다시 그 10분의 1, 1,000. 빈칸 4번, 약 10%. 막대 길이가 실제 비율이라 늑대 막대는 거의 보이지 않아요.</p>
+    <p data-at="3">빈칸 5번, 열. 각 단계에서 호흡으로 쓰이고 열로 빠져나간 에너지는 다시 쓸 수 없습니다. 에너지는 순환하지 않고 한 방향으로 흐릅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 계산 -->
+<section class="slide" id="s-calc" data-title="늑대 무리에 필요한 숲" data-part="① 먹이 관계">
+  <p class="kicker">① 먹이 관계 · 계산</p>
+  <h2>늑대 무리가 살려면 생산자는 얼마나?</h2>
+  <div class="row" style="gap:20px;margin-bottom:24px"><span class="tag blue">늑대 무리에 필요한 에너지 5,000</span><span class="tag blue">전달 효율 10%</span></div>
+  <p class="eq" data-step="1">① 엘크가 가져야 할 에너지 = 5,000 ÷ 0.1 = <span class="c-orange">50,000</span></p>
+  <p class="eq" data-step="2">② 생산자가 가져야 할 에너지 = 50,000 ÷ 0.1 = <b class="blank" data-n="6" data-step="2">500,000</b></p>
+  <p class="big center mt2" data-step="3">늑대가 쓰는 양의 <span class="c-red">100배</span>나 되는 숲이 필요하다</p>
+  <p class="center" data-step="3">→ 그래서 꼭대기 포식자는 수가 적을 수밖에 없다</p>
+  <aside class="script">
+    <p>거꾸로 계산해 봅시다. 늑대 무리가 살아가려면 에너지 5,000이 필요해요. 전달 효율 10%라면 엘크는 얼마를 가져야 할까요?</p>
+    <p data-at="1">5,000을 0.1로 나누면 50,000.</p>
+    <p data-at="2">생산자는 다시 0.1로 나눠서 빈칸 6번, 500,000.</p>
+    <p data-at="3">100배입니다. 늑대가 엘크보다 번식을 못 해서가 아니라, 영양 단계를 올라갈수록 쓸 수 있는 에너지가 크게 줄기 때문에 수가 적은 거예요.</p>
+  </aside>
+</section>
+
+<!-- 7 생태 피라미드 -->
+<section class="slide" id="s-pyr" data-title="생태 피라미드" data-part="① 먹이 관계">
+  <p class="kicker">① 먹이 관계 · 단계별로 쌓아 보면</p>
+  <h2>쌓으면 피라미드가 된다</h2>
+  <div class="cols" style="grid-template-columns:720px 1fr;align-items:center">
+    <svg viewBox="0 0 720 480" width="720" height="480" aria-label="생산자, 1차 소비자, 2차 소비자를 아래에서 위로 쌓은 생태 피라미드">
+      <defs>
+        <linearGradient id="s7p-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b2f2bb"/><stop offset="1" stop-color="#40c057"/></linearGradient>
+        <linearGradient id="s7p-o" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset="1" stop-color="#fd7e14"/></linearGradient>
+        <linearGradient id="s7p-k" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dee2e6"/><stop offset="1" stop-color="#868e96"/></linearGradient>
+      </defs>
+      <polygon points="40,450 680,450 573,310 147,310" fill="url(#s7p-g)"/>
+      <text x="360" y="395" font-size="30" font-weight="900" fill="#1e5631" text-anchor="middle">생산자 · 버드나무·풀</text>
+      <g data-step="1"><polygon points="147,300 573,300 467,170 253,170" fill="url(#s7p-o)"/>
+        <text x="360" y="248" font-size="28" font-weight="900" fill="#7a2e00" text-anchor="middle">1차 소비자 · 엘크</text></g>
+      <g data-step="1"><polygon points="253,160 467,160 360,30" fill="url(#s7p-k)"/>
+        <text x="360" y="130" font-size="26" font-weight="900" fill="#212529" text-anchor="middle">2차 · 늑대</text></g>
+      <text x="710" y="476" font-size="18" fill="#7b8598" text-anchor="end">⚠ 층의 넓이는 비율에 맞추지 않음</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">영양 단계별 에너지양·개체수·생물량을 아래부터 쌓은 것 → <b class="blank" data-n="7" data-step="1">생태 피라미드</b></p>
+      <p data-step="2">위 단계로 갈수록 에너지양과 개체수가 <b class="blank" data-n="8" data-step="2">줄어든다</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>영양 단계별 양을 아래에서부터 쌓아 봅시다. 맨 아래는 생산자.</p>
+    <p data-at="1">위로 엘크, 늑대를 올리면 뾰족한 모양이 됩니다. 빈칸 7번, 생태 피라미드.</p>
+    <p data-at="2">빈칸 8번, 줄어든다. 에너지가 단계마다 약 10%만 전달되니 당연한 모양이에요.</p>
+  </aside>
+</section>
+
+<!-- 8 늑대가 사라진 70년 -->
+<section class="slide" id="s-gone" data-title="늑대가 사라진 70년" data-part="② 평형이 깨지면">
+  <p class="kicker">② 평형이 깨지면 · 1926년 늑대 0마리부터</p>
+  <h2>포식자가 사라지자 생긴 일</h2>
+  <svg id="goneSvg" viewBox="0 0 1400 460" width="1400" height="460" aria-label="1926년부터 1995년까지 엘크 수와 식생 비율의 변화 모식도"></svg>
+  <p class="big" data-step="3">포식자가 사라지자 피식자가 폭발적으로 늘었고, 결국 <b class="blank" data-n="9" data-step="3">생산자</b>가 무너졌다</p>
+  <aside class="script">
+    <p>시간을 돌려 1926년, 늑대가 0마리가 된 순간부터 봅니다. 그래프는 단원 화면 모형을 단순하게 옮긴 모식도예요.</p>
+    <p data-at="1">주황 선, 엘크. 약 3,800마리에서 한때 1만 7천 마리까지 늘었다가 1만 2천 마리쯤에서 멈춥니다. 왜 더 못 늘었을까요?</p>
+    <p data-at="2">초록 선, 식생. 75%에서 20%로 무너지고 70년이 지나도 돌아오지 않습니다. 엘크가 더 늘지 못한 것은 먹이가 바닥났기 때문이에요.</p>
+    <p data-at="3">빈칸 9번, 생산자. ㉡을 고른 학생이 맞았습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 확인 -->
+<section class="slide" id="s-check1" data-title="엘크는 왜 더 못 늘었나" data-part="② 평형이 깨지면">
+  <p class="kicker">② 평형이 깨지면 · 확인</p>
+  <h2>늑대도 없는데 엘크가 더 늘지 못한 까닭은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 엘크끼리 싸워서</div>
+    <div class="opt right" data-step="1">② 먹이인 식생이 바닥나 먹이가 모자라서</div>
+    <div class="opt wrong" data-step="1">③ 추위 때문에</div>
+    <div class="opt wrong" data-step="1">④ 사람이 다시 늑대를 풀어서</div>
+  </div>
+  <p class="why mt" data-step="2">포식자가 없어도 먹이(생산자)의 양이 피식자의 수를 묶어 둡니다. 다만 숲이 망가진 채로 굳어져 원래의 균형으로 스스로 돌아오지는 못했습니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기한 뒤 손가락으로 번호를 들게 합니다.</p>
+    <p data-at="1">정답은 ②. 그래프에서 식생 선이 바닥에 닿는 때와 엘크가 멈추는 때를 겹쳐 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 10 늑대가 돌아오자 -->
+<section class="slide soft" id="s-back" data-title="1995년, 늑대가 돌아오자" data-part="③ 평형 회복">
+  <p class="kicker">③ 평형을 되찾는 과정 · 1995년 늑대 재도입</p>
+  <h2>먹이 사슬을 따라 차례로 바뀐다</h2>
+  <div class="steps5">
+    <div class="s" data-step="1"><i>1</i>🐺 늑대가 늘어난다</div>
+    <div class="s" data-step="2"><i>2</i>🦌 늑대에게 잡아먹혀 엘크가 줄어든다</div>
+    <div class="s" data-step="3"><i>3</i>🌿 엘크에게 뜯기던 버드나무 숲이 되살아난다</div>
+    <div class="s" data-step="4"><i>4</i>🐺 먹이(엘크)가 줄어 늑대도 더 늘지 못한다</div>
+    <div class="s last" data-step="5"><i>5</i>⚖️ 세 종의 수가 일정한 범위에서 오르내리며 균형을 이룬다</div>
+  </div>
+  <aside class="script">
+    <p>1995년, 캐나다에서 늑대를 데려옵니다. 그 뒤 숲에서 일어난 일을 순서대로 놓아 봅시다. 하나씩 열기 전에 다음에 무엇이 올지 먼저 묻습니다.</p>
+    <p data-at="3">늑대가 나무를 심은 게 아니라, 엘크를 줄여서 숲을 살린 거예요. 표지의 수수께끼가 풀렸습니다.</p>
+    <p data-at="5">늑대를 몇 마리 풀든 결국 비슷한 수준에서 균형을 찾습니다. 단원 화면 장면 4에서 직접 확인할 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 11 평형 유지 과정 -->
+<section class="slide" id="s-cycle" data-title="생태계 평형이 유지되는 과정" data-part="③ 평형 회복">
+  <p class="kicker">③ 평형을 되찾는 과정 · 일반화하면</p>
+  <h2>흔들려도 다시 균형으로</h2>
+  <svg viewBox="0 0 1400 470" width="1400" height="470" aria-label="1차 소비자 증가, 생산자 감소와 2차 소비자 증가, 1차 소비자 감소, 생산자 증가와 2차 소비자 감소로 이어지는 순환">
+    <defs><marker id="s11-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <circle cx="700" cy="235" r="110" fill="#e3f7eb" stroke="#198a4a" stroke-width="4"/>
+    <text x="700" y="228" font-size="34" font-weight="900" fill="#198a4a" text-anchor="middle">평형</text>
+    <text x="700" y="268" font-size="22" font-weight="800" fill="#2b8a3e" text-anchor="middle">세 단계 균형</text>
+    <g font-size="26" font-weight="900" text-anchor="middle">
+      <g data-step="1"><rect x="490" y="0" width="420" height="80" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="3"/><text x="700" y="50" fill="#d9480f">① 1차 소비자 증가 ↑</text></g>
+      <g data-step="2"><rect x="960" y="190" width="430" height="100" rx="18" fill="#fff" stroke="#adb5bd" stroke-width="3"/><text x="1175" y="232" fill="#2b8a3e">② 생산자 감소 ↓</text><text x="1175" y="270" fill="#343a40">2차 소비자 증가 ↑</text>
+        <path d="M915 60 Q1120 80 1150 180" stroke="#495057" stroke-width="5" fill="none" marker-end="url(#s11-a)"/></g>
+      <g data-step="3"><rect x="490" y="390" width="420" height="80" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="3"/><text x="700" y="440" fill="#d9480f">③ 1차 소비자 감소 ↓</text>
+        <path d="M1150 300 Q1120 400 920 425" stroke="#495057" stroke-width="5" fill="none" marker-end="url(#s11-a)"/></g>
+      <g data-step="4"><rect x="10" y="190" width="430" height="100" rx="18" fill="#fff" stroke="#adb5bd" stroke-width="3"/><text x="225" y="232" fill="#2b8a3e">④ 생산자 증가 ↑</text><text x="225" y="270" fill="#343a40">2차 소비자 감소 ↓</text>
+        <path d="M480 425 Q280 400 250 300" stroke="#495057" stroke-width="5" fill="none" marker-end="url(#s11-a)"/>
+        <path d="M250 180 Q280 80 480 50" stroke="#495057" stroke-width="5" fill="none" marker-end="url(#s11-a)" stroke-dasharray="10 7"/></g>
+    </g>
+  </svg>
+  <p class="big center" data-step="4">먹고 먹히는 관계를 통해 다시 균형을 되찾는 상태 → <b class="blank" data-n="10" data-step="4">생태계 평형</b></p>
+  <aside class="script">
+    <p>옐로스톤 이야기를 일반화합니다. 어떤 까닭으로 1차 소비자가 늘었다고 해 봅시다.</p>
+    <p data-at="2">먹이인 생산자는 줄고, 먹이가 많아진 2차 소비자는 늘어요.</p>
+    <p data-at="3">먹이가 줄고 천적이 늘었으니 1차 소비자가 줄어듭니다.</p>
+    <p data-at="4">그러면 생산자는 다시 늘고 2차 소비자는 줄어 처음 상태로 돌아갑니다. 빈칸 10번, 생태계 평형. 늘 똑같은 게 아니라 '오르내리며 균형'이라는 점을 강조합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 실제 옐로스톤 -->
+<section class="slide" id="s-real" data-title="늑대 한 종이 강을 바꿨다" data-part="③ 평형 회복">
+  <p class="kicker">③ 평형을 되찾는 과정 · 실제 옐로스톤</p>
+  <h2>늑대 한 종이 강의 모습까지 바꿨다</h2>
+  <div class="facts">
+    <div class="card"><b>31마리</b><span>1995~1996년 재도입된 늑대</span></div>
+    <div class="card"><b>약 1만 7천 → 수천</b><span>줄어든 엘크</span></div>
+    <div class="card"><b>버드나무·사시나무</b><span>다시 자라고 비버·새가 돌아옴</span></div>
+  </div>
+  <svg viewBox="0 0 1400 160" width="1400" height="160" style="margin-top:16px" aria-label="늑대 증가, 엘크 감소, 버드나무 증가, 비버 증가로 이어지는 연쇄">
+    <g font-size="30" font-weight="900" text-anchor="middle">
+      <rect x="0" y="30" width="290" height="100" rx="20" fill="#f1f3f5"/><text x="145" y="92" fill="#343a40">🐺 늑대 ↑</text>
+      <rect x="370" y="30" width="290" height="100" rx="20" fill="#fff4e6" data-step="1"/><text x="515" y="92" fill="#d9480f" data-step="1">🦌 엘크 ↓</text>
+      <rect x="740" y="30" width="290" height="100" rx="20" fill="#d3f9d8" data-step="1"/><text x="885" y="92" fill="#2b8a3e" data-step="1">🌿 버드나무 ↑</text>
+      <rect x="1110" y="30" width="290" height="100" rx="20" fill="#e7f3ff" data-step="1"/><text x="1255" y="92" fill="#1864ab" data-step="1">🦫 비버·새 ↑</text>
+    </g>
+    <g fill="#868e96" data-step="1"><polygon points="300,65 360,80 300,95"/><polygon points="670,65 730,80 670,95"/><polygon points="1040,65 1100,80 1040,95"/></g>
+  </svg>
+  <p data-step="2">포식자 하나가 먹이 사슬을 타고 아래 단계까지 영향을 주는 현상 → <b class="blank" data-n="11" data-step="2">영양 단계 연쇄 효과</b></p>
+  <p class="note">숲의 회복이 전부 늑대 덕분인지는 지금도 연구 중입니다. 같은 시기의 가뭄, 곰과 퓨마, 사람의 사냥도 엘크 수에 영향을 주었습니다.</p>
+  <aside class="script">
+    <p>실제로 1995~1996년에 늑대 31마리가 들어왔습니다. 엘크는 약 1만 7천 마리에서 수천 마리로 줄었어요.</p>
+    <p data-at="1">엘크가 줄자 버드나무가 자라고, 그 나무로 비버가 둑을 쌓고, 물새가 돌아왔습니다.</p>
+    <p data-at="2">빈칸 11번, 영양 단계 연쇄 효과. 다만 과학자들은 다른 원인도 함께 연구하고 있다는 점을 꼭 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 진해 마산만 -->
+<section class="slide soft" id="s-local" data-title="우리 동네: 마산만 정어리 폐사" data-part="③ 평형 회복">
+  <p class="kicker">우리 동네 진해에서는 · 2022년 마산만</p>
+  <h2>비생물 요인 하나가 바뀌어도</h2>
+  <div class="cols" style="grid-template-columns:680px 1fr;align-items:center">
+    <svg viewBox="0 0 680 440" width="680" height="440" aria-label="바다 단면: 수심 4 m부터 바닥까지 산소가 부족한 물">
+      <defs>
+        <linearGradient id="s13-w" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+        <linearGradient id="s13-lo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(224,49,49,.25)"/><stop offset="1" stop-color="rgba(224,49,49,.55)"/></linearGradient>
+      </defs>
+      <rect x="60" y="30" width="600" height="370" fill="url(#s13-w)"/>
+      <rect x="60" y="130" width="600" height="270" fill="url(#s13-lo)" data-step="1"/>
+      <path d="M60 400 Q200 380 360 400 T660 395 V430 H60Z" fill="#8a6a45"/>
+      <line x1="40" y1="30" x2="40" y2="400" stroke="#161b28" stroke-width="3"/>
+      <text x="32" y="38" font-size="20" font-weight="800" fill="#161b28" text-anchor="end">0 m</text>
+      <text x="32" y="138" font-size="20" font-weight="800" fill="#161b28" text-anchor="end">4 m</text>
+      <line x1="34" y1="130" x2="660" y2="130" stroke="#fff" stroke-width="3" stroke-dasharray="10 6" data-step="1"/>
+      <text x="360" y="90" font-size="24" font-weight="900" fill="#0b3d6e" text-anchor="middle">🐟🐟 표층</text>
+      <g data-step="1"><text x="360" y="250" font-size="26" font-weight="900" fill="#fff" text-anchor="middle" stroke="#a61e1e" stroke-width="5" paint-order="stroke">용존 산소 3 mg/L 이하</text>
+        <text x="360" y="300" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" stroke="#a61e1e" stroke-width="5" paint-order="stroke">4 m부터 바닥까지</text></g>
+      <text x="660" y="22" font-size="17" fill="#7b8598" text-anchor="end">⚠ 모식도 · 깊이 비율 아님</text>
+    </svg>
+    <div class="lines">
+      <p>2022년 9월 30일부터 마산만에서 정어리가 떼로 죽어 떠올랐다. 10월 18일까지 거둔 양만 <b>202 t</b></p>
+      <p data-step="1">원인: 물속에 녹아 있는 <b class="blank" data-n="12" data-step="1">용존 산소</b>가 부족해 질식</p>
+      <p class="small" data-step="2">먹이·포식자 같은 생물 요인이 아니라 비생물 요인 하나가 바뀌었을 뿐인데, 생태계에는 어떤 일이 이어서 일어날까?</p>
+    </div>
+  </div>
+  <p class="note">출처: 서울신문 2022-10-19 (국립수산과학원 조사)</p>
+  <aside class="script">
+    <p>우리 동네 이야기입니다. 2022년 가을, 진해만 북쪽 마산만에서 정어리가 떼로 죽었어요. 거둬들인 양만 202톤입니다.</p>
+    <p data-at="1">국립수산과학원은 산소 부족에 따른 질식으로 보았습니다. 빈칸 12번, 용존 산소. 수심 4 m부터 바닥까지 3 mg/L 이하인 물이 관측되었어요.</p>
+    <p data-at="2">이 질문은 답하지 않고 던져 둡니다. 정어리를 먹던 생물, 정어리가 먹던 플랑크톤이 어떻게 될지 모둠에서 이야기하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>먹이 관계로 이어진 생태계는 스스로 균형을 찾는다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>먹이 사슬</b>이 얽혀 <b>먹이 그물</b>, 각 단계는 <b>영양 단계</b></li>
+    <li data-k="2" data-step="2">에너지는 단계마다 약 10%만 전달 → 위로 갈수록 줄어드는 <b>생태 피라미드</b></li>
+    <li data-k="3" data-step="3">늑대가 사라지자 엘크가 늘고 숲이 무너졌다 → 돌아오자 연쇄적으로 회복</li>
+    <li data-k="4" data-step="4">일시적으로 흔들려도 먹이 관계를 통해 균형을 되찾는다 = <b>생태계 평형</b> (고리가 끊기면 스스로 못 돌아올 수 있다)</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 전달 효율이 10%일 때 생산자 에너지가 20,000이면 2차 소비자에게 전달되는 에너지는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 2,000</div>
+        <div class="opt right" data-step="1">㉡ 200</div>
+        <div class="opt wrong" data-step="1">㉢ 20</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 생태계 평형에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 개체수가 전혀 변하지 않는 상태</div>
+        <div class="opt right" data-step="2">㉡ 흔들려도 먹이 관계를 통해 다시 균형을 찾는다</div>
+        <div class="opt wrong" data-step="2">㉢ 고리가 끊겨도 언제나 원래대로 돌아온다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 20,000 × 0.1 × 0.1 = 200, ㉡.</p>
+    <p data-at="2">2번은 ㉡. ㉢이 틀린 까닭은 늑대가 없던 70년 동안 숲이 회복되지 않은 것으로 설명합니다.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「늑대가 돌아왔다」</h2>
+  <div class="cols">
+    <div class="card"><h3>복원 작전을 직접 세워 보세요</h3><p>생태 피라미드 계산, 70년 관찰, 15년 안에 숲을 60% 이상 되살리면서 엘크를 2,000마리 아래로 떨어뜨리지 않는 늑대 수 찾기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 2℃의 문턱</h3><p>온실 효과의 원리, 엘니뇨와 사막화, 2100년의 기온을 2 ℃ 아래로 묶는 감축 경로를 찾습니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* 늑대가 사라진 70년 — 단원 화면 모형의 모습을 옮긴 모식도: 엘크 약 3,800 → 최고 약 1만 7천 → 약 1만 2천, 식생 75% → 20% */
+  var svg = document.getElementById("goneSvg"), X0 = 110, X1 = 1290, Y0 = 400, Y1 = 40;
+  function X(y) { return X0 + (y - 1926) / 69 * (X1 - X0); }
+  function YE(n) { return Y0 - n / 20000 * (Y0 - Y1); }
+  function YV(p) { return Y0 - p / 100 * (Y0 - Y1); }
+  function elk(t) { var u = t / 69; var peak = 17000, end = 12000; if (u < 0.45) { var a = u / 0.45; return 3800 + (peak - 3800) * (a * a * (3 - 2 * a)); } var b = (u - 0.45) / 0.55; return peak - (peak - end) * (1 - Math.pow(1 - b, 2)); }
+  function veg(t) { var u = t / 69; if (u < 0.15) return 75; var a = Math.min(1, (u - 0.15) / 0.45); return 75 - 55 * (a * a * (3 - 2 * a)); }
+  var pe = [], pv = [], t;
+  for (t = 0; t <= 69; t += 1) { pe.push(X(1926 + t).toFixed(1) + " " + YE(elk(t)).toFixed(1)); pv.push(X(1926 + t).toFixed(1) + " " + YV(veg(t)).toFixed(1)); }
+  var h = "";
+  h += "<g stroke='#e8edf4' stroke-width='2'>";
+  [0, 5000, 10000, 15000, 20000].forEach(function (n) { h += "<line x1='" + X0 + "' y1='" + YE(n) + "' x2='" + X1 + "' y2='" + YE(n) + "'/>"; });
+  h += "</g>";
+  [0, 10000, 20000].forEach(function (n) { h += "<text x='" + (X0 - 12) + "' y='" + (YE(n) + 8) + "' font-size='21' font-weight='800' fill='#d9480f' text-anchor='end'>" + n.toLocaleString() + "</text>"; });
+  [0, 50, 100].forEach(function (p) { h += "<text x='" + (X1 + 12) + "' y='" + (YV(p) + 8) + "' font-size='21' font-weight='800' fill='#2b8a3e'>" + p + "%</text>"; });
+  h += "<text x='" + X0 + "' y='24' font-size='21' font-weight='900' fill='#d9480f'>엘크 (마리)</text>";
+  h += "<text x='" + X1 + "' y='24' font-size='21' font-weight='900' fill='#2b8a3e' text-anchor='end'>식생 (%)</text>";
+  h += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='4'/>";
+  [1926, 1946, 1966, 1986, 1995].forEach(function (y) { h += "<line x1='" + X(y) + "' y1='" + Y0 + "' x2='" + X(y) + "' y2='" + (Y0 + 12) + "' stroke='#161b28' stroke-width='3'/><text x='" + X(y) + "' y='" + (Y0 + 40) + "' font-size='22' font-weight='800' fill='#161b28' text-anchor='middle'>" + y + "</text>"; });
+  h += "<g data-step='1'><polyline points='" + pe.join(" ") + "' fill='none' stroke='#e8590c' stroke-width='6'/>";
+  h += "<circle cx='" + X(1926 + 31) + "' cy='" + YE(17000) + "' r='9' fill='#e8590c'/><text x='" + X(1926 + 31) + "' y='" + (YE(17000) - 18) + "' font-size='24' font-weight='900' fill='#d9480f' text-anchor='middle'>최고 약 1만 7천</text>";
+  h += "<text x='" + (X(1995) - 10) + "' y='" + (YE(12000) - 16) + "' font-size='24' font-weight='900' fill='#d9480f' text-anchor='end'>약 1만 2천에서 멈춤</text>";
+  h += "<text x='" + (X(1926) + 10) + "' y='" + (YE(3800) + 34) + "' font-size='22' font-weight='900' fill='#d9480f'>약 3,800</text></g>";
+  h += "<g data-step='2'><polyline points='" + pv.join(" ") + "' fill='none' stroke='#2f9e44' stroke-width='6' stroke-dasharray='14 6'/>";
+  h += "<text x='" + (X(1926) + 10) + "' y='" + (YV(75) - 14) + "' font-size='22' font-weight='900' fill='#2b8a3e'>식생 75%</text>";
+  h += "<text x='" + (X(1995) - 10) + "' y='" + (YV(20) + 34) + "' font-size='24' font-weight='900' fill='#2b8a3e' text-anchor='end'>20%로 무너진 채</text></g>";
+  h += "<text x='700' y='24' font-size='18' fill='#7b8598' text-anchor='middle'>⚠ 세 종만 넣은 단순 모형의 모식도</text>";
+  svg.innerHTML = h;
+})();
+</script>
+</body>
+</html>

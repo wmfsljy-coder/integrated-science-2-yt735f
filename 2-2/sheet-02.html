@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 발전 방식과 에너지원 (통합과학2 Ⅱ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">통합과학2 · Ⅱ-2 에너지 전환과 활용 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 발전 방식과 에너지원</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 전자기 유도</h2>
+  <table>
+    <tr><th>자석을 코일에 넣을 때</th><th>넣은 채 가만히 둘 때</th><th>뺄 때</th></tr>
+    <tr><td>바늘 오른쪽(+)</td><td>바늘 0</td><td>바늘 왼쪽(−)</td></tr>
+  </table>
+  <ul>
+    <li>코일을 지나는 자기장이 <b class="blank" data-n="1">변할</b> 때만 전류가 흐른다.</li>
+    <li>이 현상을 <b class="blank" data-n="2">전자기 유도</b>라고 하고, 흐르는 전류를 유도 전류라고 한다.</li>
+    <li>유도 전압 ∝ 코일 <b class="blank" data-n="3">감은 수</b> × 자석의 세기 × 움직이는(회전) 빠르기</li>
+  </ul>
+
+  <h2>② 발전기</h2>
+  <ul>
+    <li>자석 사이에서 코일을 돌리면 코일을 지나는 자기장이 계속 변해 전류가 계속 흐른다(교류).</li>
+    <li>발전기: <b class="blank" data-n="4">운동</b> 에너지 → <b class="blank" data-n="5">전기</b> 에너지</li>
+    <li>주파수 = 1초 동안의 회전수 → 60 Hz를 만들려면 1초에 <b class="blank" data-n="6">60</b> 바퀴</li>
+  </ul>
+
+  <h2>③ 발전 방식</h2>
+  <table>
+    <tr><th style="width:34%">증기가 터빈을 돌린다</th><th style="width:40%">물·바람이 터빈을 직접 돌린다</th><th>터빈이 없다</th></tr>
+    <tr><td>석탄·천연가스 화력, 원자력, 지열</td><td>수력, 풍력, 조력</td><td>태양광(태양 전지)</td></tr>
+  </table>
+  <ul>
+    <li>화력·원자력·지열은 열원만 다를 뿐 물을 끓여 <b class="blank" data-n="7">증기</b>로 터빈을 돌린다.</li>
+    <li>화력: <b class="blank" data-n="8">화학</b> 에너지 → 열에너지 → 운동 에너지 → 전기 에너지</li>
+    <li>원자력: <b class="blank" data-n="9">핵</b> 에너지 → 열에너지 → 운동 에너지 → 전기 에너지</li>
+    <li>CO₂ 배출량(g/kWh): 화력 820 · 태양광 48 · 지열 38 · 수력 24 · 원자력 12 · 풍력 11 → 화력은 원자력의 약 <b class="blank" data-n="10">70</b> 배</li>
+  </ul>
+
+  <h2>④ 발전소와 생활</h2>
+  <ul>
+    <li>자연적인 온실 효과에 가장 크게 기여하는 기체: <b class="blank" data-n="11">수증기</b> (사람이 늘린 CO₂가 기온을 올리면 수증기가 따라 늘어 온난화를 키운다)</li>
+    <li>화석 연료 발전소: 태울 때 <b class="blank" data-n="12">이산화 탄소</b>와 대기 오염 물질이 나온다. (섬의 1년 전기에 석탄 약 3,000톤)</li>
+    <li>핵발전소: 발전 중 CO₂는 거의 없지만 <b class="blank" data-n="13">방사성 폐기물</b>과 사고 위험이 있다. (우라늄-235 약 1.4 kg)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 발전기에서 일어나는 에너지 전환은? &nbsp;㉠ 전기 → 운동 &nbsp;㉡ 운동 → 전기 &nbsp;㉢ 화학 → 빛 <span class="ans">→ ㉡</span></p>
+    <p>2. 물을 끓인 증기로 터빈을 돌리지 <u>않는</u> 발전은? &nbsp;㉠ 원자력 &nbsp;㉡ 지열 &nbsp;㉢ 수력 <span class="ans">→ ㉢</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>센 자석을 코일 옆에 가만히 두면 전기가 나오지 않는 까닭을 '자기장'이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「불 꺼진 섬」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>
